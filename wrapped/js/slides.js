@@ -11,10 +11,12 @@
 //   list     kicker, title, items: [{ name, detail }]   (shown ranked 1, 2, 3...)
 //   text     kicker, text, note
 //   photo    src, caption        (put images in assets/photos/)
-//   wall     kicker, title, sub, photos
+//   wall     kicker, title, sub, photos, timeline
 //              a tilted wall of many photos flying in and drifting.
 //              photos is a list of files, like ["assets/photos/01.jpg", ...],
-//              or a number for that many coloured stand-ins.
+//              or { src, label } to name a photo, or a number for that many
+//              coloured stand-ins. Twelve photos are labelled by month.
+//              timeline: true first shows them one by one along a line.
 //   ask      kicker, title, yes, no, afterYes, afterNo
 //
 // Optional on any slide:
@@ -108,19 +110,26 @@ export const slides = [
     id: "us",
     kind: "wall",
     theme: "dark",
-    duration: 10,
+    duration: 13,
     kicker: "Camera roll",
-    title: "0 photos of us",
+    title: "12 months of us",
     sub: "TODO: and counting.",
-    // Swap the number for a list of files once the photos are in assets/photos/.
-    photos: 16,
-  },
-  {
-    id: "photo",
-    kind: "photo",
-    theme: "dark",
-    src: "assets/photos/01.jpg",
-    caption: "TODO caption",
+    timeline: true,
+    // One photo per month. Until a file is there, a coloured stand-in shows.
+    photos: [
+      "assets/photos/months/01.jpg",
+      "assets/photos/months/02.jpg",
+      "assets/photos/months/03.jpg",
+      "assets/photos/months/04.jpg",
+      "assets/photos/months/05.jpg",
+      "assets/photos/months/06.jpg",
+      "assets/photos/months/07.jpg",
+      "assets/photos/months/08.jpg",
+      "assets/photos/months/09.jpg",
+      "assets/photos/months/10.jpg",
+      "assets/photos/months/11.jpg",
+      "assets/photos/months/12.jpg",
+    ],
   },
   {
     id: "words",

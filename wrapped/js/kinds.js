@@ -70,8 +70,34 @@ export const kinds = {
   },
 
   wall(s) {
-    const files = Array.isArray(s.photos) ? s.photos : [];
-    const total = files.length || Number(s.photos) || 12;
+    const photos = wallPhotos(s.photos);
+    const total = photos.length;
+    const parts = document.createDocumentFragment();
+
+    // With `timeline: true` the photos first arrive one by one along a line,
+    // then fly into the wall. `wait` is when the wall starts, in seconds.
+    let wait = 0;
+    if (s.timeline) {
+      const step = 0.55;
+      const lead = 0.4;
+      wait = lead + (total - 1) * step + 0.3;
+      const stops = photos.map((photo, i) =>
+        el(
+          "div",
+          "stop " + (i % 2 ? "down" : "up"),
+          el("div", "card", wallTile(photo, i, "still")),
+          el("span", "dot"),
+          el("span", "when", el("b", "", String(i + 1).padStart(2, "0")), " ", photo.label),
+        ),
+      );
+      stops.forEach((stop, i) => stop.style.setProperty("--i", i));
+      const track = el("div", "track", el("div", "line", el("i")), ...stops);
+      const timeline = el("div", "timeline", track);
+      timeline.setAttribute("aria-hidden", "true");
+      timeline.style.cssText = `--n:${total};--step:${step}s;--lead:${lead}s;--wait:${wait}s`;
+      parts.append(timeline);
+    }
+
     const shapes = ["tall", "square", "wide", "tall", "square"];
     const columns = [];
     let n = 0;
@@ -81,7 +107,7 @@ export const kinds = {
       for (let copy = 0; copy < 2; copy++) {
         for (let r = 0; r < 9; r++) {
           const k = (c * 9 + r * 4) % total;
-          const tile = wallTile(files[k], k, shapes[(c + r) % shapes.length]);
+          const tile = wallTile(photos[k], k, shapes[(c + r) % shapes.length]);
           tile.style.setProperty("--fx", (Math.random() - 0.5) * 900 + "px");
           tile.style.setProperty("--fy", (Math.random() - 0.5) * 1200 + "px");
           tile.style.setProperty("--fr", (Math.random() - 0.5) * 120 + "deg");
@@ -93,12 +119,12 @@ export const kinds = {
     }
     const wall = el("div", "wall", ...columns);
     wall.setAttribute("aria-hidden", "true");
-    const parts = document.createDocumentFragment();
-    parts.append(
-      wall,
-      el("div", "scrim"),
-      wrap(el("p", "kicker", s.kicker), words("h2", "big", s.title), el("p", "sub", s.sub)),
-    );
+    const scrim = el("div", "scrim");
+    const content = wrap(el("p", "kicker", s.kicker), words("h2", "big", s.title), el("p", "sub", s.sub));
+    wall.style.setProperty("--wait", wait + "s");
+    scrim.style.setProperty("--wait", wait + "s");
+    content.style.setProperty("--wait", (wait && wait + 0.8) + "s");
+    parts.append(wall, scrim, content);
     return parts;
   },
 
@@ -175,7 +201,7 @@ function words(tag, className, text, gap = 70) {
     .forEach((word, i) => {
       if (i) node.append(" ");
       const inner = el("span", "", word);
-      inner.style.animationDelay = `calc(var(--d, 0s) + var(--s, 0) * 0.12s + ${i * gap}ms)`;
+      inner.style.animationDelay = `calc(var(--d, 0s) + var(--wait, 0s) + var(--s, 0) * 0.12s + ${i * gap}ms)`;
       const mask = el("span", "w", inner);
       mask.setAttribute("aria-hidden", "true");
       node.append(mask);
@@ -183,11 +209,24 @@ function words(tag, className, text, gap = 70) {
   return node;
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+// The wall's photos as { src, label }. photos is a number of stand-ins, or a
+// list of files or { src, label } objects. Twelve photos are labelled by month.
+function wallPhotos(photos) {
+  const list = Array.isArray(photos) ? photos : Array.from({ length: Number(photos) || 12 }, () => ({}));
+  return list.map((photo, i) => {
+    const item = typeof photo === "string" ? { src: photo } : { ...photo };
+    item.label ??= list.length === 12 ? MONTHS[i] : "Photo " + (i + 1);
+    return item;
+  });
+}
+
 // One photo on the wall, or a coloured stand-in until the photo exists.
-function wallTile(src, k, shape) {
+function wallTile({ src, label }, k, shape) {
   const tile = el("div", "tile " + shape);
   const placeholder = () => {
-    tile.replaceChildren(el("span", "", "Photo " + (k + 1)));
+    tile.replaceChildren(el("span", "", label));
     tile.classList.add("empty", "tone-" + (k % 6));
   };
   if (!src) {

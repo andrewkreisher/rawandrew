@@ -46,7 +46,7 @@ function todos(s) {
 function filesOf(s) {
   const files = [];
   if (s.kind === "photo" && s.src) files.push(s.src);
-  if (s.kind === "wall" && Array.isArray(s.photos)) files.push(...s.photos);
+  if (s.kind === "wall" && Array.isArray(s.photos)) files.push(...s.photos.map((p) => p.src || p));
   const song = songFile(s.song);
   if (song) files.push("assets/songs/" + song);
   return files;
