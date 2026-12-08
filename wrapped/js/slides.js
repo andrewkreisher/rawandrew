@@ -1,0 +1,123 @@
+// Everything she sees, in order. Edit this file to change the Wrapped.
+//
+// Each slide is one object. `kind` picks the layout (see js/kinds.js), `theme`
+// picks the colours (see the .theme-* rules in css/wrapped.css). Every other
+// field is specific to the kind:
+//
+//   title    kicker, title, sub
+//   stat     kicker, number, unit, label, note
+//              number can be a number (it counts up) or any text like "∞"
+//   compare  kicker, title, left: { label, number }, right: { label, number }, note
+//   list     kicker, title, items: [{ name, detail }]   (shown ranked 1, 2, 3...)
+//   text     kicker, text, note
+//   photo    src, caption        (put images in assets/photos/)
+//   ask      kicker, title, yes, no, afterYes, afterNo
+//
+// Optional on any slide:
+//   id        a name, so ?slide=<id> opens straight on it while you work
+//   duration  seconds before it moves on by itself (0 = waits for a tap)
+//   song      a file in assets/songs/ to play from this slide on:
+//               song: "our-song.mp3"
+//               song: { file: "our-song.mp3", start: 42 }   (start 42 seconds in)
+//               song: "none"                                (silence)
+//             Slides without a song keep the one from the slide before. The
+//             same song on consecutive slides plays on without restarting.
+
+export const settings = {
+  // Seconds per slide when a slide does not set its own duration.
+  duration: 7,
+};
+
+export const slides = [
+  {
+    id: "intro",
+    kind: "title",
+    theme: "green",
+    kicker: "2026",
+    title: "Our Wrapped",
+    sub: "A year of us, by the numbers.",
+  },
+  {
+    id: "sotd",
+    kind: "compare",
+    theme: "pink",
+    kicker: "Song of the Day",
+    title: "Songs sent",
+    left: { label: "Me → you", number: 0 },
+    right: { label: "You → me", number: 0 },
+    note: "TODO: who's winning?",
+  },
+  {
+    id: "top-songs",
+    kind: "list",
+    theme: "purple",
+    kicker: "Song of the Day",
+    title: "Our top songs",
+    items: [
+      { name: "TODO song", detail: "artist" },
+      { name: "TODO song", detail: "artist" },
+      { name: "TODO song", detail: "artist" },
+      { name: "TODO song", detail: "artist" },
+      { name: "TODO song", detail: "artist" },
+    ],
+  },
+  {
+    id: "restaurant",
+    kind: "stat",
+    theme: "orange",
+    kicker: "Our spot",
+    number: 0,
+    unit: "times",
+    label: "at TODO restaurant",
+    note: "TODO: usual order?",
+  },
+  {
+    id: "coffee",
+    kind: "stat",
+    theme: "yellow",
+    kicker: "Caffeinated",
+    number: 0,
+    unit: "coffees",
+    label: "had together",
+    note: "",
+  },
+  {
+    id: "movies",
+    kind: "list",
+    theme: "blue",
+    kicker: "Movie nights",
+    title: "0 movies watched",
+    items: [
+      { name: "TODO movie", detail: "why it ranks" },
+      { name: "TODO movie", detail: "" },
+      { name: "TODO movie", detail: "" },
+    ],
+  },
+  {
+    id: "photo",
+    kind: "photo",
+    theme: "dark",
+    src: "assets/photos/01.jpg",
+    caption: "TODO caption",
+  },
+  {
+    id: "words",
+    kind: "text",
+    theme: "red",
+    kicker: "Your top genre",
+    text: "TODO something sweet.",
+    note: "",
+  },
+  {
+    id: "ask",
+    kind: "ask",
+    theme: "green",
+    duration: 0,
+    kicker: "One more thing",
+    title: "TODO: the question?",
+    yes: "Yes",
+    no: "Ask me in person",
+    afterYes: "TODO: after yes",
+    afterNo: "TODO: after ask in person",
+  },
+];

@@ -1,0 +1,27 @@
+# Rawan
+
+A Spotify Wrapped–style set of tap-through slides about us, made for a phone.
+
+## Look at it
+
+```
+node serve.mjs
+```
+
+Open the address it prints; the second address works from a phone on the same Wi-Fi.
+
+- Tap the right side to go forward, the left side to go back, press and hold to pause. Swiping also works. On a computer, use the arrow keys.
+- Add `?slide=coffee` (any slide's `id`) to open straight on a slide while working on it.
+
+## Change it
+
+- **Words and numbers**: `js/slides.js`. One object per slide, in order. The top of the file lists every kind and its fields. Copy a slide to add one; reorder or delete freely.
+- **Photos**: put them in `assets/photos/` and point a `photo` slide's `src` at them.
+- **Songs**: put them in `assets/songs/` and give a slide `song: "file.mp3"` (or `{ file, start }` to start partway in). See `assets/songs/README.md`.
+- **Colours**: the `.theme-*` lines at the bottom of `css/wrapped.css`. Add a line to make a new theme.
+- **A new kind of slide**: add a function to `js/kinds.js` (it gets the slide's object and returns an element), then style it in `css/wrapped.css`.
+- **Player behaviour** (timing, taps, progress bars): `js/main.js`. Default seconds per slide is `settings.duration` in `js/slides.js`.
+
+## The old version
+
+The earlier scrolling version is kept in `archive/scroll/`. With the server running, it is at `/archive/scroll/`.
