@@ -69,6 +69,39 @@ export const kinds = {
     return wrap(el("figure", "frame", img, el("figcaption", "caption", s.caption)));
   },
 
+  wall(s) {
+    const files = Array.isArray(s.photos) ? s.photos : [];
+    const total = files.length || Number(s.photos) || 12;
+    const shapes = ["tall", "square", "wide", "tall", "square"];
+    const columns = [];
+    let n = 0;
+    for (let c = 0; c < 4; c++) {
+      const strip = el("div", "strip");
+      // Each column holds its photos twice, so it can scroll forever without a seam.
+      for (let copy = 0; copy < 2; copy++) {
+        for (let r = 0; r < 9; r++) {
+          const k = (c * 9 + r * 4) % total;
+          const tile = wallTile(files[k], k, shapes[(c + r) % shapes.length]);
+          tile.style.setProperty("--fx", (Math.random() - 0.5) * 900 + "px");
+          tile.style.setProperty("--fy", (Math.random() - 0.5) * 1200 + "px");
+          tile.style.setProperty("--fr", (Math.random() - 0.5) * 120 + "deg");
+          tile.style.setProperty("--i", n++);
+          strip.append(tile);
+        }
+      }
+      columns.push(el("div", "col", strip));
+    }
+    const wall = el("div", "wall", ...columns);
+    wall.setAttribute("aria-hidden", "true");
+    const parts = document.createDocumentFragment();
+    parts.append(
+      wall,
+      el("div", "scrim"),
+      wrap(el("p", "kicker", s.kicker), words("h2", "big", s.title), el("p", "sub", s.sub)),
+    );
+    return parts;
+  },
+
   ask(s) {
     const reply = el("p", "reply", "");
     const choose = (text, burst) => (event) => {
@@ -96,6 +129,7 @@ const MOTIFS = {
   text: "marquee",
   photo: "blobs",
   ask: "burst",
+  wall: "none",
 };
 
 export function decor(slide) {
@@ -107,7 +141,7 @@ export function decor(slide) {
     for (let r = 0; r < 2; r++) {
       box.append(el("div", "lane", el("span", "", phrase.repeat(6)), el("span", "", phrase.repeat(6))));
     }
-  } else {
+  } else if (motif !== "none") {
     const count = { burst: 2, rings: 4, stripes: 2, blobs: 3 }[motif] || 3;
     for (let i = 0; i < count; i++) box.append(el("i"));
   }
@@ -147,6 +181,25 @@ function words(tag, className, text, gap = 70) {
       node.append(mask);
     });
   return node;
+}
+
+// One photo on the wall, or a coloured stand-in until the photo exists.
+function wallTile(src, k, shape) {
+  const tile = el("div", "tile " + shape);
+  const placeholder = () => {
+    tile.replaceChildren(el("span", "", "Photo " + (k + 1)));
+    tile.classList.add("empty", "tone-" + (k % 6));
+  };
+  if (!src) {
+    placeholder();
+    return tile;
+  }
+  const img = el("img");
+  img.src = src;
+  img.alt = "";
+  img.onerror = placeholder;
+  tile.append(img);
+  return tile;
 }
 
 function countUp(node, target) {

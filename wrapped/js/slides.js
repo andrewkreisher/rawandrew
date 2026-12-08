@@ -11,6 +11,10 @@
 //   list     kicker, title, items: [{ name, detail }]   (shown ranked 1, 2, 3...)
 //   text     kicker, text, note
 //   photo    src, caption        (put images in assets/photos/)
+//   wall     kicker, title, sub, photos
+//              a tilted wall of many photos flying in and drifting.
+//              photos is a list of files, like ["assets/photos/01.jpg", ...],
+//              or a number for that many coloured stand-ins.
 //   ask      kicker, title, yes, no, afterYes, afterNo
 //
 // Optional on any slide:
@@ -99,6 +103,17 @@ export const slides = [
       { name: "TODO movie", detail: "" },
       { name: "TODO movie", detail: "" },
     ],
+  },
+  {
+    id: "us",
+    kind: "wall",
+    theme: "dark",
+    duration: 10,
+    kicker: "Camera roll",
+    title: "0 photos of us",
+    sub: "TODO: and counting.",
+    // Swap the number for a list of files once the photos are in assets/photos/.
+    photos: 16,
   },
   {
     id: "photo",
