@@ -78,24 +78,9 @@ export const kinds = {
     // then fly into the wall. `wait` is when the wall starts, in seconds.
     let wait = 0;
     if (s.timeline) {
-      const step = 0.55;
-      const lead = 0.4;
-      wait = lead + (total - 1) * step + 0.3;
-      const stops = photos.map((photo, i) =>
-        el(
-          "div",
-          "stop " + (i % 2 ? "down" : "up"),
-          el("div", "card", wallTile(photo, i, "still")),
-          el("span", "dot"),
-          el("span", "when", el("b", "", String(i + 1).padStart(2, "0")), " ", photo.label),
-        ),
-      );
-      stops.forEach((stop, i) => stop.style.setProperty("--i", i));
-      const track = el("div", "track", el("div", "line", el("i")), ...stops);
-      const timeline = el("div", "timeline", track);
-      timeline.setAttribute("aria-hidden", "true");
-      timeline.style.cssText = `--n:${total};--step:${step}s;--lead:${lead}s;--wait:${wait}s`;
-      parts.append(timeline);
+      const built = timeline(photos, s.kicker);
+      wait = built.wait;
+      parts.append(built.node);
     }
 
     const shapes = ["tall", "square", "wide", "tall", "square"];
@@ -207,6 +192,97 @@ function words(tag, className, text, gap = 70) {
       node.append(mask);
     });
   return node;
+}
+
+// Seconds until a slide has finished arriving, so the player knows when to
+// show the hint to tap on.
+export function readyAfter(slide) {
+  if (slide.kind === "wall" && slide.timeline) return timing(wallPhotos(slide.photos).length).wait + 2;
+  return 2.5;
+}
+
+// The timeline's clock: the camera glides to each stop, then rests on it.
+function timing(n) {
+  const lead = 0.6;
+  const step = 1.15;
+  const rest = 0.6;
+  const pan = Math.max(0.01, (n - 1) * step);
+  return { lead, step, rest, pan, wait: lead + pan + 1.1 };
+}
+
+const SEASONS = ["#16264a", "#3b2560", "#1f6b4f", "#2f8a55", "#4f9a2e", "#c98a0c", "#e0631a", "#d9474f", "#b8452f", "#8a3324", "#5b3a2e", "#121c38"];
+const ENTRANCES = ["drop", "flip", "spin"];
+let timelines = 0;
+
+// A wavy line the camera travels along, January to December. Each stop gets
+// its photo as a Polaroid with a camera flash, a giant month name sweeps by
+// behind, and with twelve photos the background turns through the seasons.
+function timeline(photos, kicker) {
+  const n = photos.length;
+  const { lead, step, rest, pan, wait } = timing(n);
+  const gap = 210;
+  const rise = 56;
+  const name = "tl" + ++timelines;
+  const x = (i) => (i + 0.5) * gap;
+  const y = (i) => (i % 2 ? rise : -rise);
+
+  // Keyframes for the glide-and-rest camera, the line drawing itself, and the seasons.
+  const pct = (t) => ((t / pan) * 100).toFixed(3) + "%";
+  const frames = { pan: [], draw: [], sky: [] };
+  photos.forEach((_, i) => {
+    const times = i < n - 1 ? [i * step, i * step + rest] : [i * step];
+    for (const t of times) {
+      const at = n > 1 ? pct(t) : "100%";
+      frames.pan.push(`${at} { translate: ${-x(i)}px ${-y(i) * 0.6}px; animation-timing-function: cubic-bezier(.65,0,.25,1); }`);
+      frames.draw.push(`${at} { stroke-dashoffset: ${n > 1 ? 1 - i / (n - 1) : 0}; animation-timing-function: cubic-bezier(.65,0,.25,1); }`);
+      if (n === 12) frames.sky.push(`${at} { background-color: ${SEASONS[i]}; animation-timing-function: ease-in-out; }`);
+    }
+  });
+  const style = el(
+    "style",
+    "",
+    `@keyframes ${name}-pan { ${frames.pan.join(" ")} }
+     @keyframes ${name}-draw { ${frames.draw.join(" ")} }
+     @keyframes ${name}-sky { ${frames.sky.join(" ")} }`,
+  );
+
+  let d = `M ${x(0)} ${y(0) + 120}`;
+  for (let i = 1; i < n; i++) {
+    d += ` C ${x(i - 1) + gap / 2} ${y(i - 1) + 120}, ${x(i) - gap / 2} ${y(i) + 120}, ${x(i)} ${y(i) + 120}`;
+  }
+  const svg = `<svg class="path" width="${n * gap}" height="240" viewBox="0 0 ${n * gap} 240" aria-hidden="true">
+    <path class="ghost" d="${d}"/><path class="ink" d="${d}" pathLength="1"/></svg>`;
+
+  const stops = photos.map((photo, i) => {
+    const stop = el(
+      "div",
+      `stop ${i % 2 ? "down" : "up"} enter-${ENTRANCES[i % ENTRANCES.length]}`,
+      el("div", "card", wallTile(photo, i, "still")),
+      el("span", "dot"),
+      el("span", "when", el("b", "", String(i + 1).padStart(2, "0")), " ", photo.label),
+    );
+    stop.style.cssText = `--i:${i};left:${i * gap}px;top:${y(i)}px`;
+    return stop;
+  });
+  const track = el("div", "track");
+  track.innerHTML = svg;
+  track.append(...stops);
+
+  const words = el(
+    "div",
+    "months",
+    ...photos.map((photo, i) => {
+      const word = el("span", "", photo.label);
+      word.style.setProperty("--i", i);
+      return word;
+    }),
+  );
+  const node = el("div", "timeline", style, words, track, el("div", "flash"), el("p", "kicker", kicker));
+  node.setAttribute("aria-hidden", "true");
+  node.style.cssText =
+    `--n:${n};--gap:${gap}px;--step:${step}s;--lead:${lead}s;--pan:${pan}s;--wait:${wait}s;` +
+    `--tl-pan:${name}-pan;--tl-draw:${name}-draw;--tl-sky:${n === 12 ? name + "-sky" : "none"}`;
+  return { node, wait };
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

@@ -27,7 +27,7 @@ The player also takes these switches in its address, which the admin page uses: 
 - **Colours**: the `.theme-*` lines near the bottom of `css/wrapped.css`. Add a line to make a new theme.
 - **Transitions and backgrounds**: give a slide `transition: "circle"` (or `rise`, `wipe`, `zoom`, `split`) and `motif: "burst"` (or `rings`, `stripes`, `blobs`, `marquee`). Without them, transitions take turns and each kind has a default background. The animations themselves are in `css/wrapped.css`.
 - **A new kind of slide**: add a function to `js/kinds.js` (it gets the slide's object and returns an element), then style it in `css/wrapped.css`.
-- **Player behaviour** (timing, taps, progress bars): `js/main.js`. Default seconds per slide is `settings.duration` in `js/slides.js`.
+- **Player behaviour** (timing, taps, progress bars): `js/main.js`. Default seconds per slide is `settings.duration` in `js/slides.js`. It is 0, so every slide waits for a tap and shows a small "Tap ›" hint once it has finished animating; give a slide its own `duration` to make it move on by itself.
 
 ## The old version
 

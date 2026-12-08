@@ -21,7 +21,8 @@
 //
 // Optional on any slide:
 //   id        a name, so ?slide=<id> opens straight on it while you work
-//   duration  seconds before it moves on by itself (0 = waits for a tap)
+//   duration  seconds before it moves on by itself (0 = waits for a tap,
+//             the default; see settings below)
 //   song      a file in assets/songs/ to play from this slide on:
 //               song: "our-song.mp3"
 //               song: { file: "our-song.mp3", start: 42 }   (start 42 seconds in)
@@ -37,7 +38,8 @@
 
 export const settings = {
   // Seconds per slide when a slide does not set its own duration.
-  duration: 7,
+  // 0 means every slide waits for a tap.
+  duration: 0,
 };
 
 export const slides = [
@@ -110,7 +112,6 @@ export const slides = [
     id: "us",
     kind: "wall",
     theme: "dark",
-    duration: 13,
     kicker: "Camera roll",
     title: "12 months of us",
     sub: "TODO: and counting.",

@@ -114,7 +114,8 @@ function render() {
 
   const total = slides.reduce((sum, s) => sum + (s.duration ?? settings.duration), 0);
   const left = slides.reduce((sum, s) => sum + todos(s), 0);
-  $("totals").textContent = `${slides.length} slides · about ${total}s if she never taps · ${left} TODOs left`;
+  const timing = total ? `about ${total}s of auto-advance` : "every slide waits for a tap";
+  $("totals").textContent = `${slides.length} slides · ${timing} · ${left} TODOs left`;
 }
 
 function highlight(i) {
