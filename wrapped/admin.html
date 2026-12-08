@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wrapped · admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Wrapped <em>admin</em></h1>
+    <p class="totals" id="totals"></p>
+    <a class="link" href="index.html" target="_blank" rel="noopener">Open the player ↗</a>
+  </header>
+
+  <main class="admin">
+    <section class="list" aria-label="Slides">
+      <ol class="slides" id="slides"></ol>
+      <section class="files">
+        <h2>Files</h2>
+        <ul id="files"></ul>
+      </section>
+      <p class="keys">Keys: <kbd>↑</kbd> <kbd>↓</kbd> pick a slide · <kbd>R</kbd> replay · <kbd>T</kbd> play the transition</p>
+    </section>
+
+    <section class="preview" aria-label="Preview">
+      <div class="toolbar">
+        <div class="group">
+          <button type="button" id="prev" title="Previous slide">◀</button>
+          <button type="button" id="next" title="Next slide">▶</button>
+          <button type="button" id="replay" title="Replay this slide (R)">↻ Replay</button>
+        </div>
+        <div class="group">
+          <select id="transition" title="Transition">
+            <option value="auto">Transition: as set</option>
+            <option value="circle">circle</option>
+            <option value="rise">rise</option>
+            <option value="wipe">wipe</option>
+            <option value="zoom">zoom</option>
+            <option value="split">split</option>
+            <option value="back">back</option>
+          </select>
+          <button type="button" id="play-transition" title="Play the transition into this slide (T)">Play it</button>
+        </div>
+        <div class="group">
+          <label><input type="checkbox" id="hold" checked> Stay on slide</label>
+          <label><input type="checkbox" id="sound"> Sound</label>
+        </div>
+        <div class="group">
+          <select id="device" title="Screen size">
+            <option value="375x667">iPhone SE · 375×667</option>
+            <option value="390x844" selected>iPhone · 390×844</option>
+            <option value="430x932">iPhone Pro Max · 430×932</option>
+            <option value="360x780">Android · 360×780</option>
+            <option value="1280x800">Laptop · 1280×800</option>
+          </select>
+          <button type="button" id="copy" title="Copy a link to this slide">Copy link</button>
+          <a class="link" id="open" href="index.html" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+      </div>
+      <div class="viewport" id="viewport">
+        <div class="device" id="device-frame">
+          <iframe id="frame" title="Wrapped preview" allow="autoplay"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

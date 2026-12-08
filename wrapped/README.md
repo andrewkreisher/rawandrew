@@ -13,6 +13,12 @@ Open the address it prints; the second address works from a phone on the same Wi
 - Tap the right side to go forward, the left side to go back, press and hold to pause. Swiping also works. On a computer, use the arrow keys.
 - Add `?slide=coffee` (any slide's `id`) to open straight on a slide while working on it.
 
+## Admin page
+
+Open `admin.html` (next to `index.html`) while working on it. It lists every slide with its kind, theme, timing, song and how many TODOs are left, and flags problems like a missing photo or song file, a duplicate `id`, or a misspelt kind or theme. Click a slide to see it in the phone preview beside the list. From there you can step through, replay a slide, keep it from moving on, try any transition into it, change the screen size, turn sound on, or copy a link straight to it.
+
+The player also takes these switches in its address, which the admin page uses: `?autostart` skips the start screen, `?hold` stays on each slide until tapped, `?mute` turns songs off, and `?transition=zoom` uses one transition for everything. They can be combined, e.g. `index.html?slide=coffee&hold&mute`.
+
 ## Change it
 
 - **Words and numbers**: `js/slides.js`. One object per slide, in order. The top of the file lists every kind and its fields. Copy a slide to add one; reorder or delete freely.

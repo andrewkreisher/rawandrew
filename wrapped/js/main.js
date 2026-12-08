@@ -17,6 +17,19 @@ const TRANSITION_MS = 850;
 const TRANSITIONS = ["circle", "rise", "wipe", "zoom", "split"];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+// Switches for working on it, used by admin.html. None are needed to watch it.
+//   ?autostart      skip the tap-to-start screen (no sound until a tap)
+//   ?hold           stay on each slide until tapped
+//   ?mute           no songs
+//   ?transition=x   use transition x for every forward move
+const params = new URLSearchParams(location.search);
+const dev = {
+  autostart: params.has("autostart"),
+  hold: params.has("hold"),
+  transition: params.get("transition"),
+};
+music.setMuted(params.has("mute"));
+
 const bars = slides.map(() => {
   const bar = document.createElement("div");
   bar.className = "bar";
@@ -43,10 +56,11 @@ function songAt(i) {
 }
 
 // origin is where the circle transition grows from, in pixels within the player.
-function show(i, origin) {
+// forced names a transition to use even when the slide is shown again.
+function show(i, origin, forced) {
   const from = index;
   index = Math.max(0, Math.min(slides.length - 1, i));
-  if (current && index === from && i !== from) return;
+  if (current && index === from && i !== from && !forced) return;
   elapsed = 0;
   const slide = slides[index];
   const render = kinds[slide.kind];
@@ -57,8 +71,9 @@ function show(i, origin) {
   const direction = Math.sign(index - from);
   const old = current;
   finishTransition();
-  if (old && direction && !reducedMotion.matches) {
-    const type = direction < 0 ? "back" : slide.transition || TRANSITIONS[index % TRANSITIONS.length];
+  if (old && (direction || forced) && !reducedMotion.matches) {
+    const auto = dev.transition || slide.transition || TRANSITIONS[index % TRANSITIONS.length];
+    const type = forced === "auto" ? auto : forced || (direction < 0 ? "back" : auto);
     const rect = player.getBoundingClientRect();
     page.style.setProperty("--x", (origin ? origin.x : rect.width / 2) + "px");
     page.style.setProperty("--y", (origin ? origin.y : rect.height * 0.6) + "px");
@@ -75,6 +90,13 @@ function show(i, origin) {
   bars.forEach((fill, j) => (fill.style.width = j < index ? "100%" : "0%"));
   history.replaceState(null, "", "#" + (slide.id || index));
   music.playFor(songAt(index));
+  if (parent !== window) parent.postMessage({ event: "slide", index }, location.origin);
+}
+
+// Show a slide straight away, without a transition.
+function jump(i) {
+  current = null;
+  show(i);
 }
 
 // Drop the slide that was leaving, so quick taps never stack pages up.
@@ -97,7 +119,7 @@ function tick(now) {
   const dt = now - last;
   last = now;
   const length = durationOf(slides[index]);
-  if (!paused && length > 0) {
+  if (!paused && !dev.hold && length > 0) {
     elapsed += dt;
     if (elapsed >= length && index < slides.length - 1) show(index + 1);
     else elapsed = Math.min(elapsed, length);
@@ -159,6 +181,29 @@ const wanted = new URLSearchParams(location.search).get("slide") || location.has
 const found = slides.findIndex((s) => s.id === wanted);
 show(found >= 0 ? found : /^\d+$/.test(wanted) ? Number(wanted) : 0);
 requestAnimationFrame(tick);
+
+// Commands from admin.html when it shows this page in its preview.
+addEventListener("message", (event) => {
+  if (event.origin !== location.origin) return;
+  const { cmd, index: to, transition, on } = event.data || {};
+  if (cmd === "go") {
+    if (!transition) return jump(to);
+    // To see a transition into the slide already showing, step off it first.
+    if (to === index) jump(to > 0 ? to - 1 : to + 1);
+    setTimeout(() => show(to, null, transition), to === index ? 500 : 0);
+  }
+  if (cmd === "next") show(index + 1);
+  if (cmd === "prev") show(index - 1);
+  if (cmd === "replay") jump(index);
+  if (cmd === "hold") dev.hold = on;
+  if (cmd === "transition") dev.transition = transition || null;
+});
+
+if (dev.autostart) {
+  startScreen.hidden = true;
+  paused = false;
+  music.start();
+}
 
 // Phones only allow sound after a tap, so nothing starts until this one. The
 // start screen opens like an iris from where she tapped.

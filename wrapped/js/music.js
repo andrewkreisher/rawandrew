@@ -35,6 +35,10 @@ export function start() {
   if (current) audio.play().catch(() => {});
 }
 
+export function setMuted(muted) {
+  audio.muted = muted;
+}
+
 export function setPaused(paused) {
   if (!started || !current) return;
   if (paused) audio.pause();
