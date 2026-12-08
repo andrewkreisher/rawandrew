@@ -18,7 +18,8 @@ Open the address it prints; the second address works from a phone on the same Wi
 - **Words and numbers**: `js/slides.js`. One object per slide, in order. The top of the file lists every kind and its fields. Copy a slide to add one; reorder or delete freely.
 - **Photos**: put them in `assets/photos/` and point a `photo` slide's `src` at them.
 - **Songs**: put them in `assets/songs/` and give a slide `song: "file.mp3"` (or `{ file, start }` to start partway in). See `assets/songs/README.md`.
-- **Colours**: the `.theme-*` lines at the bottom of `css/wrapped.css`. Add a line to make a new theme.
+- **Colours**: the `.theme-*` lines near the bottom of `css/wrapped.css`. Add a line to make a new theme.
+- **Transitions and backgrounds**: give a slide `transition: "circle"` (or `rise`, `wipe`, `zoom`, `split`) and `motif: "burst"` (or `rings`, `stripes`, `blobs`, `marquee`). Without them, transitions take turns and each kind has a default background. The animations themselves are in `css/wrapped.css`.
 - **A new kind of slide**: add a function to `js/kinds.js` (it gets the slide's object and returns an element), then style it in `css/wrapped.css`.
 - **Player behaviour** (timing, taps, progress bars): `js/main.js`. Default seconds per slide is `settings.duration` in `js/slides.js`.
 

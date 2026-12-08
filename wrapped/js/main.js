@@ -2,7 +2,7 @@
 // forward, the left side to go back, press and hold to pause.
 
 import { settings, slides } from "./slides.js";
-import { kinds } from "./kinds.js";
+import { decor, kinds } from "./kinds.js";
 import * as music from "./music.js";
 
 const player = document.getElementById("player");
@@ -11,6 +11,11 @@ const stage = document.getElementById("stage");
 const barsBox = document.getElementById("bars");
 
 const HOLD_MS = 220;
+// Must match the length of the .in-* animations in css/wrapped.css.
+const TRANSITION_MS = 850;
+// Forward transitions, used in turn when a slide does not name its own.
+const TRANSITIONS = ["circle", "rise", "wipe", "zoom", "split"];
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const bars = slides.map(() => {
   const bar = document.createElement("div");
@@ -24,6 +29,8 @@ let index = 0;
 let elapsed = 0;
 let paused = true;
 let last = performance.now();
+let current = null;
+let cleanup = 0;
 
 function durationOf(slide) {
   return (slide.duration ?? settings.duration) * 1000;
@@ -35,18 +42,48 @@ function songAt(i) {
   return "none";
 }
 
-function show(i) {
+// origin is where the circle transition grows from, in pixels within the player.
+function show(i, origin) {
+  const from = index;
   index = Math.max(0, Math.min(slides.length - 1, i));
+  if (current && index === from && i !== from) return;
   elapsed = 0;
   const slide = slides[index];
   const render = kinds[slide.kind];
   const page = document.createElement("section");
   page.className = `slide kind-${slide.kind} theme-${slide.theme || "dark"}`;
-  page.append(render ? render(slide) : missingKind(slide));
-  stage.replaceChildren(page);
+  page.append(decor(slide), render ? render(slide) : missingKind(slide));
+
+  const direction = Math.sign(index - from);
+  const old = current;
+  finishTransition();
+  if (old && direction && !reducedMotion.matches) {
+    const type = direction < 0 ? "back" : slide.transition || TRANSITIONS[index % TRANSITIONS.length];
+    const rect = player.getBoundingClientRect();
+    page.style.setProperty("--x", (origin ? origin.x : rect.width / 2) + "px");
+    page.style.setProperty("--y", (origin ? origin.y : rect.height * 0.6) + "px");
+    page.style.setProperty("--d", "0.35s");
+    page.classList.add("in-" + type);
+    old.classList.add("out-" + type);
+    stage.append(page);
+    cleanup = setTimeout(finishTransition, TRANSITION_MS);
+  } else {
+    stage.replaceChildren(page);
+  }
+  current = page;
+
   bars.forEach((fill, j) => (fill.style.width = j < index ? "100%" : "0%"));
   history.replaceState(null, "", "#" + (slide.id || index));
   music.playFor(songAt(index));
+}
+
+// Drop the slide that was leaving, so quick taps never stack pages up.
+function finishTransition() {
+  clearTimeout(cleanup);
+  for (const child of [...stage.children]) {
+    if (child === current) child.className = child.className.replace(/\bin-\S+/g, "").trim();
+    else child.remove();
+  }
 }
 
 function missingKind(slide) {
@@ -78,7 +115,7 @@ function release() {
   downAt = 0;
   paused = false;
   clearTimeout(holdTimer);
-  player.classList.remove("paused");
+  player.classList.remove("paused", "held");
   music.setPaused(false);
 }
 player.addEventListener("pointerdown", (event) => {
@@ -87,21 +124,27 @@ player.addEventListener("pointerdown", (event) => {
   downX = event.clientX;
   paused = true;
   player.classList.add("paused");
-  holdTimer = setTimeout(() => music.setPaused(true), HOLD_MS);
+  holdTimer = setTimeout(() => {
+    player.classList.add("held");
+    music.setPaused(true);
+  }, HOLD_MS);
 });
 player.addEventListener("pointerup", (event) => {
   if (!downAt) return;
   const held = performance.now() - downAt;
   release();
   if (held > HOLD_MS) return;
+  const rect = player.getBoundingClientRect();
+  const origin = { x: event.clientX - rect.left, y: event.clientY - rect.top };
   const dx = event.clientX - downX;
-  if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
-  else show(index + (event.clientX < window.innerWidth / 3 ? -1 : 1));
+  if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1), origin);
+  else show(index + (event.clientX - rect.left < rect.width / 3 ? -1 : 1), origin);
 });
 player.addEventListener("pointercancel", () => downAt && release());
 player.addEventListener("contextmenu", (event) => event.preventDefault());
 
 document.addEventListener("keydown", (event) => {
+  if (!startScreen.hidden) return;
   if (event.key === "ArrowRight" || event.key === " ") show(index + 1);
   if (event.key === "ArrowLeft") show(index - 1);
 });
@@ -117,10 +160,16 @@ const found = slides.findIndex((s) => s.id === wanted);
 show(found >= 0 ? found : /^\d+$/.test(wanted) ? Number(wanted) : 0);
 requestAnimationFrame(tick);
 
-// Phones only allow sound after a tap, so nothing starts until this one.
-startScreen.addEventListener("click", () => {
-  startScreen.hidden = true;
-  paused = false;
+// Phones only allow sound after a tap, so nothing starts until this one. The
+// start screen opens like an iris from where she tapped.
+startScreen.addEventListener("click", (event) => {
+  if (startScreen.classList.contains("opening")) return;
+  startScreen.style.setProperty("--x", event.clientX + "px");
+  startScreen.style.setProperty("--y", event.clientY + "px");
+  startScreen.classList.add("opening");
   music.start();
+  current = null;
   show(index);
+  paused = false;
+  setTimeout(() => (startScreen.hidden = true), reducedMotion.matches ? 0 : 900);
 });

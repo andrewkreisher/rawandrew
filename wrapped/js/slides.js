@@ -22,6 +22,12 @@
 //               song: "none"                                (silence)
 //             Slides without a song keep the one from the slide before. The
 //             same song on consecutive slides plays on without restarting.
+//   transition  how this slide arrives when going forward:
+//                 "circle" (grows from where she tapped), "rise", "wipe",
+//                 "zoom" or "split". Without one, slides take turns.
+//   motif     the moving shapes behind it: "burst", "rings", "stripes",
+//               "blobs" or "marquee" (the kicker scrolling in giant letters).
+//               Each kind has its own default.
 
 export const settings = {
   // Seconds per slide when a slide does not set its own duration.
@@ -75,6 +81,7 @@ export const slides = [
     id: "coffee",
     kind: "stat",
     theme: "yellow",
+    motif: "burst",
     kicker: "Caffeinated",
     number: 0,
     unit: "coffees",

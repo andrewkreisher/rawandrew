@@ -6,15 +6,20 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#121212">
   <title>Our Wrapped</title>
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/wrapped.css">
 </head>
 <body>
   <main class="player" id="player">
     <div class="bars" id="bars"></div>
     <div class="stage" id="stage"></div>
+    <div class="hold" aria-hidden="true"><i></i><i></i></div>
   </main>
   <button class="start" id="start" type="button">
-    <span class="start-title">Our Wrapped</span>
+    <span class="start-shapes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="start-kicker">2026</span>
+    <span class="start-title"><span>Our</span> <em>Wrapped</em></span>
+    <span class="start-play" aria-hidden="true"></span>
     <span class="start-hint">Sound on · tap to start</span>
   </button>
   <script type="module" src="js/main.js"></script>
