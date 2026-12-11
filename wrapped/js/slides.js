@@ -9,12 +9,19 @@
 //              number can be a number (it counts up) or any text like "∞"
 //   compare  kicker, title, left: { label, number }, right: { label, number }, note
 //   list     kicker, title, items: [{ name, detail }]   (shown ranked 1, 2, 3...)
-//   top5     kicker, title, items, countdown
+//   top5     message, kicker, title, items, unit, countdown
+//              message shows on its own first (leave it out to skip it).
 //              items: up to 5, best first. Each is just a name in quotes, or
-//              { name, detail, img } for a second line and a picture
-//              (img is a file in assets/photos/; without one, a coloured
-//              square with the first letter stands in). They fly in one by one and
-//              stay. countdown: true reveals 5 first and #1 last.
+//              { name, detail, number, img }: a second line, a number shown
+//              on the right with `unit` after it (like 12 visits), and a
+//              picture (img is a file in assets/photos/; without one, a
+//              coloured square with the first letter stands in). They fly in
+//              one by one and stay. countdown: true reveals 5 first, #1 last.
+//   metric   message, kicker, number, unit, items
+//              message shows on its own first, then the number counts up and
+//              every item is listed 1 to N in a list she can scroll. Items
+//              are names in quotes, or { name, detail }. number defaults to
+//              how many items there are.
 //   text     kicker, text, note
 //   photo    src, caption        (put images in assets/photos/)
 //   wall     kicker, title, sub, photos, timeline
@@ -95,14 +102,16 @@ export const slides = [
     id: "top-restaurants",
     kind: "top5",
     theme: "red",
+    message: "TODO: We ate out a lot this year.",
     kicker: "Where we ate",
     title: "Our top restaurants",
+    unit: "visits",
     items: [
-      { name: "Restaurant 1", detail: "TODO: what we got" },
-      { name: "Restaurant 2", detail: "" },
-      { name: "Restaurant 3", detail: "" },
-      { name: "Restaurant 4", detail: "" },
-      { name: "Restaurant 5", detail: "" },
+      { name: "Restaurant 1", number: 0, detail: "TODO: what we got" },
+      { name: "Restaurant 2", number: 0 },
+      { name: "Restaurant 3", number: 0 },
+      { name: "Restaurant 4", number: 0 },
+      { name: "Restaurant 5", number: 0 },
     ],
   },
   {
@@ -117,17 +126,26 @@ export const slides = [
     note: "",
   },
   {
-    id: "top-movies",
-    kind: "top5",
+    id: "movies",
+    kind: "metric",
     theme: "blue",
+    message: "TODO: Movie nights were kind of our thing.",
     kicker: "Movie nights",
-    title: "Our top movies",
+    unit: "movies watched",
+    // Every movie, in order. The count above the list goes up by itself.
     items: [
-      { name: "Movie 1", detail: "TODO: why it ranks" },
-      { name: "Movie 2", detail: "" },
-      { name: "Movie 3", detail: "" },
-      { name: "Movie 4", detail: "" },
-      { name: "Movie 5", detail: "" },
+      "Movie 1",
+      "Movie 2",
+      "Movie 3",
+      "Movie 4",
+      "Movie 5",
+      "Movie 6",
+      "Movie 7",
+      "Movie 8",
+      "Movie 9",
+      "Movie 10",
+      "Movie 11",
+      "Movie 12",
     ],
   },
   {

@@ -140,6 +140,7 @@ function tick(now) {
 // Taps and holds. Buttons and links inside a slide work normally.
 let downAt = 0;
 let downX = 0;
+let downY = 0;
 let holdTimer = 0;
 function release() {
   downAt = 0;
@@ -152,6 +153,7 @@ player.addEventListener("pointerdown", (event) => {
   if (event.target.closest("button, a, input")) return;
   downAt = performance.now();
   downX = event.clientX;
+  downY = event.clientY;
   paused = true;
   player.classList.add("paused");
   holdTimer = setTimeout(() => {
@@ -167,6 +169,8 @@ player.addEventListener("pointerup", (event) => {
   const rect = player.getBoundingClientRect();
   const origin = { x: event.clientX - rect.left, y: event.clientY - rect.top };
   const dx = event.clientX - downX;
+  // A vertical drag is scrolling a list, not a tap.
+  if (Math.abs(dx) <= 50 && Math.abs(event.clientY - downY) > 30) return;
   if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1), origin);
   else show(index + (event.clientX - rect.left < rect.width / 3 ? -1 : 1), origin);
 });

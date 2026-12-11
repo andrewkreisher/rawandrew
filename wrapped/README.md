@@ -22,7 +22,8 @@ The player also takes these switches in its address, which the admin page uses: 
 ## Change it
 
 - **Words and numbers**: `js/slides.js`. One object per slide, in order. The top of the file lists every kind and its fields. Copy a slide to add one; reorder or delete freely.
-- **Top 5 lists**: `top5` slides in `js/slides.js` (`top-restaurants`, `top-movies`). Replace the placeholder names, best first; each can be a plain name or `{ name, detail, img }`. Add `countdown: true` to reveal #5 first and #1 last.
+- **Top 5 lists**: the `top5` slide `top-restaurants` in `js/slides.js`. Replace the placeholder names, best first, and set each one's `number` of visits. `message` is the line shown on its own first. Add `countdown: true` to reveal #5 first and #1 last.
+- **Movies**: the `metric` slide `movies`. Add every movie to `items`; the count goes up by itself, and the list scrolls once it is longer than the screen.
 - **Photos**: put them in `assets/photos/` and point a `photo` slide's `src` at them.
 - **Songs**: put them in `assets/songs/` and give a slide `song: "file.mp3"` (or `{ file, start }` to start partway in). See `assets/songs/README.md`.
 - **Colours**: the `.theme-*` lines near the bottom of `css/wrapped.css`. Add a line to make a new theme.
@@ -33,3 +34,7 @@ The player also takes these switches in its address, which the admin page uses: 
 ## The old version
 
 The earlier scrolling version is kept in `archive/scroll/`. With the server running, it is at `/archive/scroll/`.
+
+## Live site
+
+Published at https://andrewkreisher.github.io/rawandrew/wrapped/ from the public [rawandrew](https://github.com/andrewkreisher/rawandrew) repo. See `AGENTS.md` for how changes get there.

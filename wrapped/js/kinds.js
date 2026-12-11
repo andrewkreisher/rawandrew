@@ -58,7 +58,8 @@ export const kinds = {
   },
 
   top5(s) {
-    const items = s.items.slice(0, 5).map((item) => (typeof item === "string" ? { name: item } : item));
+    const { node: opener, wait } = intro(s.message);
+    const items = s.items.slice(0, 5).map(asItem);
     const rows = items.map((item, i) => {
       const blank = () => el("div", "art blank", (item.name || "?").trim().charAt(0).toUpperCase());
       const art = item.img ? el("img", "art") : blank();
@@ -67,18 +68,46 @@ export const kinds = {
         art.alt = "";
         art.onerror = () => art.replaceWith(blank());
       }
+      const count =
+        item.number == null ? null : el("p", "count", el("b", "", String(item.number)), el("span", "", s.unit));
       const row = el(
         "li",
         i === 0 ? "pick first" : "pick",
         el("span", "rank", String(i + 1)),
         art,
         el("div", "words", el("p", "name", item.name), el("p", "detail", item.detail)),
+        count,
       );
       const order = s.countdown ? items.length - 1 - i : i;
-      row.style.animationDelay = `calc(var(--d, 0s) + ${TOP5_START + order * TOP5_GAP}s)`;
+      row.style.animationDelay = `calc(var(--d, 0s) + var(--wait, 0s) + ${TOP5_START + order * TOP5_GAP}s)`;
       return row;
     });
-    return wrap(el("p", "kicker", s.kicker), words("h2", "title", s.title), el("ol", "picks", ...rows));
+    const content = wrap(el("p", "kicker", s.kicker), words("h2", "title", s.title), el("ol", "picks", ...rows));
+    content.style.setProperty("--wait", wait + "s");
+    return fragment(opener, content);
+  },
+
+  metric(s) {
+    const { node: opener, wait } = intro(s.message);
+    const items = s.items.map(asItem);
+    const rows = items.map((item, i) => {
+      const row = el(
+        "li",
+        "entry",
+        el("span", "rank", String(i + 1)),
+        el("div", "words", el("p", "name", item.name), el("p", "detail", item.detail)),
+      );
+      row.style.setProperty("--i", Math.min(i, 8));
+      return row;
+    });
+    const total = s.number ?? items.length;
+    const content = wrap(
+      el("p", "kicker", s.kicker),
+      el("div", "headline", countUp(el("div", "number", ""), total, wait * 1000), el("p", "unit", s.unit)),
+      el("ol", "scroller", ...rows),
+    );
+    content.style.setProperty("--wait", wait + "s");
+    return fragment(opener, content);
   },
 
   text(s) {
@@ -162,6 +191,7 @@ const MOTIFS = {
   compare: "stripes",
   list: "blobs",
   top5: "blobs",
+  metric: "rings",
   text: "marquee",
   photo: "blobs",
   ask: "burst",
@@ -188,6 +218,31 @@ const COUNT_DELAY = 700;
 // When the first top-5 pick flies in, and the seconds between picks.
 const TOP5_START = 0.9;
 const TOP5_GAP = 0.55;
+
+// A line shown on its own before the rest of a slide arrives. `wait` is
+// when the rest starts, in seconds.
+function intro(message) {
+  const wait = introWait(message);
+  if (!message) return { node: null, wait };
+  const node = el("div", "opener", words("p", "quote", message, 110));
+  node.style.setProperty("--leave", wait - 0.5 + "s");
+  return { node, wait };
+}
+
+function introWait(message) {
+  if (!message) return 0;
+  return Math.min(4.5, 1.6 + String(message).split(/\s+/).length * 0.18);
+}
+
+function asItem(item) {
+  return typeof item === "string" ? { name: item } : item;
+}
+
+function fragment(...nodes) {
+  const box = document.createDocumentFragment();
+  for (const node of nodes) if (node) box.append(node);
+  return box;
+}
 
 function wrap(...children) {
   return el("div", "content", ...children);
@@ -226,7 +281,8 @@ function words(tag, className, text, gap = 70) {
 // show the hint to tap on.
 export function readyAfter(slide) {
   if (slide.kind === "wall" && slide.timeline) return timing(wallPhotos(slide.photos).length).wait + 2;
-  if (slide.kind === "top5") return TOP5_START + (Math.min(5, slide.items.length) - 1) * TOP5_GAP + 1;
+  if (slide.kind === "top5") return introWait(slide.message) + TOP5_START + (Math.min(5, slide.items.length) - 1) * TOP5_GAP + 1;
+  if (slide.kind === "metric") return introWait(slide.message) + 2.6;
   return 2.5;
 }
 
@@ -346,12 +402,12 @@ function wallTile({ src, label }, k, shape) {
   return tile;
 }
 
-function countUp(node, target) {
+function countUp(node, target, wait = 0) {
   if (typeof target !== "number") {
     node.textContent = target ?? "";
     return node;
   }
-  const start = performance.now() + COUNT_DELAY;
+  const start = performance.now() + COUNT_DELAY + wait;
   const length = 1400;
   const step = (now) => {
     const t = Math.min(1, Math.max(0, (now - start) / length));
