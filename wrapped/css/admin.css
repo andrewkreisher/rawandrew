@@ -5,13 +5,6 @@
   font-display: swap;
   src: url("../assets/fonts/figtree-latin.woff2") format("woff2");
 }
-@font-face {
-  font-family: "Bodoni Moda";
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../assets/fonts/bodoni-moda-500-italic-latin.woff2") format("woff2");
-}
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -60,7 +53,7 @@ input[type="checkbox"] { accent-color: var(--green); width: 16px; height: 16px; 
   border-bottom: 1px solid var(--line);
 }
 .top h1 { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.03em; }
-.top h1 em { font-family: "Bodoni Moda", serif; font-weight: 500; color: var(--green); }
+.top h1 em { font-style: normal; font-weight: 300; color: var(--green); }
 .totals { flex: 1; color: var(--muted); }
 
 .admin { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(340px, 460px) 1fr; }

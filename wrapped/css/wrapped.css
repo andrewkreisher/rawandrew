@@ -5,24 +5,9 @@
   font-display: swap;
   src: url("../assets/fonts/figtree-latin.woff2") format("woff2");
 }
-@font-face {
-  font-family: "Bodoni Moda";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../assets/fonts/bodoni-moda-500-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Bodoni Moda";
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../assets/fonts/bodoni-moda-500-italic-latin.woff2") format("woff2");
-}
 
 :root {
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --ease-out: cubic-bezier(0.2, 0.9, 0.1, 1);
   --ease-in-out: cubic-bezier(0.75, 0, 0.2, 1);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -205,10 +190,10 @@ html, body {
 }
 .big { font-size: clamp(3.2rem, 17vw, 5.4rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.045em; }
 .title { font-size: clamp(2rem, 10vw, 2.6rem); font-weight: 900; line-height: 1; letter-spacing: -0.035em; margin-bottom: 24px; }
-.sub { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.45rem; line-height: 1.2; margin-top: 22px; }
+.sub { font-weight: 500; font-size: 1.35rem; line-height: 1.25; letter-spacing: -0.01em; margin-top: 22px; }
 .number { font-size: clamp(6rem, 36vw, 10.5rem); font-weight: 900; line-height: 0.85; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
 .number.landed { animation: pop 0.5s var(--ease-out); }
-.unit { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 2.2rem; line-height: 1; margin-top: 6px; }
+.unit { font-weight: 600; font-size: 1.9rem; line-height: 1; letter-spacing: -0.02em; margin-top: 6px; }
 .label { font-size: 1.2rem; font-weight: 700; margin-top: 8px; }
 .note { font-size: 1rem; font-weight: 500; margin-top: 26px; opacity: 0.85; max-width: 30ch; }
 
@@ -218,7 +203,7 @@ html, body {
 .side.win { transform: scale(1.08); }
 .side.win .label::after { content: " ♥"; }
 .kind-compare .number { font-size: clamp(3.8rem, 21vw, 6.4rem); }
-.vs { font-family: var(--serif); font-style: italic; font-size: 1.6rem; opacity: 0.7; padding-bottom: 2.4rem; }
+.vs { font-weight: 600; font-size: 1.3rem; opacity: 0.7; padding-bottom: 2.4rem; }
 .meter { display: flex; gap: 4px; height: 12px; margin-top: 22px; }
 .meter .fill { flex: 1 1 0; min-width: 6px; border-radius: 999px; background: var(--fg); transition: flex-grow 1.4s var(--ease-out); }
 .meter .fill + .fill { opacity: 0.4; }
@@ -245,7 +230,7 @@ html, body {
 .row:first-child .rank { color: var(--fg); font-size: 3.4rem; }
 .row:first-child .name { font-size: 1.5rem; }
 .name { font-size: 1.2rem; font-weight: 800; line-height: 1.15; }
-.detail { font-family: var(--serif); font-style: italic; font-size: 1rem; opacity: 0.85; }
+.detail { font-weight: 500; font-size: 0.95rem; opacity: 0.85; }
 
 /* top5: each pick flies in on its own delay (set in kinds.js) and stays */
 .kind-top5 .content > .picks { animation: none; }
@@ -281,7 +266,7 @@ html, body {
 .pick .words { flex: 1; }
 .count { flex: none; text-align: right; line-height: 1; }
 .count b { display: block; font-size: 1.6rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-.count span { font-family: var(--serif); font-style: italic; font-size: 0.9rem; opacity: 0.85; }
+.count span { font-weight: 600; font-size: 0.8rem; opacity: 0.85; }
 .pick.first .count b { font-size: 2rem; }
 
 /* A message on its own before the rest of the slide (top5 and metric) */
@@ -346,10 +331,10 @@ html, body {
 .facts { display: grid; gap: 10px; margin-top: 26px; }
 .fact { padding: 14px 18px; border-radius: 16px; background: color-mix(in srgb, var(--fg) 12%, transparent); }
 .fact dt { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
-.fact dd { font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1.15; margin-top: 4px; }
+.fact dd { font-weight: 700; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.02em; margin-top: 4px; }
 
 /* text */
-.quote { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(2.3rem, 11vw, 3.3rem); line-height: 1.05; letter-spacing: -0.01em; }
+.quote { font-weight: 700; font-size: clamp(2.1rem, 10vw, 3rem); line-height: 1.08; letter-spacing: -0.035em; }
 
 /* photo: a Polaroid that develops */
 .kind-photo .content { display: flex; justify-content: center; }
@@ -385,7 +370,7 @@ html, body {
   animation: develop 3s calc(var(--d, 0s) + 0.6s) ease-out both;
 }
 .pic.missing { display: grid; place-items: center; background: #2a2a2a; color: #ddd; white-space: pre-line; text-align: center; padding: 20px; font-size: 0.95rem; }
-.caption { font-family: var(--serif); font-style: italic; font-size: 1.35rem; text-align: center; padding: 14px 6px 18px; }
+.caption { font-weight: 600; font-size: 1.2rem; text-align: center; padding: 14px 6px 18px; }
 
 /* wall: a tilted wall of photos that fly in, then drift in opposite directions */
 .kind-wall { align-items: flex-end; }
@@ -520,14 +505,14 @@ html, body {
   left: 0;
   right: 0;
   text-align: center;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.5rem;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   text-shadow: 0 2px 12px rgb(0 0 0 / 0.4);
   animation: rise 0.7s var(--ease-out) both;
 }
-.when b { font-family: var(--sans); font-style: normal; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; opacity: 0.7; vertical-align: 0.25em; }
+.when b { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; opacity: 0.7; vertical-align: 0.25em; }
 .up .when { top: 20px; }
 .down .when { bottom: 20px; }
 
@@ -602,7 +587,7 @@ html, body {
 }
 .btn:active { transform: scale(0.96); }
 .btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); animation: nudge 2.4s 2s ease-in-out infinite; }
-.reply { font-family: var(--serif); font-style: italic; font-size: 2rem; line-height: 1.15; margin-top: 32px; }
+.reply { font-weight: 700; font-size: 1.9rem; letter-spacing: -0.03em; line-height: 1.15; margin-top: 32px; }
 .reply:not(.shown) { display: none; }
 .reply.shown { animation: rise 0.8s var(--ease-out) both; }
 
@@ -730,7 +715,7 @@ html, body {
 .start-kicker { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.3em; padding: 7px 14px 6px; border-radius: 999px; background: #fff; color: #121212; animation: rise 0.8s 0.1s var(--ease-out) both; }
 .start-title { display: flex; flex-direction: column; align-items: center; line-height: 0.85; text-shadow: 0 4px 30px rgb(0 0 0 / 0.35); animation: rise 0.9s 0.2s var(--ease-out) both; }
 .start-title span { font-size: clamp(3.5rem, 18vw, 6rem); font-weight: 900; letter-spacing: -0.05em; }
-.start-title em { font-family: var(--serif); font-weight: 500; font-size: clamp(3.8rem, 19vw, 6.4rem); letter-spacing: -0.02em; }
+.start-title em { font-style: normal; font-weight: 300; font-size: clamp(3.8rem, 19vw, 6.4rem); letter-spacing: -0.05em; }
 .start-play {
   position: relative;
   width: 78px;
