@@ -9,6 +9,12 @@
 //              number can be a number (it counts up) or any text like "∞"
 //   compare  kicker, title, left: { label, number }, right: { label, number }, note
 //   list     kicker, title, items: [{ name, detail }]   (shown ranked 1, 2, 3...)
+//   top5     kicker, title, items, countdown
+//              items: up to 5, best first. Each is just a name in quotes, or
+//              { name, detail, img } for a second line and a picture
+//              (img is a file in assets/photos/; without one, a coloured
+//              square with the first letter stands in). They fly in one by one and
+//              stay. countdown: true reveals 5 first and #1 last.
 //   text     kicker, text, note
 //   photo    src, caption        (put images in assets/photos/)
 //   wall     kicker, title, sub, photos, timeline
@@ -86,6 +92,20 @@ export const slides = [
     note: "TODO: usual order?",
   },
   {
+    id: "top-restaurants",
+    kind: "top5",
+    theme: "red",
+    kicker: "Where we ate",
+    title: "Our top restaurants",
+    items: [
+      { name: "Restaurant 1", detail: "TODO: what we got" },
+      { name: "Restaurant 2", detail: "" },
+      { name: "Restaurant 3", detail: "" },
+      { name: "Restaurant 4", detail: "" },
+      { name: "Restaurant 5", detail: "" },
+    ],
+  },
+  {
     id: "coffee",
     kind: "stat",
     theme: "yellow",
@@ -97,15 +117,17 @@ export const slides = [
     note: "",
   },
   {
-    id: "movies",
-    kind: "list",
+    id: "top-movies",
+    kind: "top5",
     theme: "blue",
     kicker: "Movie nights",
-    title: "0 movies watched",
+    title: "Our top movies",
     items: [
-      { name: "TODO movie", detail: "why it ranks" },
-      { name: "TODO movie", detail: "" },
-      { name: "TODO movie", detail: "" },
+      { name: "Movie 1", detail: "TODO: why it ranks" },
+      { name: "Movie 2", detail: "" },
+      { name: "Movie 3", detail: "" },
+      { name: "Movie 4", detail: "" },
+      { name: "Movie 5", detail: "" },
     ],
   },
   {

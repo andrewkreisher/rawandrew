@@ -47,6 +47,7 @@ function filesOf(s) {
   const files = [];
   if (s.kind === "photo" && s.src) files.push(s.src);
   if (s.kind === "wall" && Array.isArray(s.photos)) files.push(...s.photos.map((p) => p.src || p));
+  if (s.kind === "top5") files.push(...s.items.map((item) => item.img).filter(Boolean));
   const song = songFile(s.song);
   if (song) files.push("assets/songs/" + song);
   return files;

@@ -57,6 +57,30 @@ export const kinds = {
     return wrap(el("p", "kicker", s.kicker), words("h2", "title", s.title), el("ol", "rows", ...items));
   },
 
+  top5(s) {
+    const items = s.items.slice(0, 5).map((item) => (typeof item === "string" ? { name: item } : item));
+    const rows = items.map((item, i) => {
+      const blank = () => el("div", "art blank", (item.name || "?").trim().charAt(0).toUpperCase());
+      const art = item.img ? el("img", "art") : blank();
+      if (item.img) {
+        art.src = item.img;
+        art.alt = "";
+        art.onerror = () => art.replaceWith(blank());
+      }
+      const row = el(
+        "li",
+        i === 0 ? "pick first" : "pick",
+        el("span", "rank", String(i + 1)),
+        art,
+        el("div", "words", el("p", "name", item.name), el("p", "detail", item.detail)),
+      );
+      const order = s.countdown ? items.length - 1 - i : i;
+      row.style.animationDelay = `calc(var(--d, 0s) + ${TOP5_START + order * TOP5_GAP}s)`;
+      return row;
+    });
+    return wrap(el("p", "kicker", s.kicker), words("h2", "title", s.title), el("ol", "picks", ...rows));
+  },
+
   text(s) {
     return wrap(el("p", "kicker", s.kicker), words("p", "quote", s.text, 110), el("p", "note", s.note));
   },
@@ -137,6 +161,7 @@ const MOTIFS = {
   stat: "rings",
   compare: "stripes",
   list: "blobs",
+  top5: "blobs",
   text: "marquee",
   photo: "blobs",
   ask: "burst",
@@ -160,6 +185,9 @@ export function decor(slide) {
 }
 
 const COUNT_DELAY = 700;
+// When the first top-5 pick flies in, and the seconds between picks.
+const TOP5_START = 0.9;
+const TOP5_GAP = 0.55;
 
 function wrap(...children) {
   return el("div", "content", ...children);
@@ -198,6 +226,7 @@ function words(tag, className, text, gap = 70) {
 // show the hint to tap on.
 export function readyAfter(slide) {
   if (slide.kind === "wall" && slide.timeline) return timing(wallPhotos(slide.photos).length).wait + 2;
+  if (slide.kind === "top5") return TOP5_START + (Math.min(5, slide.items.length) - 1) * TOP5_GAP + 1;
   return 2.5;
 }
 

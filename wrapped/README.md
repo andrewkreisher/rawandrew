@@ -22,6 +22,7 @@ The player also takes these switches in its address, which the admin page uses: 
 ## Change it
 
 - **Words and numbers**: `js/slides.js`. One object per slide, in order. The top of the file lists every kind and its fields. Copy a slide to add one; reorder or delete freely.
+- **Top 5 lists**: `top5` slides in `js/slides.js` (`top-restaurants`, `top-movies`). Replace the placeholder names, best first; each can be a plain name or `{ name, detail, img }`. Add `countdown: true` to reveal #5 first and #1 last.
 - **Photos**: put them in `assets/photos/` and point a `photo` slide's `src` at them.
 - **Songs**: put them in `assets/songs/` and give a slide `song: "file.mp3"` (or `{ file, start }` to start partway in). See `assets/songs/README.md`.
 - **Colours**: the `.theme-*` lines near the bottom of `css/wrapped.css`. Add a line to make a new theme.
