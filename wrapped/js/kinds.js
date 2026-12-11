@@ -110,6 +110,22 @@ export const kinds = {
     return fragment(opener, content);
   },
 
+  twin(s) {
+    const { node: opener, wait } = intro(s.message);
+    const pair = el("div", "pair", el("i", "you"), el("i", "them"));
+    pair.setAttribute("aria-hidden", "true");
+    const facts = (s.facts || []).map((fact) => el("div", "fact", el("dt", "", fact.label), el("dd", "", fact.value)));
+    const content = wrap(
+      el("p", "kicker", s.kicker),
+      pair,
+      words("h2", "who", `A ${s.age}-year-old in ${s.place}`),
+      facts.length ? el("dl", "facts", ...facts) : null,
+      el("p", "note", s.note),
+    );
+    content.style.setProperty("--wait", wait + "s");
+    return fragment(opener, content);
+  },
+
   text(s) {
     return wrap(el("p", "kicker", s.kicker), words("p", "quote", s.text, 110), el("p", "note", s.note));
   },
@@ -192,6 +208,7 @@ const MOTIFS = {
   list: "blobs",
   top5: "blobs",
   metric: "rings",
+  twin: "blobs",
   text: "marquee",
   photo: "blobs",
   ask: "burst",
@@ -283,6 +300,7 @@ export function readyAfter(slide) {
   if (slide.kind === "wall" && slide.timeline) return timing(wallPhotos(slide.photos).length).wait + 2;
   if (slide.kind === "top5") return introWait(slide.message) + TOP5_START + (Math.min(5, slide.items.length) - 1) * TOP5_GAP + 1;
   if (slide.kind === "metric") return introWait(slide.message) + 2.6;
+  if (slide.kind === "twin") return introWait(slide.message) + 3;
   return 2.5;
 }
 

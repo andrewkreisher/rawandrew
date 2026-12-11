@@ -22,6 +22,10 @@
 //              every item is listed 1 to N in a list she can scroll. Items
 //              are names in quotes, or { name, detail }. number defaults to
 //              how many items there are.
+//   twin     message, kicker, age, place, facts, note
+//              like Spotify's Audio Twin. message shows on its own first,
+//              then "A <age>-year-old in <place>" and each fact as a card.
+//              facts: [{ label, value }], e.g. a top genre in common.
 //   text     kicker, text, note
 //   photo    src, caption        (put images in assets/photos/)
 //   wall     kicker, title, sub, photos, timeline
@@ -171,6 +175,16 @@ export const slides = [
       "assets/photos/months/11.jpg",
       "assets/photos/months/12.jpg",
     ],
+  },
+  {
+    id: "twin",
+    kind: "twin",
+    theme: "purple",
+    message: "Somewhere out there, someone listens just like you.",
+    kicker: "Your Audio Twin",
+    age: 27,
+    place: "Puerto Rico",
+    facts: [{ label: "Top genre in common", value: "TODO genre" }],
   },
   {
     id: "words",
