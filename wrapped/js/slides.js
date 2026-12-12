@@ -58,8 +58,14 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //              tour: true glides through each photo & monthly cluster in one
 //              continuous 3D shot, then pulls back into the drifting wall of
 //              every photo. timeline: true uses the older Polaroid line.
-//   ask      kicker, title, yes, no, afterYes, afterNo
+//   ask      kicker, title, yes, no, yesTo, noTo
 //              shown as a letter that unfolds; looks best with theme "letter".
+//              yesTo and noTo are the ids of the slides each button opens.
+//   answer   kicker, title, src, caption, again, back
+//              where a button on the question leads. src is a photo shown
+//              in the middle (a stand-in shows until the file is there).
+//              again is a button at the bottom that goes back to the slide
+//              with the id in `back`.
 //   crossword  kicker, title, grid, clues, solved
 //              a playable mini crossword. grid is one text per row, with #
 //              for a black square; numbering is worked out from it. clues
@@ -72,6 +78,9 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //
 // Optional on any slide:
 //   id        a name, so ?slide=<id> opens straight on it while you work
+//   branch    true for slides only reached from a button (like the answers
+//             to the question). Keep them at the end; tapping on never
+//             reaches them, and tapping back goes to the slide named in `back`.
 //   duration  seconds before it moves on by itself (0 = waits for a tap,
 //             the default; see settings below)
 //   song      a file in assets/songs/ to play on this slide:
@@ -387,8 +396,27 @@ export const slides = [
     title: "TODO: the question?",
     song: { file: "prboyfriend.mp3", start: 5, end: 50},
     yes: "Yes",
-    no: "Ask me in person",
-    afterYes: "TODO: after yes",
-    afterNo: "TODO: after ask in person",
+    no: "No",
+    yesTo: "yes",
+    noTo: "no",
+  },
+  // Only reached from the buttons on the question above.
+  {
+    id: "yes",
+    kind: "answer",
+    theme: "letter",
+    branch: true,
+    back: "ask",
+  },
+  {
+    id: "no",
+    kind: "answer",
+    theme: "letter",
+    branch: true,
+    back: "ask",
+    // TODO: put the picture at this path (or change it), and the song in assets/songs/.
+    src: "assets/photos/no.jpg",
+    song: "TODO-no-song.mp3",
+    again: "Are you sure? Answer again...",
   },
 ];

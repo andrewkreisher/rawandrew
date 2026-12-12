@@ -866,6 +866,12 @@ html, body {
 }
 .letter .buttons { animation: rise 0.7s var(--ease-out) calc(var(--d, 0s) + 1.5s) both; }
 .letter .reply { font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-weight: 500; }
+
+/* answer: where yes or no leads. A photo in the middle, a way back at the bottom */
+.kind-answer .content { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.kind-answer .frame { margin: auto 0; }
+.kind-answer .content > .frame { animation-delay: calc(var(--d, 0s) + 0.2s); }
+.kind-answer .again { align-self: stretch; margin-top: 24px; animation-delay: calc(var(--d, 0s) + 1.6s); }
 .seal {
   position: absolute;
   top: -28px;

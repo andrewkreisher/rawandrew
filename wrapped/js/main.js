@@ -30,7 +30,11 @@ const dev = {
 };
 music.setMuted(params.has("mute"));
 
-const bars = slides.map(() => {
+// Slides marked `branch` are only reached from a button, never by tapping on.
+const firstBranch = slides.findIndex((s) => s.branch);
+const lastMain = firstBranch < 0 ? slides.length - 1 : firstBranch - 1;
+
+const bars = slides.slice(0, lastMain + 1).map(() => {
   const bar = document.createElement("div");
   bar.className = "bar";
   bar.append(document.createElement("i"));
@@ -53,6 +57,18 @@ function songAt(i) {
   return slides[i].song ?? "none";
 }
 
+// A tap forward or back. A branch slide only steps back, to the slide it
+// names in `back`.
+function step(by, origin) {
+  const slide = slides[index];
+  if (!slide.branch) {
+    if (index + by <= lastMain) show(index + by, origin);
+    return;
+  }
+  const back = slides.findIndex((s) => s.id === slide.back);
+  if (by < 0) show(back < 0 ? lastMain : back, origin);
+}
+
 // origin is where the circle transition grows from, in pixels within the player.
 // forced names a transition to use even when the slide is shown again.
 function show(i, origin, forced) {
@@ -65,7 +81,7 @@ function show(i, origin, forced) {
   const page = document.createElement("section");
   page.className = `slide kind-${slide.kind} theme-${slide.theme || "dark"}`;
   page.append(decor(slide), render ? render(slide) : missingKind(slide));
-  if (durationOf(slide) === 0 && index < slides.length - 1) {
+  if (durationOf(slide) === 0 && index < lastMain) {
     const hint = document.createElement("div");
     hint.className = "tap-hint";
     hint.setAttribute("aria-hidden", "true");
@@ -93,7 +109,7 @@ function show(i, origin, forced) {
   }
   current = page;
 
-  bars.forEach((fill, j) => (fill.style.width = j < index ? "100%" : "0%"));
+  bars.forEach((fill, j) => (fill.style.width = j < index || slide.branch ? "100%" : "0%"));
   history.replaceState(null, "", "#" + (slide.id || index));
   music.playFor(songAt(index));
   if (parent !== window) parent.postMessage({ event: "slide", index }, location.origin);
@@ -127,11 +143,11 @@ function tick(now) {
   const length = durationOf(slides[index]);
   if (!paused && !dev.hold && length > 0) {
     elapsed += dt;
-    if (elapsed >= length && index < slides.length - 1) show(index + 1);
+    if (elapsed >= length && index < lastMain) show(index + 1);
     else elapsed = Math.min(elapsed, length);
   }
   const fill = bars[index];
-  fill.style.width = length > 0 ? (elapsed / length) * 100 + "%" : "100%";
+  if (fill) fill.style.width = length > 0 ? (elapsed / length) * 100 + "%" : "100%";
   requestAnimationFrame(tick);
 }
 
@@ -169,8 +185,8 @@ player.addEventListener("pointerup", (event) => {
   const dx = event.clientX - downX;
   // A vertical drag is scrolling a list, not a tap.
   if (Math.abs(dx) <= 50 && Math.abs(event.clientY - downY) > 30) return;
-  if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1), origin);
-  else show(index + (event.clientX - rect.left < rect.width / 3 ? -1 : 1), origin);
+  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1, origin);
+  else step(event.clientX - rect.left < rect.width / 3 ? -1 : 1, origin);
 });
 player.addEventListener("pointercancel", () => downAt && release());
 player.addEventListener("contextmenu", (event) => event.preventDefault());
@@ -184,10 +200,20 @@ document.addEventListener("wrapped:next", (event) => {
   show(index + 1, origin, "circle");
 });
 
+// A button that jumps to a slide by id, like the answers to the question.
+document.addEventListener("wrapped:goto", (event) => {
+  const to = slides.findIndex((s) => s.id === event.detail.id);
+  if (to < 0) return console.warn("No slide with id", event.detail.id);
+  const rect = player.getBoundingClientRect();
+  const btn = event.detail.from.getBoundingClientRect();
+  const origin = { x: btn.left - rect.left + btn.width / 2, y: btn.top - rect.top + btn.height / 2 };
+  show(to, origin, "circle");
+});
+
 document.addEventListener("keydown", (event) => {
   if (!startScreen.hidden || event.target.closest?.("input, [data-play]")) return;
-  if (event.key === "ArrowRight" || event.key === " ") show(index + 1);
-  if (event.key === "ArrowLeft") show(index - 1);
+  if (event.key === "ArrowRight" || event.key === " ") step(1);
+  if (event.key === "ArrowLeft") step(-1);
 });
 
 document.addEventListener("visibilitychange", () => {
@@ -215,8 +241,8 @@ addEventListener("message", (event) => {
     if (to === index) jump(to > 0 ? to - 1 : to + 1);
     setTimeout(() => show(to, null, transition), to === index ? 500 : 0);
   }
-  if (cmd === "next") show(index + 1);
-  if (cmd === "prev") show(index - 1);
+  if (cmd === "next") step(1);
+  if (cmd === "prev") step(-1);
   if (cmd === "replay") jump(index);
   if (cmd === "hold") dev.hold = on;
   if (cmd === "transition") dev.transition = transition || null;

@@ -231,30 +231,50 @@ export const kinds = {
   },
 
   ask(s) {
-    const reply = el("p", "reply", "");
-    const choose = (text, burst) => (event) => {
-      if (burst) hearts(event.currentTarget);
-      buttons.remove();
-      reply.textContent = text;
-      reply.classList.add("shown");
+    const choose = (to, burst) => (event) => {
+      const btn = event.currentTarget;
+      yes.disabled = no.disabled = true;
+      if (burst) hearts(btn);
+      // Long enough for the hearts to be seen before the slide changes.
+      setTimeout(() => goTo(to, btn), burst ? 700 : 0);
     };
     const yes = el("button", "btn primary", s.yes);
     const no = el("button", "btn", s.no);
-    yes.onclick = choose(s.afterYes, true);
-    no.onclick = choose(s.afterNo, false);
-    const buttons = el("div", "buttons", yes, no);
+    yes.onclick = choose(s.yesTo, true);
+    no.onclick = choose(s.noTo, false);
     const letter = el(
       "div",
       "letter",
       el("span", "seal", "♥"),
       el("p", "kicker", s.kicker),
       words("h1", "big", s.title),
-      buttons,
-      reply,
+      el("div", "buttons", yes, no),
     );
     return wrap(letter);
   },
+
+  answer(s) {
+    let pic = null;
+    if (s.src) {
+      const img = el("img", "pic");
+      img.src = s.src;
+      img.alt = s.caption || "";
+      img.onerror = () => img.replaceWith(el("div", "pic missing", "Photo goes here:\n" + s.src));
+      pic = el("figure", "frame", img, el("figcaption", "caption", s.caption));
+    }
+    let again = null;
+    if (s.again) {
+      again = el("button", "btn again", s.again);
+      again.onclick = () => goTo(s.back, again);
+    }
+    return wrap(el("p", "kicker", s.kicker), words("h2", "big", s.title), pic, again);
+  },
 };
+
+// Jumps to the slide with this id, growing out of the button.
+function goTo(id, from) {
+  document.dispatchEvent(new CustomEvent("wrapped:goto", { detail: { id, from } }));
+}
 
 // The moving shapes behind a slide. Each kind has a default; a slide can pick
 // another with `motif` (see the list at the top of slides.js).
@@ -271,6 +291,7 @@ const MOTIFS = {
   text: "marquee",
   photo: "blobs",
   ask: "hearts",
+  answer: "hearts",
   wall: "none",
   crossword: "stripes",
   krillion: "none",
