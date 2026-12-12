@@ -28,8 +28,9 @@ export const kinds = {
   },
 
   compare(s) {
+    const { node: opener, wait } = intro(s.message);
     const side = (part) =>
-      el("div", "side", countUp(el("div", "number", ""), part.number), el("p", "label", part.label));
+      el("div", "side", countUp(el("div", "number", ""), part.number, wait * 1000), el("p", "label", part.label));
     const left = side(s.left);
     const right = side(s.right);
     const a = Number(s.left.number) || 0;
@@ -39,14 +40,16 @@ export const kinds = {
       fills[0].style.flexGrow = a + b ? a / (a + b) : 0.5;
       fills[1].style.flexGrow = a + b ? b / (a + b) : 0.5;
       if (a !== b) (a > b ? left : right).classList.add("win");
-    }, COUNT_DELAY);
-    return wrap(
+    }, COUNT_DELAY + wait * 1000);
+    const content = wrap(
       el("p", "kicker", s.kicker),
       words("h2", "title", s.title),
       el("div", "sides", left, el("div", "vs", "vs"), right),
       el("div", "meter", ...fills),
-      el("p", "note", s.note),
+      s.note ? el("p", "note", s.note) : null,
     );
+    content.style.setProperty("--wait", wait + "s");
+    return fragment(opener, content);
   },
 
   list(s) {
@@ -85,7 +88,7 @@ export const kinds = {
     tally.classList.add("tally");
     tally.style.setProperty("--wait", wait + "s");
     tally.style.setProperty("--leave", wait + FEAST_HOLD - 0.5 + "s");
-    const board = wrap(el("p", "kicker", s.kicker), words("h2", "title", s.title), rankedPicks(s));
+    const board = wrap(el("p", "kicker", s.listKicker || s.kicker), words("h2", "title", s.title), rankedPicks(s));
     board.style.setProperty("--wait", wait + FEAST_HOLD + "s");
     return fragment(opener, tally, board);
   },
@@ -292,7 +295,7 @@ function intro(message) {
 
 function introWait(message) {
   if (!message) return 0;
-  return Math.min(4.5, 1.6 + String(message).split(/\s+/).length * 0.18);
+  return Math.min(6, 1.6 + String(message).split(/\s+/).length * 0.18);
 }
 
 function asItem(item) {
@@ -317,7 +320,7 @@ function rankedPicks(s) {
       i === 0 ? "pick first" : "pick",
       el("span", "rank", String(i + 1)),
       art,
-      el("div", "words", el("p", "name", item.name), el("p", "detail", item.detail)),
+      el("div", "words", el("p", "name", item.name), item.detail ? el("p", "detail", item.detail) : null),
       count,
     );
     const order = s.countdown ? items.length - 1 - i : i;
@@ -379,6 +382,7 @@ export function readyAfter(slide) {
   if (slide.kind === "metric") return introWait(slide.message) + 2.6;
   if (slide.kind === "twin") return introWait(slide.message) + 3;
   if (slide.kind === "weddings") return introWait(slide.message) + 2.8;
+  if (slide.kind === "compare") return introWait(slide.message) + 2.5;
   return 2.5;
 }
 

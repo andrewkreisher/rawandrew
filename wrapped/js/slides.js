@@ -9,7 +9,8 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //   title    kicker, title, sub
 //   stat     kicker, number, unit, label, note
 //              number can be a number (it counts up) or any text like "∞"
-//   compare  kicker, title, left: { label, number }, right: { label, number }, note
+//   compare  message, kicker, title, left: { label, number }, right: { label, number }, note
+//              message shows on its own first (leave it out to skip it).
 //   list     kicker, title, items: [{ name, detail }]   (shown ranked 1, 2, 3...)
 //   top5     message, kicker, title, items, unit, countdown
 //              message shows on its own first (leave it out to skip it).
@@ -24,12 +25,13 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //              every item is listed 1 to N in a list she can scroll. Items
 //              are names in quotes, or { name, detail }. number defaults to
 //              how many items there are.
-//   feast    message, kicker, number, unit, label, title, items, countdown
+//   feast    message, kicker, number, unit, label, title, listKicker, items, countdown
 //              a metric that turns into a top 5. message shows on its own
-//              first, then the number of feasts counts up (number, or the
-//              visits added together) and leaves. Then a top 5 of places
-//              flies in. items are the same as top5. unit is the word after
-//              the big number and after each place's visits.
+//              first, then the number counts up (number, or the visits added
+//              together) and leaves. Then a top 5 of places flies in. items
+//              are the same as top5. unit is the word after the big number
+//              and after each place's visits. listKicker replaces kicker on
+//              the top 5 when the count and the list should be labeled apart.
 //   weddings message, kicker, number, unit, label, items, note
 //              message shows on its own first, then the number counts up
 //              (it defaults to how many items there are) and each wedding
@@ -100,11 +102,11 @@ export const slides = [
     id: "sotd",
     kind: "compare",
     theme: "pink",
+    message: "Our first song of the day was sent on x date, and since then we have sent each other 103 SOTDs!",
     kicker: "Song of the Day",
     title: "Songs sent",
     left: { label: "Me → you", number: 49 },
     right: { label: "You → me", number: 54 },
-    note: "TODO: who's winning?",
   },
   {
     id: "top-songs",
@@ -122,28 +124,21 @@ export const slides = [
   },
   {
     id: "restaurant",
-    kind: "stat",
+    kind: "feast",
     theme: "orange",
+    message: "We ate out a lot this year.",
     kicker: "Our spot",
-    number: 0,
+    number: 13,
     unit: "times",
-    label: "at TODO restaurant",
-    note: "TODO: usual order?",
-  },
-  {
-    id: "top-restaurants",
-    kind: "top5",
-    theme: "red",
-    message: "TODO: We ate out a lot this year.",
-    kicker: "Where we ate",
+    label: "at Lately Cafe",
+    listKicker: "Where we ate",
     title: "Our top restaurants",
-    unit: "visits",
     items: [
-      { name: "Restaurant 1", number: 0, detail: "TODO: what we got" },
-      { name: "Restaurant 2", number: 0 },
-      { name: "Restaurant 3", number: 0 },
-      { name: "Restaurant 4", number: 0 },
-      { name: "Restaurant 5", number: 0 },
+      "Lately Cafe",
+      "Beanstalk Cafe",
+      "Restaurant 3",
+      "Restaurant 4",
+      "Restaurant 5",
     ],
   },
   {

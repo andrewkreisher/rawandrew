@@ -22,7 +22,8 @@ The player also takes these switches in its address, which the admin page uses: 
 ## Change it
 
 - **Words and numbers**: `js/slides.js`. One object per slide, in order. The top of the file lists every kind and its fields. Copy a slide to add one; reorder or delete freely.
-- **Top 5 lists**: the `top5` slide `top-restaurants` in `js/slides.js`. Replace the placeholder names, best first, and set each one's `number` of visits. `message` is the line shown on its own first. Add `countdown: true` to reveal #5 first and #1 last.
+- **Top 5 lists**: the `top5` slide `games` in `js/slides.js`. Replace the names, best first. Add `number` and `unit` to show a count on the right. `message` is the line shown on its own first. Add `countdown: true` to reveal #5 first and #1 last.
+- **Restaurants**: the `feast` slide `restaurant`. It opens with its `message`, counts the visits to your spot, then leaves for a top 5. Leave `number` off an item to hide its visit count. `listKicker` is the label on that list when it should differ from the count.
 - **Feasts**: the `feast` slide `feasts`. Set `number` to how many feasts you had. The count shows on its own, then leaves for a top 5 of places — same `items` as a top 5, best first.
 - **Movies**: the `metric` slide `movies`. Add every movie to `items`; the count goes up by itself, and the list scrolls once it is longer than the screen.
 - **Games**: the `top5` slide `games` lists them (Crosswords, Krillion, Connections, Sudoku, Skyjo). After it come two playable slides. In `crossword`, `grid` holds the rows (`#` is a black square) and `clues` gives each answer its clue. The words down have to work too, so change the whole grid at once. In `krillion`, each of the `prompts` lists its accepted answers by rarity tier (`plankton` 10 points up to `krillion` 100). Every point sinks her 10 metres.
