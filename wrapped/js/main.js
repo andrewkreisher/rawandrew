@@ -7,8 +7,13 @@ import * as music from "./music.js";
 
 const player = document.getElementById("player");
 const startScreen = document.getElementById("start");
+const startForm = document.getElementById("start-form");
+const startAnswer = document.getElementById("start-answer");
+const startError = document.getElementById("start-error");
 const stage = document.getElementById("stage");
 const barsBox = document.getElementById("bars");
+
+const GATE_ANSWER = "andrewcini";
 
 const HOLD_MS = 220;
 // Must match the length of the .in-* animations in css/wrapped.css.
@@ -269,16 +274,40 @@ if (dev.autostart) {
   music.start();
 }
 
-// Phones only allow sound after a tap, so nothing starts until this one. The
-// start screen opens like an iris from where she tapped.
-startScreen.addEventListener("click", (event) => {
+// Phones only allow sound after a tap/submit, so nothing starts until she
+// passes the gate. The start screen opens like an iris from the submit button.
+function openStart(originEl) {
   if (startScreen.classList.contains("opening")) return;
-  startScreen.style.setProperty("--x", event.clientX + "px");
-  startScreen.style.setProperty("--y", event.clientY + "px");
+  const rect = originEl?.getBoundingClientRect();
+  const x = rect ? rect.left + rect.width / 2 : innerWidth / 2;
+  const y = rect ? rect.top + rect.height / 2 : innerHeight / 2;
+  startAnswer?.blur();
+  startScreen.style.setProperty("--x", x + "px");
+  startScreen.style.setProperty("--y", y + "px");
   startScreen.classList.add("opening");
   music.start();
   current = null;
   show(index);
   paused = false;
   setTimeout(() => (startScreen.hidden = true), reducedMotion.matches ? 0 : 900);
+}
+
+startAnswer?.addEventListener("input", () => {
+  startError.textContent = "";
+});
+
+startForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (startScreen.classList.contains("opening")) return;
+  const guess = startAnswer.value.trim().toLowerCase();
+  if (guess === GATE_ANSWER) {
+    startError.textContent = "";
+    openStart(event.submitter || startForm.querySelector("button[type=submit]"));
+    return;
+  }
+  startError.textContent = guess ? "Not Rawan! Get out of here!!!" : "Answer the question first!";
+  startAnswer.classList.remove("shake");
+  void startAnswer.offsetWidth;
+  startAnswer.classList.add("shake");
+  startAnswer.focus();
 });

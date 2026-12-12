@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#240a17">
   <title>Our Wrapped</title>
   <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/wrapped.css?wall=14">
+  <link rel="stylesheet" href="css/wrapped.css?wall=15">
 </head>
 <body>
   <main class="player" id="player">
@@ -15,11 +15,27 @@
     <div class="stage" id="stage"></div>
     <div class="hold" aria-hidden="true"><i></i><i></i></div>
   </main>
-  <button class="start" id="start" type="button">
-    <span class="start-title">For Rawan</span>
-    <span class="start-play" aria-hidden="true"></span>
-    <span class="start-hint">Sound on · tap to start</span>
-  </button>
-  <script type="module" src="js/main.js?wall=17"></script>
+  <div class="start" id="start">
+    <h1 class="start-title">Rawan ONLY. If you aren't Rawan, get out of here!!!</h1>
+    <p class="start-sub">To make sure, answer below what Andrew's real name is...</p>
+    <form class="start-form" id="start-form" novalidate>
+      <input
+        class="start-input"
+        id="start-answer"
+        type="text"
+        placeholder="Andrew's real name..."
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        aria-label="What is Andrew's real name?"
+      >
+      <button class="start-btn" type="submit">Let me in</button>
+      <p class="start-error" id="start-error" role="alert" aria-live="polite"></p>
+    </form>
+    <span class="start-hint">Sound on</span>
+  </div>
+  <script type="module" src="js/main.js?wall=18"></script>
 </body>
 </html>
