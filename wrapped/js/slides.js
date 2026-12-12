@@ -168,8 +168,7 @@ export const slides = [
       "Lately Cafe",
       "Beanstalk Cafe",
       "Cafe Mogador",
-      "Restaurant 4",
-      "Restaurant 5",
+      "Metropol",
     ],
   },
   {
