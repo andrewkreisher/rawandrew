@@ -244,6 +244,13 @@ export const slides = [
     ],
   },
   {
+    id: "intermission",
+    kind: "text",
+    theme: "green",
+    kicker: "Intermission",
+    text: "Actually now that we're thinking of games, a quick intermission for some fun...",
+  },
+  {
     id: "crossword",
     kind: "crossword",
     theme: "purple",
