@@ -473,7 +473,7 @@ export const slides = [
     kind: "ask",
     theme: "blush",
     duration: 0,
-    title: "Would you like to continue adding to these lists, and allow me the privelage of being your b-boyfriend?",
+    title: "Would you like to continue adding to these lists, and allow me the privilige of being your b-boyfriend?",
     sticker: "btr.png",
     note: "(Puerto Rican Boyfriend remix)",
     song: { file: "prboyfriend.mp3", start: 5, end: 50},
