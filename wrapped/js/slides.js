@@ -295,7 +295,7 @@ export const slides = [
       TAN: "Mathematical function found in our first SOTD",
       FLY: "With 1-Across, source of photoshoots",
     },
-    solved: "TODO: something after solving.",
+    solved: "Play again tomorrow to add to your streak!",
   },
   {
     id: "krillion",
