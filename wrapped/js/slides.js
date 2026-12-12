@@ -176,7 +176,7 @@ export const slides = [
     id: "feasts",
     kind: "feast",
     theme: "pink",
-    message: "We might have even more feasts than meals... ;)",
+    message: "We might have had even more feasts than meals... ;)",
     kicker: "Feasts",
     number: 0,
     unit: "feasts",
