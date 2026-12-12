@@ -1,5 +1,6 @@
 import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 import allStickers from "../assets/photos/stickers/stickers.js";
+import weddingPhotos from "../assets/photos/weddings/photos.js?wall=1";
 
 // Everything she sees, in order. Edit this file to change the Wrapped.
 //
@@ -46,9 +47,10 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //   weddings message, number, unit, label, items, note
 //              message shows on its own first, then the number counts up
 //              (it defaults to how many items there are) and each wedding
-//              gets its own card. items: [{ name, detail, photos }], where
-//              photos is a list of files in assets/photos/; a coloured
-//              stand-in shows until each file is there.
+//              gets its own card. items: [{ name, photos }]. photos is filled
+//              from assets/photos/weddings/wedding1, wedding2, and wedding3:
+//              drop jpg, png, or webp files in a folder and the first three,
+//              by filename, show on that card.
 //   twin     message, title, age, place, facts, note, letter, open
 //              like Spotify's Audio Twin. message shows on its own first,
 //              then title at the top, "A <age>-year-old in <place>" (if age
@@ -373,28 +375,15 @@ export const slides = [
     id: "weddings",
     kind: "weddings",
     theme: "pink",
-    message: "Love must be in the air...",
+    message: "Love must be in the air, around the world...",
     unit: "weddings",
     label: "...you went to this year. Not a high number, but still a %300 increase to before",
-    // One card per wedding. Replace the names, and drop each wedding's
-    // pictures in assets/photos/weddings/ with these names (or change the
-    // paths). Until a file is there, a coloured stand-in shows.
+    // Pictures: drop jpg, png, or webp files into the matching folder.
+    // The first three, by filename, show on that card.
     items: [
-      {
-        name: "Wedding 1",
-        detail: "TODO: whose wedding",
-        photos: ["assets/photos/weddings/1-1.jpg", "assets/photos/weddings/1-2.jpg", "assets/photos/weddings/1-3.jpg"],
-      },
-      {
-        name: "Wedding 2",
-        detail: "TODO: whose wedding",
-        photos: ["assets/photos/weddings/2-1.jpg", "assets/photos/weddings/2-2.jpg", "assets/photos/weddings/2-3.jpg"],
-      },
-      {
-        name: "Wedding 3",
-        detail: "TODO: whose wedding",
-        photos: ["assets/photos/weddings/3-1.jpg", "assets/photos/weddings/3-2.jpg", "assets/photos/weddings/3-3.jpg"],
-      },
+      { name: "Puerto Rico", photos: weddingPhotos.wedding1 },
+      { name: "Lisbon", photos: weddingPhotos.wedding2 },
+      { name: "California", photos: weddingPhotos.wedding3 },
     ],
   },
   {

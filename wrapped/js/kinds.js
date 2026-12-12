@@ -232,7 +232,7 @@ export const kinds = {
           "div",
           "wedding-head",
           el("span", "rank", String(i + 1)),
-          el("div", "words", el("p", "name", item.name), el("p", "detail", item.detail)),
+          el("div", "words", el("p", "name", item.name)),
         ),
         photos.length ? el("div", "wedding-photos", ...photos) : null,
       );

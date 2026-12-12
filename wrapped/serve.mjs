@@ -13,11 +13,13 @@ import { extname, join, normalize, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { prepareWall } from "./scripts/wall-photos.mjs";
 import { prepareStickers } from "./scripts/stickers.mjs";
+import { prepareWeddings } from "./scripts/weddings.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const port = Number(process.env.PORT) || 4173;
 prepareWall(root);
 prepareStickers(root);
+prepareWeddings(root);
 
 const types = {
   ".html": "text/html; charset=utf-8",
