@@ -360,7 +360,7 @@ function asItem(item) {
 
 // The ranked rows shared by top5 and feast. Delays read --wait from the slide.
 function rankedPicks(s) {
-  const items = (s.items || []).slice(0, 5).map(asItem);
+  const items = (s.items || []).map(asItem);
   const rows = items.map((item, i) => {
     const blank = () => el("div", "art blank", (item.name || "?").trim().charAt(0).toUpperCase());
     const art = item.img ? el("img", "art") : blank();
@@ -430,9 +430,9 @@ function words(tag, className, text, gap = 70) {
 export function readyAfter(slide) {
   if (slide.kind === "wall" && slide.tour) return tourSchedule(groupWallPhotos(slide.photos)).ready;
   if (slide.kind === "wall" && slide.timeline) return timing(wallPhotos(slide.photos).length).wait + 2;
-  if (slide.kind === "top5") return introWait(slide.message) + TOP5_START + (Math.min(5, slide.items.length) - 1) * TOP5_GAP + 1;
+  if (slide.kind === "top5") return introWait(slide.message) + TOP5_START + (slide.items.length - 1) * TOP5_GAP + 1;
   if (slide.kind === "feast") {
-    const n = Math.min(5, (slide.items || []).length);
+    const n = (slide.items || []).length;
     return introWait(slide.message) + FEAST_HOLD + TOP5_START + Math.max(0, n - 1) * TOP5_GAP + 1;
   }
   if (slide.kind === "metric") return introWait(slide.message) + 2.6;

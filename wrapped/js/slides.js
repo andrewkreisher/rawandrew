@@ -17,7 +17,7 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //   list     kicker, title, items: [{ name, detail }]   (shown ranked 1, 2, 3...)
 //   top5     message, kicker, title, items, unit, countdown
 //              message shows on its own first (leave it out to skip it).
-//              items: up to 5, best first. Each is just a name in quotes, or
+//              items: usually 5 (all are shown), best first. Each is just a name in quotes, or
 //              { name, detail, number, img }: a second line, a number shown
 //              on the right with `unit` after it (like 12 visits), and a
 //              picture (img is a file in assets/photos/; without one, a
@@ -184,7 +184,7 @@ export const slides = [
     id: "movies",
     kind: "metric",
     theme: "blue",
-    message: "Movie nights were kind of our thing.",
+    message: "You put me on to Letterboxd and some great movies this year...",
     kicker: "Movie nights",
     unit: "movies watched",
     // Every movie, in order. The count above the list goes up by itself.
@@ -220,6 +220,7 @@ export const slides = [
       "Krillion",
       "Connections",
       "Sudoku",
+      { name: "Alphabet game", detail: "+ misc word games" },
       "Skyjo",
     ],
   },
