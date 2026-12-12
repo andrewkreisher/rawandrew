@@ -48,6 +48,7 @@ function filesOf(s) {
   if (s.kind === "weddings" && Array.isArray(s.items))
     files.push(...s.items.flatMap((item) => (item.photos || []).map((p) => p.src || p)));
   if (s.comment?.sticker) files.push(stickerFile(s.comment.sticker));
+  if (s.kind === "ask" && s.sticker) files.push(stickerFile(s.sticker));
   const song = songFile(s.song);
   if (song) files.push("assets/songs/" + song);
   return files;

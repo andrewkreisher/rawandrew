@@ -320,9 +320,30 @@ export const kinds = {
     const noBtn = el("button", "btn", s.no);
     yesBtn.onclick = choose(s.yesTo, true);
     noBtn.onclick = choose(s.noTo, false);
-    const heart = el("div", "ask-heart", "♥");
+    const heart = el("div", "ask-heart", el("span", "", "♥"));
     heart.setAttribute("aria-hidden", "true");
-    return wrap(heart, words("h1", "question", s.title, 110), el("div", "buttons", yesBtn, noBtn));
+    const gap = 110;
+    const question = words("h1", "question", s.title, gap);
+    if (s.mark && question) {
+      for (const word of question.querySelectorAll(".w")) {
+        if (word.textContent.includes(s.mark)) word.classList.add("mark");
+      }
+    }
+    // The sticker peeks up as the last word lands, then the buttons arrive.
+    const asked = (String(s.title || "").split(/\s+/).length * gap) / 1000;
+    const buttons = el("div", "buttons", yesBtn, noBtn);
+    buttons.style.animationDelay = `calc(var(--d, 0s) + ${asked + 0.6}s)`;
+    let sticker = null;
+    if (s.sticker) {
+      const img = el("img");
+      img.src = stickerFile(s.sticker);
+      img.alt = "";
+      img.onerror = () => sticker.remove();
+      sticker = el("div", "ask-sticker", img);
+      sticker.setAttribute("aria-hidden", "true");
+      sticker.style.animationDelay = `calc(var(--d, 0s) + ${asked - 0.1}s)`;
+    }
+    return fragment(wrap(heart, question, buttons), sticker);
   },
 
   answer(s) {
