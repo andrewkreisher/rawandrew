@@ -177,6 +177,15 @@ player.addEventListener("pointerup", (event) => {
 player.addEventListener("pointercancel", () => downAt && release());
 player.addEventListener("contextmenu", (event) => event.preventDefault());
 
+// A button inside a slide that moves on, like the twin's "Open it". The next
+// slide grows out of the button.
+document.addEventListener("wrapped:next", (event) => {
+  const rect = player.getBoundingClientRect();
+  const btn = event.detail.getBoundingClientRect();
+  const origin = { x: btn.left - rect.left + btn.width / 2, y: btn.top - rect.top + btn.height / 2 };
+  show(index + 1, origin, "circle");
+});
+
 document.addEventListener("keydown", (event) => {
   if (!startScreen.hidden || event.target.closest?.("input, [data-play]")) return;
   if (event.key === "ArrowRight" || event.key === " ") show(index + 1);

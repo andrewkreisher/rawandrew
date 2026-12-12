@@ -5,6 +5,13 @@
   font-display: swap;
   src: url("../assets/fonts/figtree-latin.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/bodoni-moda-500-italic-latin.woff2") format("woff2");
+}
 
 :root {
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -348,6 +355,11 @@ html, body {
 .fact { padding: 14px 18px; border-radius: 16px; background: color-mix(in srgb, var(--fg) 12%, transparent); }
 .fact dt { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
 .fact dd { font-weight: 700; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.02em; margin-top: 4px; }
+/* The twin's message waits until the facts have landed; the button replaces the tap hint */
+.content > .invite { display: grid; gap: 14px; margin-top: 30px; animation-delay: calc(var(--d, 0s) + var(--wait, 0s) + 1.8s); }
+.invite p { font-weight: 700; font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.02em; }
+.invite .envelope { font-size: 2.2rem; line-height: 1; animation: bob 2.2s ease-in-out infinite; justify-self: start; }
+.kind-twin:has(.invite) .tap-hint { display: none; }
 
 /* weddings: a big count, then one card per wedding with its pictures */
 .kind-weddings .content { height: 100%; display: flex; flex-direction: column; }
@@ -815,6 +827,52 @@ html, body {
 .reply:not(.shown) { display: none; }
 .reply.shown { animation: rise 0.8s var(--ease-out) both; }
 
+/* The question is a handwritten-looking letter that unfolds out of the dark */
+.kind-ask { background: radial-gradient(120% 80% at 50% 18%, #5c1735, var(--bg) 72%); }
+.content > .letter {
+  --fg: #3b1020;
+  --bg: #fbf3e4;
+  position: relative;
+  padding: 46px 26px 28px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(transparent 0 31px, rgb(59 16 32 / 0.08) 31px 32px),
+    linear-gradient(170deg, #fffaf0, #f4e6cf);
+  color: var(--fg);
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.45), 0 2px 0 rgb(255 255 255 / 0.6) inset;
+  rotate: -1.5deg;
+  transform-origin: 50% 0;
+  animation: unfold 1.1s var(--ease-out) calc(var(--d, 0s) + 0.1s) both;
+}
+.letter .kicker { background: none; color: var(--fg); border: 1.5px solid currentColor; }
+.letter .big {
+  --wait: 0.7s;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 13vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.letter .buttons { animation: rise 0.7s var(--ease-out) calc(var(--d, 0s) + 1.5s) both; }
+.letter .reply { font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-weight: 500; }
+.seal {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e0365e, #8e0c2b 70%);
+  color: #ffd6e0;
+  font-size: 1.6rem;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
+  animation: seal 0.7s cubic-bezier(0.18, 1.4, 0.4, 1) calc(var(--d, 0s) + 0.9s) both;
+}
+
 .hearts { position: absolute; z-index: 5; width: 0; height: 0; pointer-events: none; }
 .hearts span {
   position: absolute;
@@ -999,6 +1057,17 @@ html, body {
   animation: breathe 5s ease-in-out infinite alternate;
 }
 
+/* hearts: small hearts drifting up */
+.decor-hearts span {
+  position: absolute;
+  bottom: -8%;
+  font-size: var(--size);
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0;
+  animation: float-up linear infinite;
+}
+
 /* rings: a planet with an orbiting moon */
 .decor-rings i { aspect-ratio: 1; border-radius: 50%; right: 0; bottom: 0; translate: 45% 40%; }
 .decor-rings i:nth-child(1) { width: 62%; background: var(--accent); }
@@ -1134,6 +1203,7 @@ html, body {
 .theme-yellow { --bg: #f9e04b; --fg: #2b2400; --accent: #ff8a3d; }
 .theme-blue   { --bg: #1e3cff; --fg: #fff;    --accent: #2ee6d6; }
 .theme-red    { --bg: #e0245e; --fg: #fff;    --accent: #ffb000; }
+.theme-letter { --bg: #240a17; --fg: #fbf1e3; --accent: #ff6f9f; }
 
 /* ---------- Keyframes ---------- */
 @keyframes rise {
@@ -1160,6 +1230,21 @@ html, body {
 @keyframes twin-right {
   from { opacity: 0; transform: translateX(140%); }
   to { opacity: 1; transform: translateX(28%); }
+}
+@keyframes unfold {
+  from { opacity: 0; transform: perspective(900px) translateY(60px) rotateX(-75deg) scale(0.85); }
+  40% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes seal {
+  from { opacity: 0; transform: scale(2.4) rotate(-30deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(0) rotate(-12deg); }
+  15% { opacity: 0.5; }
+  85% { opacity: 0.35; }
+  100% { opacity: 0; transform: translateY(-115vh) rotate(14deg); }
 }
 @keyframes pop {
   40% { transform: scale(1.08); }

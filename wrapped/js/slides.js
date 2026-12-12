@@ -38,10 +38,12 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //              gets its own card. items: [{ name, detail, photos }], where
 //              photos is a list of files in assets/photos/; a coloured
 //              stand-in shows until each file is there.
-//   twin     message, kicker, age, place, facts, note
+//   twin     message, kicker, age, place, facts, note, letter, open
 //              like Spotify's Audio Twin. message shows on its own first,
-//              then "A <age>-year-old in <place>" and each fact as a card.
-//              facts: [{ label, value }], e.g. a top genre in common.
+//              then "A <age>-year-old in <place>" (if age and place are set)
+//              and each fact as a card. facts: [{ label, value }].
+//              letter shows last with an `open` button that goes on to the
+//              next slide.
 //   text     kicker, text, note
 //   photo    src, caption        (put images in assets/photos/)
 //   wall     kicker, title, sub, photos, tour, timeline
@@ -54,6 +56,7 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //              continuous 3D shot, then pulls back into the drifting wall of
 //              every photo. timeline: true uses the older Polaroid line.
 //   ask      kicker, title, yes, no, afterYes, afterNo
+//              shown as a letter that unfolds; looks best with theme "letter".
 //   crossword  kicker, title, grid, clues, solved
 //              a playable mini crossword. grid is one text per row, with #
 //              for a black square; numbering is worked out from it. clues
@@ -80,7 +83,8 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //                 "circle" (grows from where she tapped), "rise", "wipe",
 //                 "zoom" or "split". Without one, slides take turns.
 //   motif     the moving shapes behind it: "burst", "rings", "stripes",
-//               "blobs" or "marquee" (the kicker scrolling in giant letters).
+//               "blobs", "hearts" or "marquee" (the kicker scrolling in
+//               giant letters).
 //               Each kind has its own default.
 
 export const settings = {
@@ -355,24 +359,19 @@ export const slides = [
     theme: "purple",
     message: "Somewhere out there, someone listens just like you.",
     kicker: "Your Audio Twin",
-    age: 27,
-    place: "Puerto Rico",
-    facts: [{ label: "Top genre in common", value: "TODO genre" }],
-  },
-  {
-    id: "words",
-    kind: "text",
-    theme: "red",
-    kicker: "Your top genre",
-    text: "TODO something sweet.",
-    note: "",
+    facts: [
+      { label: "Age", value: "27" },
+      { label: "Location", value: "Puerto Rico" },
+    ],
+    letter: "Your twin left a message for you. Would you like to open it?",
+    open: "Open it",
   },
   {
     id: "ask",
     kind: "ask",
-    theme: "green",
+    theme: "letter",
     duration: 0,
-    kicker: "One more thing",
+    kicker: "From your twin",
     title: "TODO: the question?",
     song: { file: "prboyfriend.mp3", start: 5, end: 50},
     yes: "Yes",

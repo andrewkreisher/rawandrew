@@ -121,12 +121,19 @@ export const kinds = {
     const pair = el("div", "pair", el("i", "you"), el("i", "them"));
     pair.setAttribute("aria-hidden", "true");
     const facts = (s.facts || []).map((fact) => el("div", "fact", el("dt", "", fact.label), el("dd", "", fact.value)));
+    let invite = null;
+    if (s.letter) {
+      const open = el("button", "btn primary", s.open || "Open it");
+      open.onclick = () => document.dispatchEvent(new CustomEvent("wrapped:next", { detail: open }));
+      invite = el("div", "invite", el("span", "envelope", "✉"), el("p", "", s.letter), open);
+    }
     const content = wrap(
       el("p", "kicker", s.kicker),
       pair,
-      words("h2", "who", `A ${s.age}-year-old in ${s.place}`),
+      s.age && s.place ? words("h2", "who", `A ${s.age}-year-old in ${s.place}`) : null,
       facts.length ? el("dl", "facts", ...facts) : null,
       el("p", "note", s.note),
+      invite,
     );
     content.style.setProperty("--wait", wait + "s");
     return fragment(opener, content);
@@ -236,7 +243,16 @@ export const kinds = {
     yes.onclick = choose(s.afterYes, true);
     no.onclick = choose(s.afterNo, false);
     const buttons = el("div", "buttons", yes, no);
-    return wrap(el("p", "kicker", s.kicker), words("h1", "big", s.title), buttons, reply);
+    const letter = el(
+      "div",
+      "letter",
+      el("span", "seal", "♥"),
+      el("p", "kicker", s.kicker),
+      words("h1", "big", s.title),
+      buttons,
+      reply,
+    );
+    return wrap(letter);
   },
 };
 
@@ -254,7 +270,7 @@ const MOTIFS = {
   weddings: "rings",
   text: "marquee",
   photo: "blobs",
-  ask: "burst",
+  ask: "hearts",
   wall: "none",
   crossword: "stripes",
   krillion: "none",
@@ -268,6 +284,14 @@ export function decor(slide) {
     const phrase = (slide.kicker || slide.caption || "Our Wrapped") + " ✦ ";
     for (let r = 0; r < 2; r++) {
       box.append(el("div", "lane", el("span", "", phrase.repeat(6)), el("span", "", phrase.repeat(6))));
+    }
+  } else if (motif === "hearts") {
+    for (let i = 0; i < 14; i++) {
+      const heart = el("span", "", "♥");
+      heart.style.cssText =
+        `left:${(i * 37) % 100}%;--size:${0.8 + ((i * 7) % 5) * 0.45}rem;` +
+        `animation-duration:${9 + ((i * 5) % 7)}s;animation-delay:${-((i * 1.3) % 11)}s`;
+      box.append(heart);
     }
   } else if (motif !== "none") {
     const count = { burst: 2, rings: 4, stripes: 2, blobs: 3 }[motif] || 3;
