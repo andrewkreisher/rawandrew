@@ -19,11 +19,6 @@ let themes = {};
 
 // ---------- Reading the slides ----------
 
-function songAt(i) {
-  for (let j = i; j >= 0; j--) if (slides[j].song !== undefined) return { song: slides[j].song, own: j === i };
-  return { song: "none", own: false };
-}
-
 function songFile(song) {
   if (!song || song === "none") return null;
   return typeof song === "string" ? song : song.file;
@@ -79,15 +74,14 @@ function render() {
       row.tabIndex = 0;
       row.dataset.i = i;
       const theme = themes[s.theme || "dark"] || {};
-      const { song, own } = songAt(i);
-      const file = songFile(song);
+      const file = songFile(s.song);
       const count = todos(s);
       const meta = [
         s.id ? `#${s.id}` : "no id",
         s.kind,
         s.theme || "dark",
         seconds(s),
-        file ? `♪ ${file}${own ? "" : " (carried on)"}` : "♪ silence",
+        file ? `♪ ${file}` : "♪ silence",
         s.transition && `→ ${s.transition}`,
         s.motif && `◐ ${s.motif}`,
       ].filter(Boolean);

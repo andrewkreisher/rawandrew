@@ -74,14 +74,13 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //   id        a name, so ?slide=<id> opens straight on it while you work
 //   duration  seconds before it moves on by itself (0 = waits for a tap,
 //             the default; see settings below)
-//   song      a file in assets/songs/ to play from this slide on:
+//   song      a file in assets/songs/ to play on this slide:
 //               song: "our-song.mp3"
 //               song: { file: "our-song.mp3", start: 42 }   (start 42 seconds in)
 //               song: { file: "our-song.mp3", start: 42, end: 70 }
 //                                                             (loop that span)
-//               song: "none"                                (silence)
-//             Slides without a song keep the one from the slide before. The
-//             same song on consecutive slides plays on without restarting.
+//             Slides without a song are silent. The same song on consecutive
+//             slides plays on without restarting.
 //   transition  how this slide arrives when going forward:
 //                 "circle" (grows from where she tapped), "rise", "wipe",
 //                 "zoom" or "split". Without one, slides take turns.

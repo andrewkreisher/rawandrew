@@ -49,10 +49,8 @@ function durationOf(slide) {
   return (slide.duration ?? settings.duration) * 1000;
 }
 
-// The song of the nearest slide at or before i that names one.
 function songAt(i) {
-  for (let j = i; j >= 0; j--) if (slides[j].song !== undefined) return slides[j].song;
-  return "none";
+  return slides[i].song ?? "none";
 }
 
 // origin is where the circle transition grows from, in pixels within the player.
