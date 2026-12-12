@@ -253,6 +253,7 @@ html, body {
 .pick .rank { font-size: 2.2rem; width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
 .pick .words { min-width: 0; }
 .pick .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kind-feast .pick .name { white-space: normal; }
 .art {
   flex: none;
   width: 58px;

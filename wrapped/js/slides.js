@@ -35,7 +35,8 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //   feast    message, kicker, number, unit, label, title, listKicker, items, countdown
 //              a metric that turns into a top 5. message shows on its own
 //              first, then the number counts up (number, or the visits added
-//              together) and leaves. Then a top 5 of places flies in. items
+//              together; any text like ">50?" just appears) and leaves.
+//              Then a top 5 of places flies in. items
 //              are the same as top5. unit is the word after the big number
 //              and after each place's visits. listKicker replaces kicker on
 //              the top 5 when the count and the list should be labeled apart.
@@ -187,16 +188,16 @@ export const slides = [
     theme: "pink",
     message: "We might have had even more feasts than meals... ;)",
     kicker: "Feasts",
-    number: 0,
+    number: ">50?",
     unit: "feasts",
     label: "this year",
     title: "Where we feasted",
     items: [
-      { name: "Place 1", number: 0, detail: "TODO: what we had" },
-      { name: "Place 2", number: 0 },
-      { name: "Place 3", number: 0 },
-      { name: "Place 4", number: 0 },
-      { name: "Place 5", number: 0 },
+      "1152 44th Drive",
+      "75 Orchard St",
+      "542 Calle Mar Caribe",
+      "R. dos Sapateiros 135, 1100-577 Lisboa",
+      "Calle 187, kilometro 4.2, Río Grande",
     ],
   },
   {
