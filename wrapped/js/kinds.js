@@ -393,19 +393,37 @@ export const kinds = {
     const files = s.stickers || [];
     // Fewer stickers dance bigger; a crowd shrinks to fit.
     const scale = Math.max(0.38, Math.min(1, 1.7 / Math.sqrt(files.length || 1)));
+    // Spread out evenly, with no two in the same spot, however many there are.
+    const spots = files.map((_, i) => ({
+      x: 10 + ((0.31 + i * 0.7548776662) % 1) * 80,
+      y: 12 + ((0.47 + i * 0.5698402910) % 1) * 74,
+    }));
+    // The words go to one sticker per band, top to bottom, zigzagging between
+    // the right and left of each band so they never fall in a straight line.
+    const say = s.say || [];
+    const speaks = new Map();
+    say.forEach((word, k) => {
+      const band = spots
+        .map((spot, i) => ({ ...spot, i }))
+        .filter((spot) => !speaks.has(spot.i) && spot.y >= 12 + (74 * k) / say.length && spot.y <= 12 + (74 * (k + 1)) / say.length);
+      if (!band.length) return;
+      band.sort((a, b) => (k % 2 ? a.x - b.x : b.x - a.x));
+      speaks.set(band[0].i, { word, k });
+    });
     const dancers = files.map((src, i) => {
-      // Spread out evenly, with no two in the same spot, however many there are.
-      const x = 10 + ((0.31 + i * 0.7548776662) % 1) * 80;
-      const y = 12 + ((0.47 + i * 0.5698402910) % 1) * 74;
+      const { x, y } = spots[i];
       const img = el("img", "dance dance-" + (i % 4));
       img.src = src;
       img.alt = "";
       img.style.cssText = `animation-duration:${0.9 + ((i * 7) % 5) * 0.15}s;animation-delay:${-((i * 0.37) % 1.2)}s`;
       img.onerror = () => dancer.remove();
-      const dancer = el("div", "dancer", img);
+      const line = speaks.get(i);
+      const bubble = line && el("div", "dance-say", line.word);
+      if (bubble) bubble.style.animationDelay = `calc(var(--d, 0s) + ${1.6 + line.k * 0.6}s)`;
+      const dancer = el("div", "dancer", img, ...(bubble ? [bubble] : []));
       dancer.style.cssText =
         `left:${x}%;top:${y}%;--size:${scale};--tilt:${((i * 11) % 17) - 8}deg;` +
-        `animation-delay:calc(var(--d, 0s) + ${0.1 + i * 0.08}s);z-index:${Math.round(y)}`;
+        `animation-delay:calc(var(--d, 0s) + ${0.1 + i * 0.08}s);z-index:${Math.round(y) + (line ? 100 : 0)}`;
       return dancer;
     });
     const floor = el("div", "dancefloor", ...dancers);

@@ -954,6 +954,24 @@ html, body {
 .dance-1 { animation-name: sway; }
 .dance-2 { animation-name: hop; }
 .dance-3 { animation-name: shimmy; }
+.dance-say {
+  position: absolute;
+  left: 50%;
+  bottom: 92%;
+  translate: -50% 0;
+  padding: 8px 15px;
+  border: 1.5px solid rgb(0 0 0 / 0.1);
+  border-radius: 18px 18px 18px 4px;
+  background: #fff;
+  color: #1a1a1a;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
+  transform-origin: 0 100%;
+  animation: pop-in 0.5s cubic-bezier(0.18, 1.4, 0.4, 1) both;
+}
 .fireworks { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .shell { position: absolute; width: 0; height: 0; }
 .shell span {

@@ -89,11 +89,13 @@ import weddingPhotos from "../assets/photos/weddings/photos.js?wall=1";
 //              the sticker (a transparent PNG looks best); a dashed stand-in
 //              naming `who` shows until the file is there. again and back
 //              work like on answer.
-//   party    stickers
+//   party    stickers, say
 //              every sticker scattered around the screen, each dancing,
 //              with fireworks when the slide opens. stickers is a list of
 //              files; allStickers is everything in assets/photos/stickers/
 //              (the list is rebuilt by publish.mjs and serve.mjs).
+//              say is a list of words, each said in a speech bubble by a
+//              different sticker, reading from top to bottom.
 //   crossword  title, grid, clues, solved
 //              a playable mini crossword. grid is one text per row, with #
 //              for a black square; numbering is worked out from it. clues
@@ -464,6 +466,7 @@ export const slides = [
     branch: true,
     back: "ask",
     stickers: allStickers,
+    say: ["I", "love", "you", "Rawan"],
   },
   {
     id: "no",
