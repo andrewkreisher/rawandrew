@@ -100,6 +100,7 @@ export const kinds = {
   },
 
   stat(s) {
+    if (s.tally) return tallyStat(s);
     return wrap(
       countUp(el("div", "number", ""), s.number),
       el("p", "unit", s.unit),
@@ -383,6 +384,31 @@ export const kinds = {
   },
 };
 
+// A stat that is counted by hand: the label shows first, then each line of
+// the tally arrives and adds one to the number.
+function tallyStat(s) {
+  const times = tallyTimes(s);
+  const number = el("div", "number", "0");
+  const lines = s.tally.map((text, i) => {
+    const line = el("li", "tick", text);
+    line.style.animationDelay = `calc(var(--d, 0s) + ${times[i]}s)`;
+    setTimeout(() => {
+      number.textContent = String(i + 1);
+      number.classList.remove("landed");
+      void number.offsetWidth;
+      number.classList.add("landed");
+    }, (times[i] + 0.35) * 1000);
+    return line;
+  });
+  return wrap(words("p", "lead", s.label, 60), number, el("p", "unit", s.unit), el("ol", "ticks", ...lines), el("p", "note", s.note));
+}
+
+// When each line of a tally arrives, in seconds.
+function tallyTimes(s) {
+  const first = 1.2 + String(s.label || "").split(/\s+/).length * 0.16;
+  return s.tally.map((_, i) => first + i * TALLY_GAP);
+}
+
 // A few fireworks going off around the top of the slide as it arrives.
 function fireworks() {
   const sky = el("div", "fireworks");
@@ -490,6 +516,8 @@ const TOP5_START = 0.9;
 const TOP5_GAP = 0.55;
 // How long the feast total stays up before the top 5 takes over, in seconds.
 const FEAST_HOLD = 3.5;
+// Seconds between the lines of a tally.
+const TALLY_GAP = 1.8;
 
 // A line shown on its own before the rest of a slide arrives. `wait` is
 // when the rest starts, in seconds.
@@ -613,6 +641,7 @@ function words(tag, className, text, gap = 70) {
 // to decide when a tap should replay.
 export function readyAfter(slide) {
   if (slide.kind === "opening") return 0.8;
+  if (slide.kind === "stat" && slide.tally) return tallyTimes(slide).at(-1) + 0.7;
   if (slide.kind === "wall" && slide.tour) return tourSchedule(groupWallPhotos(slide.photos)).ready;
   if (slide.kind === "wall" && slide.timeline) return timing(wallPhotos(slide.photos).length).wait + 2;
   if (slide.kind === "top5") return introWait(slide.message) + TOP5_START + (slide.items.length - 1) * TOP5_GAP + 1;

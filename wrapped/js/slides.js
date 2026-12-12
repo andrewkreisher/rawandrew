@@ -13,8 +13,10 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //              drops down from its matching letter like a crossword, then it
 //              all turns Spotify green with sub (optional).
 //              Taps skip ahead.
-//   stat     number, unit, label, note
+//   stat     number, unit, label, note, tally
 //              number can be a number (it counts up) or any text like "∞"
+//              tally: a list of lines instead of number. label shows first,
+//              then each line arrives and adds one to the count.
 //   compare  message, title, left: { label, number }, right: { label, number }, note
 //              message shows on its own first (leave it out to skip it).
 //              beats: [{ text, value, unit }] instead of message: each line
@@ -189,11 +191,9 @@ export const slides = [
     kind: "stat",
     theme: "red",
     motif: "burst",
-    number: 2,
-    unit: "times",
-    label: "we got the same table on October 2nd",
-    note: "Once on our first date. Once on our anniversary. The exact same table.",
-    comment: { sticker: "rawanbaby.png", say: "we're never sharing that table" },
+    label: "Times we sat at the table immediately to the right of the entrance of Mogador, with Andrew feeling nauseaus, and Rawan being the loveliest date ever",
+    tally: ["Our First Date", "Our anniversary date"],
+    comment: { sticker: "intermission.png", say: "I will never ever not think this was the craziest coincidence..." },
   },
   {
     id: "feasts",
