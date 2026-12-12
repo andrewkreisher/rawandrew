@@ -309,20 +309,20 @@ export const kinds = {
   },
 
   ask(s) {
-    const choose = (to, burst) => (event) => {
+    const choose = (to, yes) => (event) => {
       const btn = event.currentTarget;
-      yes.disabled = no.disabled = true;
-      if (burst) hearts(btn);
-      // Long enough for the hearts to be seen before the slide changes.
-      setTimeout(() => goTo(to, btn), burst ? 700 : 0);
+      yesBtn.disabled = noBtn.disabled = true;
+      if (yes) celebrate(btn);
+      // Long enough for the flags to meet before the slide changes.
+      setTimeout(() => goTo(to, btn), yes ? CELEBRATE_MS : 0);
     };
-    const yes = el("button", "btn primary", s.yes);
-    const no = el("button", "btn", s.no);
-    yes.onclick = choose(s.yesTo, true);
-    no.onclick = choose(s.noTo, false);
-    const mark = el("div", "ask-mark", "?");
-    mark.setAttribute("aria-hidden", "true");
-    return fragment(mark, wrap(words("h1", "big", s.title), el("div", "buttons", yes, no)));
+    const yesBtn = el("button", "btn primary", s.yes);
+    const noBtn = el("button", "btn", s.no);
+    yesBtn.onclick = choose(s.yesTo, true);
+    noBtn.onclick = choose(s.noTo, false);
+    const heart = el("div", "ask-heart", "♥");
+    heart.setAttribute("aria-hidden", "true");
+    return wrap(heart, words("h1", "question", s.title, 110), el("div", "buttons", yesBtn, noBtn));
   },
 
   answer(s) {
@@ -407,6 +407,47 @@ function tallyStat(s) {
 function tallyTimes(s) {
   const first = 1.2 + String(s.label || "").split(/\s+/).length * 0.16;
   return s.tally.map((_, i) => first + i * TALLY_GAP);
+}
+
+const CELEBRATE_MS = 3200;
+
+// Fireworks, and half a Lebanese flag and half a Puerto Rican flag flying in
+// from either side to make one heart.
+function celebrate(from) {
+  const slide = from.closest(".slide");
+  const heart =
+    "M50 88C20 65 0 48 0 26 0 10 12 0 26 0 38 0 46 7 50 16 54 7 62 0 74 0 88 0 100 10 100 26 100 48 80 65 50 88Z";
+  const star = (cx, cy, r) =>
+    Array.from({ length: 10 }, (_, i) => {
+      const a = (i * Math.PI) / 5 - Math.PI / 2;
+      const d = i % 2 ? r * 0.4 : r;
+      return `${(cx + Math.cos(a) * d).toFixed(2)},${(cy + Math.sin(a) * d).toFixed(2)}`;
+    }).join(" ");
+  const union = el("div", "union");
+  union.setAttribute("aria-hidden", "true");
+  union.innerHTML = `<svg viewBox="-4 -4 108 98">
+    <defs>
+      <clipPath id="union-l"><rect x="-10" y="-10" width="60" height="110"/></clipPath>
+      <clipPath id="union-r"><rect x="50" y="-10" width="60" height="110"/></clipPath>
+      <clipPath id="union-heart"><path d="${heart}"/></clipPath>
+    </defs>
+    <g class="half lb" clip-path="url(#union-l)"><g clip-path="url(#union-heart)">
+      <rect x="0" y="0" width="50" height="90" fill="#fff"/>
+      <rect x="0" y="0" width="50" height="22" fill="#ed1c24"/>
+      <rect x="0" y="68" width="50" height="22" fill="#ed1c24"/>
+      <path d="M30 30 L22 40 H26 L19 48 H24 L17 56 H43 L36 48 H41 L34 40 H38 Z M28.5 56 h3 v5 h-3 Z" fill="#00a651"/>
+    </g></g>
+    <g class="half pr" clip-path="url(#union-r)"><g clip-path="url(#union-heart)">
+      ${[0, 1, 2, 3, 4].map((i) => `<rect x="50" y="${i * 18}" width="50" height="18" fill="${i % 2 ? "#fff" : "#ed0000"}"/>`).join("")}
+      <path d="M50 0 L84 45 L50 90 Z" fill="#0050f0"/>
+      <polygon points="${star(61, 45, 8)}" fill="#fff"/>
+    </g></g>
+    <path class="seam" d="${heart}" fill="none" stroke="#fff" stroke-width="2"/>
+  </svg>`;
+  const sky = fireworks();
+  sky.style.setProperty("--d", "0.6s");
+  slide.classList.add("celebrating");
+  slide.append(sky, union);
 }
 
 // A few fireworks going off around the top of the slide as it arrives.
@@ -1185,27 +1226,4 @@ function countUp(node, target, wait = 0) {
   node.textContent = "0";
   requestAnimationFrame(step);
   return node;
-}
-
-function hearts(from) {
-  const slide = from.closest(".slide");
-  const box = slide.getBoundingClientRect();
-  const btn = from.getBoundingClientRect();
-  const burst = el("div", "hearts");
-  burst.style.left = btn.left - box.left + btn.width / 2 + "px";
-  burst.style.top = btn.top - box.top + btn.height / 2 + "px";
-  const glyphs = ["♥", "♥", "♥", "✦", "●"];
-  for (let i = 0; i < 36; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const reach = 120 + Math.random() * 220;
-    const bit = el("span", "", glyphs[i % glyphs.length]);
-    bit.style.setProperty("--dx", Math.cos(angle) * reach + "px");
-    bit.style.setProperty("--dy", Math.sin(angle) * reach - 120 + "px");
-    bit.style.setProperty("--r", Math.random() * 720 - 360 + "deg");
-    bit.style.setProperty("--size", 0.9 + Math.random() * 1.6 + "rem");
-    bit.style.animationDelay = Math.random() * 120 + "ms";
-    burst.append(bit);
-  }
-  slide.append(burst);
-  setTimeout(() => burst.remove(), 2200);
 }

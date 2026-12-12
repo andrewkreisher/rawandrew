@@ -68,8 +68,10 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //              every photo. It shows no text, just each photo's date small on
 //              it. timeline: true uses the older Polaroid line.
 //   ask      title, yes, no, yesTo, noTo
-//              the question in big letters with its two buttons below; looks best with theme "dusk".
+//              the question, quiet and centred, with its two buttons below; looks best with theme "blush".
 //              yesTo and noTo are the ids of the slides each button opens.
+//              Yes sets off fireworks and the Lebanese and Puerto Rican flags
+//              joining into a heart before its slide opens.
 //   answer   title, src, caption, again, back
 //              where a button on the question leads. src is a photo shown
 //              in the middle (a stand-in shows until the file is there).
@@ -418,9 +420,9 @@ export const slides = [
   {
     id: "ask",
     kind: "ask",
-    theme: "dusk",
+    theme: "blush",
     duration: 0,
-    title: "TODO: the question?",
+    title: "Would you like to continue adding to these tallies, and allow me the privelage of being your boyfriend?",
     song: { file: "prboyfriend.mp3", start: 5, end: 50},
     yes: "Yes",
     no: "No",
