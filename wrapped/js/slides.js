@@ -96,7 +96,7 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //              for a black square; numbering is worked out from it. clues
 //              maps each answer to its clue. solved shows once it's done.
 //   krillion   title, prompts, done, seconds, diver
-//              diver: a photo (in assets/photos/) that dives instead of the krill.
+//              diver: the picture (in assets/photos/) that dives.
 //              a playable Krillion dive: each prompt shows for 3 seconds,
 //              then she has `seconds` (25) to type one answer. prompts:
 //              [{ prompt, answers: { plankton, clever, schooler, rare,
@@ -297,45 +297,34 @@ export const slides = [
     id: "krillion",
     kind: "krillion",
     theme: "blue",
-    title: "Three prompts. Rare answers sink you deeper.",
-    // Her picture diving instead of the krill. The krill shows until the file is there.
-    diver: "assets/photos/krillion-diver.jpg",
+    title: "One prompt. Rare answers sink you deeper.",
+    diver: "assets/photos/stickers/rawanbaby.png",
     done: "TODO: something after the dive.",
-    // Placeholder prompts. Each answer goes in its tier, most obvious first:
-    // plankton 10, clever 15 ("too clever"), schooler 30, rare 60, deep 85,
-    // krillion 100. Every point is 10 metres down.
+    // Fill in the places, each under how rare an answer it is, one per line
+    // like "olive garden",. Capitals, accents, punctuation and a leading
+    // "the" don't matter when she types. Anything not listed floats.
     prompts: [
       {
-        prompt: "Name a fruit",
+        prompt: "Name a place we've been to on a date.",
         answers: {
-          plankton: ["apple", "banana", "orange", "strawberry", "grape"],
-          clever: ["dragon fruit", "durian"],
-          schooler: ["mango", "pineapple", "kiwi", "peach", "pear", "cherry", "watermelon", "blueberry", "lemon", "lime"],
-          rare: ["lychee", "papaya", "guava", "fig", "pomegranate", "passion fruit", "persimmon", "apricot", "plum", "nectarine"],
-          deep: ["rambutan", "mangosteen", "longan", "quince", "jackfruit", "kumquat", "starfruit", "loquat"],
-          krillion: ["salak"],
-        },
-      },
-      {
-        prompt: "Name a pasta shape",
-        answers: {
-          plankton: ["spaghetti", "penne", "macaroni"],
-          clever: ["orzo"],
-          schooler: ["fettuccine", "linguine", "rigatoni", "lasagna", "ravioli", "fusilli", "farfalle", "tortellini", "rotini", "ziti"],
-          rare: ["orecchiette", "pappardelle", "gnocchi", "cavatappi", "conchiglie", "bucatini", "tagliatelle", "ditalini"],
-          deep: ["radiatori", "campanelle", "strozzapreti", "paccheri", "casarecce", "mafaldine", "trofie"],
-          krillion: ["creste di gallo"],
-        },
-      },
-      {
-        prompt: "Name a planet or moon",
-        answers: {
-          plankton: ["mars", "earth", "jupiter", "saturn", "moon"],
-          clever: ["pluto"],
-          schooler: ["venus", "mercury", "neptune", "uranus"],
-          rare: ["titan", "europa", "io", "ganymede", "callisto"],
-          deep: ["enceladus", "triton", "phobos", "deimos", "charon", "miranda"],
-          krillion: ["hyperion"],
+          // Plankton, 10 points: the obvious ones.
+          plankton: [
+          ],
+          // Too Clever, 15 points: technically right, but a bit of a dodge.
+          clever: [
+          ],
+          // Schooler, 30 points.
+          schooler: [
+          ],
+          // Rare, 60 points.
+          rare: [
+          ],
+          // Deep Cut, 85 points.
+          deep: [
+          ],
+          // One in a Krillion, 100 points: the one she'd never think of.
+          krillion: [
+          ],
         },
       },
     ],

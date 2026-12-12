@@ -238,14 +238,10 @@ export function krillion(s) {
     speck.style.cssText = `left:${Math.random() * 100}%;top:${-200 + Math.random() * (deepest * PX_PER_METRE + 900)}px;--z:${0.4 + Math.random()};animation-delay:${-Math.random() * 8}s`;
     world.append(speck);
   }
-  const diver = el("div", "diver");
-  diver.innerHTML = KRILL;
-  if (s.diver) {
-    const face = el("img", "face");
-    face.alt = "";
-    face.onload = () => diver.replaceChildren(face);
-    face.src = s.diver;
-  }
+  const face = el("img", "face");
+  face.alt = "";
+  face.src = s.diver;
+  const diver = el("div", "diver", face);
   const trail = el("div", "trail");
   const sea = el("div", "sea", world, trail, diver);
   sea.setAttribute("aria-hidden", "true");
@@ -295,7 +291,7 @@ export function krillion(s) {
     round = i;
     const p = prompts[i];
     pips.children[i].className = "now";
-    label.textContent = `Prompt ${i + 1} of ${prompts.length}`;
+    label.textContent = prompts.length > 1 ? `Prompt ${i + 1} of ${prompts.length}` : "Your prompt";
     promptText.textContent = p.prompt;
     result.textContent = "";
     result.className = "result";
@@ -369,7 +365,7 @@ export function krillion(s) {
   }
 
   // Sink the camera to `to` metres: the world scrolls up, the water darkens,
-  // the depth counts up and the krill leaves a trail of bubbles.
+  // the depth counts up and the diver leaves a trail of bubbles.
   function descend(to) {
     const from = depth;
     depth = to;
@@ -433,15 +429,6 @@ function seaColour(f) {
 function hex(h) {
   return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 }
-
-const KRILL = `<svg viewBox="0 0 120 70" width="120" height="70">
-  <path d="M8 40 C20 14 62 8 92 22 C104 28 110 36 108 44 C96 40 84 42 72 50 C52 62 24 60 8 40 Z" fill="#ff7a6b"/>
-  <path d="M30 22 C33 36 33 46 30 56 M44 17 C47 33 47 47 44 60 M58 16 C61 32 61 46 58 58 M72 19 C74 32 74 42 72 50" stroke="#e2533f" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <path d="M8 40 L-4 30 M8 40 L-4 50" stroke="#ff7a6b" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="94" cy="31" r="6" fill="#fff"/><circle cx="95.5" cy="31" r="3.2" fill="#111"/>
-  <path d="M104 30 C116 18 122 10 124 2 M106 34 C120 30 128 24 132 16" stroke="#ffb3a8" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <g stroke="#ff9d90" stroke-width="2.5" stroke-linecap="round"><path d="M36 56 l-3 10"/><path d="M48 59 l-2 10"/><path d="M60 57 l-1 10"/><path d="M72 51 l1 10"/></g>
-</svg>`;
 
 function fragment(...nodes) {
   const box = document.createDocumentFragment();
