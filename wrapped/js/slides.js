@@ -183,6 +183,7 @@ export const slides = [
   {
     id: "restaurant",
     kind: "feast",
+    song: { file: "lately.mp3" },
     theme: "orange",
     message: "We had many many meals together this year.",
     number: 13,
@@ -201,6 +202,7 @@ export const slides = [
   {
     id: "mogador",
     kind: "stat",
+    song: { file: "habibi.mp3" },
     theme: "red",
     motif: "burst",
     label: "Times we sat at the table immediately to the right of the entrance of Mogador, with Andrew feeling nauseaus, and Rawan being the loveliest date ever",
@@ -210,6 +212,7 @@ export const slides = [
   {
     id: "feasts",
     kind: "feast",
+    song: { file: "Nectar.mp3" },
     theme: "pink",
     message: "We might have had even more feasts than meals... ;)",
     number: ">50?",
@@ -419,6 +422,7 @@ export const slides = [
   {
     id: "weddings",
     kind: "weddings",
+    song: { file: "love.mp3" },
     theme: "pink",
     message: "Love must be in the air, around the world...",
     unit: "weddings",
