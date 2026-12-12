@@ -140,6 +140,8 @@ export const kinds = {
 
   wall(s) {
     const photos = wallPhotos(s.photos);
+    if (s.tour) return wallTour(s, photos);
+
     const total = photos.length;
     const parts = document.createDocumentFragment();
 
@@ -297,11 +299,26 @@ function words(tag, className, text, gap = 70) {
 // Seconds until a slide has finished arriving, so the player knows when to
 // show the hint to tap on.
 export function readyAfter(slide) {
+  if (slide.kind === "wall" && slide.tour) return tourTiming(wallPhotos(slide.photos).length).ready;
   if (slide.kind === "wall" && slide.timeline) return timing(wallPhotos(slide.photos).length).wait + 2;
   if (slide.kind === "top5") return introWait(slide.message) + TOP5_START + (Math.min(5, slide.items.length) - 1) * TOP5_GAP + 1;
   if (slide.kind === "metric") return introWait(slide.message) + 2.6;
   if (slide.kind === "twin") return introWait(slide.message) + 3;
   return 2.5;
+}
+
+// The Living Wall tour's clock: glide tile-to-tile, then pull back into the wall.
+function tourTiming(n) {
+  const lead = 0.45;
+  const step = 1.0;
+  const rest = 0.48;
+  const tourSpan = Math.max(0.01, (n - 1) * step);
+  const holdLast = 0.65;
+  const pullback = 1.9;
+  const pullbackStart = lead + tourSpan + holdLast;
+  const pullbackEnd = pullbackStart + pullback;
+  const contentAt = pullbackStart + pullback * 0.45;
+  return { lead, step, rest, tourSpan, holdLast, pullback, totalCam: tourSpan + holdLast + pullback, pullbackStart, pullbackEnd, contentAt, ready: pullbackEnd + 1.2 };
 }
 
 // The timeline's clock: the camera glides to each stop, then rests on it.
@@ -386,6 +403,181 @@ function timeline(photos, kicker) {
     `--n:${n};--gap:${gap}px;--step:${step}s;--lead:${lead}s;--pan:${pan}s;--wait:${wait}s;` +
     `--tl-pan:${name}-pan;--tl-draw:${name}-draw;--tl-sky:${n === 12 ? name + "-sky" : "none"}`;
   return { node, wait };
+}
+
+let tours = 0;
+
+// Living Wall: one continuous 3D camera shot. Starts zoomed onto month 1 inside
+// the tilted grid, glides tile-to-tile as each photo illuminates (no flash),
+// then pulls back to reveal the full infinite drifting photo wall.
+function wallTour(s, photos) {
+  const n = photos.length;
+  const clk = tourTiming(n);
+  const name = "tw" + ++tours;
+
+  const COLS = 6; // columns 1..4 hold the serpentine hero path; 0 and 5 are flanks
+  const COL_W = 150;
+  const GAP = 12;
+  const EVEN_SHIFT = -76;
+  const WALL_W = COLS * COL_W + (COLS - 1) * GAP;
+  const SHAPES = ["tall", "square", "wide", "tall", "square"];
+  const HEIGHTS = { tall: 188, square: 150, wide: 112 };
+
+  const heroRows = Math.ceil(n / 4);
+  const startRow = 4;
+  const rowsPerCopy = Math.max(11, startRow + heroRows + 4);
+
+  // Map (col, row) -> hero month index 0..n-1 in a smooth serpentine path.
+  const heroAt = new Map();
+  const heroSlots = [];
+  for (let i = 0; i < n; i++) {
+    const band = Math.floor(i / 4);
+    const pos = i % 4;
+    const col = band % 2 === 0 ? 1 + pos : 4 - pos;
+    const row = startRow + band;
+    heroAt.set(`${col},${row}`, i);
+    heroSlots.push({ i, col, row, band });
+  }
+
+  // Precompute deterministic layout for each column (copy 0 and copy 1 match identically).
+  const colPlan = [];
+  const heroCenters = new Array(n);
+  for (let c = 0; c < COLS; c++) {
+    const colCx = c * (COL_W + GAP) + COL_W / 2 - WALL_W / 2;
+    let y = c % 2 === 1 ? EVEN_SHIFT : 0;
+    const rows = [];
+    for (let r = 0; r < rowsPerCopy; r++) {
+      const heroIdx = heroAt.has(`${c},${r}`) ? heroAt.get(`${c},${r}`) : -1;
+      const shape = heroIdx >= 0 ? "tall" : SHAPES[(c * 3 + r) % SHAPES.length];
+      const h = HEIGHTS[shape];
+      const cy = y + h / 2;
+      const photoIdx = heroIdx >= 0 ? heroIdx : (c * 7 + r * 5 + 3) % n;
+      if (heroIdx >= 0) heroCenters[heroIdx] = { x: colCx, y: cy, band: Math.floor(heroIdx / 4) };
+      rows.push({ r, heroIdx, shape, h, cy, photoIdx });
+      y += h + GAP;
+    }
+    colPlan.push({ c, colCx, rows });
+  }
+
+  // Center the wall vertically around the hero cluster.
+  const midY = heroCenters.reduce((sum, pt) => sum + pt.y, 0) / Math.max(1, heroCenters.length);
+  for (const pt of heroCenters) pt.y -= midY;
+
+  // Build camera & seasonal aura keyframes over [0 .. clk.totalCam].
+  const pct = (t) => ((t / clk.totalCam) * 100).toFixed(3) + "%";
+  const camFrames = [];
+  const auraFrames = [];
+  const camTransform = (pt) => {
+    const rz = pt.band % 2 === 0 ? -4.5 : -1.5;
+    return `perspective(1100px) scale(1.85) rotateX(10deg) rotateZ(${rz}deg) translate3d(${(-pt.x).toFixed(1)}px, ${(-(pt.y + 10)).toFixed(1)}px, 0px)`;
+  };
+
+  for (let i = 0; i < n; i++) {
+    const pt = heroCenters[i];
+    const color = SEASONS[i % SEASONS.length];
+    const arrive = i * clk.step;
+    const depart = i < n - 1 ? arrive + clk.rest : arrive + clk.holdLast;
+    const tf = camTransform(pt);
+    camFrames.push(`${pct(arrive)} { transform: ${tf}; animation-timing-function: linear; }`);
+    camFrames.push(`${pct(depart)} { transform: ${tf}; animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }`);
+    auraFrames.push(`${pct(arrive)} { background-color: ${color}; opacity: 0.72; animation-timing-function: ease-in-out; }`);
+    auraFrames.push(`${pct(depart)} { background-color: ${color}; opacity: 0.72; animation-timing-function: ease-in-out; }`);
+  }
+  camFrames.push(`100% { transform: perspective(1100px) scale(1) rotateX(24deg) rotateZ(-16deg) translate3d(0px, 0px, 0px); }`);
+  auraFrames.push(`100% { background-color: #121212; opacity: 0.2; }`);
+
+  const style = el(
+    "style",
+    "",
+    `@keyframes ${name}-cam { ${camFrames.join(" ")} }
+     @keyframes ${name}-aura { ${auraFrames.join(" ")} }`,
+  );
+
+  // Build the 6 columns (each with two identical copies for seamless infinite scroll).
+  const columns = colPlan.map(({ c, rows }) => {
+    const strip = el("div", "strip tour-strip");
+    for (let copy = 0; copy < 2; copy++) {
+      for (const cell of rows) {
+        const tile = wallTile(photos[cell.photoIdx], cell.photoIdx, cell.shape);
+        tile.style.height = cell.h + "px";
+        const isHero = copy === 0 && cell.heroIdx >= 0;
+        if (isHero) {
+          const i = cell.heroIdx;
+          const arrive = i === 0 ? 0.12 : clk.lead + i * clk.step - 0.18;
+          const leave = i < n - 1 ? clk.lead + i * clk.step + clk.rest + 0.08 : clk.pullbackStart + 0.15;
+          tile.classList.add("tour-hero");
+          tile.style.setProperty("--arrive", arrive.toFixed(2) + "s");
+          tile.style.setProperty("--leave", leave.toFixed(2) + "s");
+          tile.style.setProperty("--glow", SEASONS[i % SEASONS.length]);
+        } else {
+          // Soft radial bloom outward from the center during the pullback.
+          const dist = Math.hypot(c - 2.5, (copy === 0 ? cell.cy - midY : cell.cy) / 220);
+          const bloom = clk.pullbackStart + 0.08 + Math.min(0.65, dist * 0.12);
+          tile.classList.add("tour-filler");
+          tile.style.setProperty("--bloom", bloom.toFixed(2) + "s");
+        }
+        strip.append(tile);
+      }
+    }
+    const colEl = el("div", "col tour-col", strip);
+    if (c % 2 === 1) colEl.classList.add("tour-even");
+    return colEl;
+  });
+
+  const wall = el("div", "tour-wall", ...columns);
+  wall.style.left = -WALL_W / 2 + "px";
+  wall.style.top = -midY.toFixed(1) + "px";
+
+  const rig = el("div", "tour-rig", wall);
+  const aura = el("div", "tour-aura");
+  const stage = el("div", "tour-stage", aura, rig);
+  stage.setAttribute("aria-hidden", "true");
+  stage.style.cssText =
+    `--lead:${clk.lead}s;--cam-dur:${clk.totalCam.toFixed(2)}s;--drift-at:${clk.pullbackEnd.toFixed(2)}s;` +
+    `--tw-cam:${name}-cam;--tw-aura:${name}-aura;`;
+
+  // Minimal tour HUD: top kicker + 12-pip progress + bottom month caption.
+  const pips = el(
+    "div",
+    "tour-pips",
+    ...photos.map((_, i) => {
+      const pip = el("i");
+      const onAt = i === 0 ? 0.15 : clk.lead + i * clk.step - 0.12;
+      pip.style.setProperty("--on", onAt.toFixed(2) + "s");
+      return pip;
+    }),
+  );
+  const topBar = el("div", "tour-top", s.kicker ? el("p", "kicker tour-kicker", s.kicker) : null, pips);
+
+  const labels = el(
+    "div",
+    "tour-labels",
+    ...photos.map((photo, i) => {
+      const startAt = i === 0 ? 0.12 : clk.lead + i * clk.step - 0.18;
+      const isLast = i === n - 1;
+      const item = el(
+        "div",
+        isLast ? "tour-label is-last" : "tour-label",
+        el("span", "tour-num", `${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`),
+        el("span", "tour-month", photo.label),
+      );
+      item.style.setProperty("--at", startAt.toFixed(2) + "s");
+      item.style.setProperty("--span", (i === 0 ? clk.lead + clk.step - 0.3 : clk.step).toFixed(2) + "s");
+      return item;
+    }),
+  );
+
+  const hud = el("div", "tour-hud", topBar, labels);
+  hud.setAttribute("aria-hidden", "true");
+  hud.style.setProperty("--hud-out", (clk.pullbackStart + 0.05).toFixed(2) + "s");
+
+  const scrim = el("div", "scrim tour-scrim");
+  scrim.style.setProperty("--wait", clk.pullbackStart.toFixed(2) + "s");
+
+  const content = wrap(el("p", "kicker", s.kicker), words("h2", "big", s.title), el("p", "sub", s.sub));
+  content.style.setProperty("--wait", clk.contentAt.toFixed(2) + "s");
+
+  return fragment(style, stage, hud, scrim, content);
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

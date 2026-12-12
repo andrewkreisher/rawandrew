@@ -544,6 +544,147 @@ html, body {
   animation: flash var(--step) ease-out calc(var(--d, 0s) + var(--lead) - 0.05s) var(--n);
 }
 
+/* Living Wall (`tour: true`): one continuous 3D shot that glides tile-to-tile
+   across the tilted grid, then pulls back into the infinite drifting wall. */
+.tour-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;
+  contain: paint;
+  overflow: hidden;
+  background: #0c0c0e;
+  pointer-events: none;
+}
+.tour-aura {
+  position: absolute;
+  inset: -20%;
+  background-color: #16264a;
+  opacity: 0.72;
+  -webkit-mask: radial-gradient(circle at 50% 46%, #000 0%, rgb(0 0 0 / 0.45) 45%, transparent 74%);
+  mask: radial-gradient(circle at 50% 46%, #000 0%, rgb(0 0 0 / 0.45) 45%, transparent 74%);
+  animation: var(--tw-aura, none) var(--cam-dur) linear calc(var(--d, 0s) + var(--lead)) both;
+}
+.tour-rig {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  animation: var(--tw-cam, none) var(--cam-dur) linear calc(var(--d, 0s) + var(--lead)) both;
+}
+.tour-wall {
+  position: absolute;
+  display: flex;
+  gap: 12px;
+}
+.tour-wall .tour-col { margin-top: 0; }
+.tour-wall .tour-even { margin-top: -76px; }
+.tour-wall .tour-strip {
+  animation-delay: calc(var(--d, 0s) + var(--drift-at));
+}
+.tour-wall .tile {
+  aspect-ratio: auto;
+  animation: none;
+  will-change: transform, opacity, filter;
+}
+.tour-wall .tile.tour-hero {
+  animation:
+    tour-hero-arrive 0.55s var(--ease-out) calc(var(--d, 0s) + var(--arrive)) both,
+    tour-hero-settle 0.65s var(--ease-out) calc(var(--d, 0s) + var(--leave)) forwards;
+}
+.tour-wall .tile.tour-filler {
+  animation: tour-filler-bloom 1.05s var(--ease-out) calc(var(--d, 0s) + var(--bloom)) both;
+}
+.tour-scrim {
+  z-index: 1;
+  animation: fade-in 1.3s var(--ease-out) calc(var(--d, 0s) + var(--wait, 0s)) both;
+}
+.tour-scrim ~ .content { z-index: 3; }
+.tour-scrim ~ .tap-hint { z-index: 4; }
+
+.tour-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + 36px) 24px calc(env(safe-area-inset-bottom) + 42px);
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.52) 0%, transparent 24%),
+    linear-gradient(to top, rgb(0 0 0 / 0.68) 0%, rgb(0 0 0 / 0.25) 20%, transparent 38%);
+  pointer-events: none;
+  animation: tour-hud-out 0.7s var(--ease-out) calc(var(--d, 0s) + var(--hud-out)) forwards;
+}
+.tour-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  animation: rise 0.65s var(--ease-out) calc(var(--d, 0s) + 0.1s) both;
+}
+.tour-kicker {
+  margin-bottom: 0;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.tour-pips {
+  display: flex;
+  gap: 5px;
+  width: min(230px, 68%);
+}
+.tour-pips i {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.22);
+  animation: tour-pip-on 0.45s var(--ease-out) calc(var(--d, 0s) + var(--on)) both;
+}
+.tour-labels {
+  position: relative;
+  width: 100%;
+  height: 76px;
+}
+.tour-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  color: #fff;
+  text-align: center;
+  opacity: 0;
+  animation: tour-label var(--span) var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
+}
+.tour-label.is-last {
+  animation: tour-label-last 0.45s var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
+}
+.tour-num {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+.tour-month {
+  font-size: clamp(2rem, 9.5vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 6px 24px rgb(0 0 0 / 0.55);
+}
+
 .held .slide, .held .slide * { animation-play-state: paused !important; }
 
 /* Shown once a slide has finished arriving, on slides that wait for a tap */
@@ -850,6 +991,68 @@ html, body {
   to { opacity: 0; transform: scale(0.55); visibility: hidden; }
 }
 @keyframes wall-zoom { from { scale: 1.6; } to { scale: 1; } }
+@keyframes tour-hero-arrive {
+  from {
+    opacity: 0.14;
+    filter: saturate(0.25) brightness(0.45);
+    transform: scale(0.92);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.35);
+  }
+  to {
+    opacity: 1;
+    filter: saturate(1.06) brightness(1.04);
+    transform: scale(1.03);
+    box-shadow:
+      0 26px 56px rgb(0 0 0 / 0.65),
+      0 0 0 1.5px rgb(255 255 255 / 0.5),
+      0 0 38px color-mix(in srgb, var(--glow, #fff) 55%, transparent);
+  }
+}
+@keyframes tour-hero-settle {
+  from {
+    opacity: 1;
+    filter: saturate(1.06) brightness(1.04);
+    transform: scale(1.03);
+    box-shadow:
+      0 26px 56px rgb(0 0 0 / 0.65),
+      0 0 0 1.5px rgb(255 255 255 / 0.5),
+      0 0 38px color-mix(in srgb, var(--glow, #fff) 55%, transparent);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    box-shadow: 0 14px 30px rgb(0 0 0 / 0.45);
+  }
+}
+@keyframes tour-filler-bloom {
+  from {
+    opacity: 0.14;
+    filter: saturate(0.25) brightness(0.45);
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+@keyframes tour-pip-on {
+  from { background: rgb(255 255 255 / 0.22); }
+  to { background: #fff; }
+}
+@keyframes tour-label {
+  0% { opacity: 0; transform: translateY(14px); }
+  22%, 78% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes tour-label-last {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tour-hud-out {
+  to { opacity: 0; transform: translateY(-8px); visibility: hidden; }
+}
 @keyframes strip { to { translate: 0 -50%; } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes spin { to { rotate: 360deg; } }
@@ -873,4 +1076,5 @@ html, body {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; transition-duration: 0.01s !important; }
+  .tour-stage, .tour-stage *, .tour-hud, .tour-hud *, .tour-scrim, .tour-scrim ~ .content, .tour-scrim ~ .content * { animation-delay: 0s !important; }
 }

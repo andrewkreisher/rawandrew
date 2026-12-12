@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e0e0e">
+  <title>Compare · 12 months of us</title>
+  <link rel="stylesheet" href="css/wrapped.css">
+  <link rel="stylesheet" href="css/compare.css">
+</head>
+<body class="compare-body">
+  <header class="compare-bar">
+    <div class="seg" role="tablist" aria-label="Slide variant">
+      <button type="button" role="tab" id="tab-living" data-variant="living" aria-selected="true">Living Wall</button>
+      <button type="button" role="tab" id="tab-current" data-variant="current" aria-selected="false">Current</button>
+    </div>
+    <div class="compare-actions">
+      <button type="button" id="layout-toggle" class="desktop-only" title="Toggle side-by-side comparison">Side-by-side</button>
+      <button type="button" id="replay" title="Replay animation (R)">↻ Replay</button>
+      <a class="compare-link" href="admin.html">Admin</a>
+    </div>
+  </header>
+
+  <main class="compare-main" id="compare-main">
+    <section class="compare-pane" data-pane="living">
+      <div class="pane-head">
+        <strong>Living Wall <em>new</em></strong>
+        <span>One continuous 3D shot · no flash · pulls back into the wall</span>
+      </div>
+      <div class="player compare-player" id="player-living">
+        <div class="bars"><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="hold" aria-hidden="true"><i></i><i></i></div>
+        <div class="stage" id="stage-living"></div>
+      </div>
+    </section>
+
+    <section class="compare-pane" data-pane="current">
+      <div class="pane-head">
+        <strong>Current</strong>
+        <span>Camera roll Polaroid timeline with flash</span>
+      </div>
+      <div class="player compare-player" id="player-current">
+        <div class="bars"><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="hold" aria-hidden="true"><i></i><i></i></div>
+        <div class="stage" id="stage-current"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/compare.js"></script>
+</body>
+</html>
