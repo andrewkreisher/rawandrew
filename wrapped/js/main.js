@@ -150,7 +150,7 @@ function release() {
   music.setPaused(false);
 }
 player.addEventListener("pointerdown", (event) => {
-  if (event.target.closest("button, a, input")) return;
+  if (event.target.closest("button, a, input, [data-play]")) return;
   downAt = performance.now();
   downX = event.clientX;
   downY = event.clientY;
@@ -178,7 +178,7 @@ player.addEventListener("pointercancel", () => downAt && release());
 player.addEventListener("contextmenu", (event) => event.preventDefault());
 
 document.addEventListener("keydown", (event) => {
-  if (!startScreen.hidden) return;
+  if (!startScreen.hidden || event.target.closest?.("input, [data-play]")) return;
   if (event.key === "ArrowRight" || event.key === " ") show(index + 1);
   if (event.key === "ArrowLeft") show(index - 1);
 });

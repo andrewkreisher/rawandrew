@@ -2,7 +2,12 @@
 // and returns the element to show. To add a kind, add a function here and
 // style it in css/wrapped.css under .kind-<name>.
 
+import { crossword, krillion } from "./games.js";
+
 export const kinds = {
+  crossword,
+  krillion,
+
   title(s) {
     return wrap(
       el("p", "kicker", s.kicker),
@@ -215,6 +220,8 @@ const MOTIFS = {
   photo: "blobs",
   ask: "burst",
   wall: "none",
+  crossword: "stripes",
+  krillion: "none",
 };
 
 export function decor(slide) {

@@ -745,6 +745,151 @@ html, body {
 .hearts span:nth-child(3n) { color: var(--accent); }
 .hearts span:nth-child(3n + 1) { color: #fff; }
 
+/* ---------- crossword: a playable mini ---------- */
+.mini {
+  padding: 14px;
+  border-radius: 22px;
+  background: #fff;
+  color: #121212;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.3);
+}
+.minihead { display: flex; justify-content: space-between; align-items: baseline; font-weight: 900; font-size: 1.15rem; letter-spacing: -0.02em; margin: 0 4px 10px; }
+.clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1rem; opacity: 0.7; }
+.cluebar { display: flex; align-items: stretch; min-height: 58px; border-radius: 12px; background: #dcefff; margin-bottom: 12px; }
+.clue { flex: 1; display: flex; align-items: center; gap: 10px; padding: 8px 4px; font-weight: 600; font-size: 1rem; line-height: 1.2; cursor: pointer; }
+.clue b { flex: none; font-weight: 900; }
+.step { flex: none; width: 38px; border: 0; background: none; color: inherit; font: inherit; font-size: 1.8rem; font-weight: 700; cursor: pointer; }
+.boardwrap { position: relative; }
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: #121212;
+}
+.cell { position: relative; aspect-ratio: 1; background: #fff; display: grid; place-items: center; cursor: pointer; transition: background-color 0.15s; }
+.cell.black { background: #121212; cursor: default; }
+.cell.on { background: #a7d8ff; }
+.cell.here { background: #ffda00; }
+.cell .num { position: absolute; top: 3px; left: 5px; font-size: 0.72rem; font-weight: 700; }
+.cell .letter { font-size: clamp(1.6rem, 9vw, 2.3rem); font-weight: 700; line-height: 1; }
+.keys { position: absolute; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; border: 0; font-size: 16px; pointer-events: none; }
+.board.shake { animation: shake 0.45s; }
+.board.solved .cell:not(.black) { animation: solve-wave 0.7s var(--ease-out) calc(var(--k) * 0.08s) both; }
+.status { min-height: 1.4em; margin: 12px 4px 0; font-weight: 700; }
+.status.wrong { color: #d12d4b; }
+.status.won { animation: rise 0.6s var(--ease-out) 0.5s both; }
+
+/* ---------- krillion: a dive that sinks with every rare answer ---------- */
+.kind-krillion .plankton { --t: #9fe2ff; }
+.kind-krillion .clever   { --t: #8af0c8; }
+.kind-krillion .schooler { --t: #4f9bff; }
+.kind-krillion .rare     { --t: #b07cff; }
+.kind-krillion .deep     { --t: #ff6fae; }
+.kind-krillion .krillion { --t: #ffd23f; }
+.kind-krillion .miss     { --t: #000; }
+
+.sea { position: absolute; inset: 0; overflow: hidden; transition: background-color 1.8s var(--ease-in-out); }
+.world { position: absolute; left: 0; right: 0; top: 64%; transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1); }
+.surface {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 100vh;
+  margin-bottom: 90px;
+  background: linear-gradient(#d6f6ff, #8be3f7);
+  -webkit-mask: radial-gradient(22px 12px at 50% 100%, transparent 98%, #000) 0 0 / 44px 100% repeat-x;
+  mask: radial-gradient(22px 12px at 50% 100%, transparent 98%, #000) 0 0 / 44px 100% repeat-x;
+}
+.mark { position: absolute; left: 0; right: 0; border-top: 1px dashed rgb(255 255 255 / 0.22); }
+.mark span { position: absolute; right: 14px; top: 4px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; color: rgb(255 255 255 / 0.5); }
+.speck {
+  position: absolute;
+  width: calc(4px * var(--z));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.45);
+  animation: snow 8s ease-in-out infinite alternate;
+}
+.diver { position: absolute; left: 50%; top: 64%; translate: -50% -50%; animation: bob 3s ease-in-out infinite; }
+.diver svg { display: block; width: 104px; height: auto; overflow: visible; filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.3)); }
+.diver.sinking svg { animation: nose-down 1.8s var(--ease-in-out); }
+.trail i {
+  position: absolute;
+  top: 62%;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid rgb(255 255 255 / 0.75);
+  animation: bubble-up 2.2s ease-out both;
+}
+
+.kind-krillion { align-items: stretch; }
+.kind-krillion .content { color: #fff; }
+.hud { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 14px; }
+.hud .kicker { margin: 0; background: #fff; color: #0b2560; }
+.depth { margin-left: auto; font-size: 2.3rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.depth span { font-size: 1.1rem; font-weight: 700; letter-spacing: 0; }
+.pips { display: flex; gap: 6px; width: 100%; }
+.pips i { flex: 1; height: 5px; border-radius: 3px; background: var(--t, rgb(255 255 255 / 0.25)); transition: background-color 0.4s; }
+.pips i.now { background: rgb(255 255 255 / 0.7); }
+.pips i.miss { background: rgb(0 0 0 / 0.6); }
+
+.divecard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgb(4 12 40 / 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.divecard.idle > :not(.prompt, .begin), .divecard:not(.idle, .done) > .begin, .divecard.done > :is(.timer, .say) { display: none; }
+.round { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+.prompt { font-size: clamp(1.6rem, 8vw, 2.1rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; }
+.divecard:not(.idle) .prompt { animation: rise 0.5s var(--ease-out); }
+.timer { height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.2); overflow: hidden; }
+.timer i { display: block; height: 100%; width: 0; border-radius: inherit; background: #fff; }
+.timer.fill i { background: #ffd23f; }
+.say { display: flex; gap: 8px; transition: opacity 0.3s; }
+.preview .say { opacity: 0.45; }
+.answer {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b2560;
+  outline: none;
+}
+.dive, .begin {
+  font: inherit;
+  font-weight: 900;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd23f;
+  color: #0b2560;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out);
+}
+.dive { padding: 0 20px; font-size: 1rem; }
+.begin { padding: 17px; font-size: 1.1rem; letter-spacing: 0.04em; }
+.dive:active, .begin:active { transform: scale(0.95); }
+.result { min-height: 1.4em; font-weight: 600; line-height: 1.3; }
+.result.hit, .result.miss { animation: rise 0.5s var(--ease-out) both; }
+.result b { display: inline-block; padding: 3px 10px; margin-right: 4px; border-radius: 999px; background: var(--t); color: #0b1530; font-weight: 900; }
+.result.miss { opacity: 0.85; }
+.result.final { font-size: 1.05rem; }
+.squares { display: inline-flex; gap: 4px; vertical-align: -3px; }
+.squares i { width: 18px; height: 18px; border-radius: 4px; background: var(--t); }
+
 /* ---------- Moving shapes behind each slide ---------- */
 .decor { position: absolute; inset: 0; pointer-events: none; animation: fade-in 1.2s var(--d, 0s) both; }
 .decor i { position: absolute; display: block; }
@@ -1073,6 +1218,22 @@ html, body {
   to { transform: scale(1.7); opacity: 0; }
 }
 @keyframes iris { to { --hole: 150vmax; } }
+@keyframes shake {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+@keyframes solve-wave {
+  50% { transform: scale(1.12); background: #ffda00; }
+  to { background: #c6f432; }
+}
+@keyframes snow { to { transform: translate(12px, -40px); } }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(-3deg); } }
+@keyframes nose-down { 30%, 70% { transform: rotate(38deg) translateX(6px); } }
+@keyframes bubble-up {
+  from { opacity: 0; transform: translateY(0) scale(0.4); }
+  20% { opacity: 1; }
+  to { opacity: 0; transform: translate(calc(var(--size) * 2 - 14px), -260px) scale(1.2); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; transition-duration: 0.01s !important; }

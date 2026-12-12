@@ -35,6 +35,15 @@
 //              coloured stand-ins. Twelve photos are labelled by month.
 //              timeline: true first shows them one by one along a line.
 //   ask      kicker, title, yes, no, afterYes, afterNo
+//   crossword  kicker, title, grid, clues, solved
+//              a playable mini crossword. grid is one text per row, with #
+//              for a black square; numbering is worked out from it. clues
+//              maps each answer to its clue. solved shows once it's done.
+//   krillion   kicker, title, prompts, done, seconds
+//              a playable Krillion dive: each prompt shows for 3 seconds,
+//              then she has `seconds` (25) to type one answer. prompts:
+//              [{ prompt, answers: { plankton, clever, schooler, rare,
+//              deep, krillion } }], each tier a list of accepted answers.
 //
 // Optional on any slide:
 //   id        a name, so ?slide=<id> opens straight on it while you work
@@ -150,6 +159,89 @@ export const slides = [
       "Movie 10",
       "Movie 11",
       "Movie 12",
+    ],
+  },
+  {
+    id: "games",
+    kind: "top5",
+    theme: "yellow",
+    message: "TODO: And every day, our games.",
+    kicker: "Daily games",
+    title: "Our top games",
+    unit: "days",
+    items: [
+      { name: "TODO crossword", number: 0, detail: "TODO" },
+      { name: "TODO crossword", number: 0, detail: "TODO" },
+      { name: "Krillion", number: 0, detail: "TODO" },
+    ],
+  },
+  {
+    id: "crossword",
+    kind: "crossword",
+    theme: "purple",
+    kicker: "Your turn",
+    title: "Our Mini",
+    // Placeholder words. Rows top to bottom, # is a black square. The words
+    // down have to read correctly too, so change the whole grid at once.
+    grid: ["#FAST", "DONOR", "ARGUE", "SCENE", "HELD#"],
+    clues: {
+      FAST: "Speedy",
+      DONOR: "Blood bank visitor",
+      ARGUE: "Bicker",
+      SCENE: "Part of an act",
+      HELD: "Didn't let go of",
+      DASH: "Sprint",
+      FORCE: "May the ___ be with you",
+      ANGEL: "Halo wearer",
+      SOUND: "Noise",
+      TREE: "Christmas ___",
+    },
+    solved: "TODO: something after solving.",
+  },
+  {
+    id: "krillion",
+    kind: "krillion",
+    theme: "blue",
+    kicker: "Krillion",
+    title: "Three prompts. Rare answers sink you deeper.",
+    done: "TODO: something after the dive.",
+    // Placeholder prompts. Each answer goes in its tier, most obvious first:
+    // plankton 10, clever 15 ("too clever"), schooler 30, rare 60, deep 85,
+    // krillion 100. Every point is 10 metres down.
+    prompts: [
+      {
+        prompt: "Name a fruit",
+        answers: {
+          plankton: ["apple", "banana", "orange", "strawberry", "grape"],
+          clever: ["dragon fruit", "durian"],
+          schooler: ["mango", "pineapple", "kiwi", "peach", "pear", "cherry", "watermelon", "blueberry", "lemon", "lime"],
+          rare: ["lychee", "papaya", "guava", "fig", "pomegranate", "passion fruit", "persimmon", "apricot", "plum", "nectarine"],
+          deep: ["rambutan", "mangosteen", "longan", "quince", "jackfruit", "kumquat", "starfruit", "loquat"],
+          krillion: ["salak"],
+        },
+      },
+      {
+        prompt: "Name a pasta shape",
+        answers: {
+          plankton: ["spaghetti", "penne", "macaroni"],
+          clever: ["orzo"],
+          schooler: ["fettuccine", "linguine", "rigatoni", "lasagna", "ravioli", "fusilli", "farfalle", "tortellini", "rotini", "ziti"],
+          rare: ["orecchiette", "pappardelle", "gnocchi", "cavatappi", "conchiglie", "bucatini", "tagliatelle", "ditalini"],
+          deep: ["radiatori", "campanelle", "strozzapreti", "paccheri", "casarecce", "mafaldine", "trofie"],
+          krillion: ["creste di gallo"],
+        },
+      },
+      {
+        prompt: "Name a planet or moon",
+        answers: {
+          plankton: ["mars", "earth", "jupiter", "saturn", "moon"],
+          clever: ["pluto"],
+          schooler: ["venus", "mercury", "neptune", "uranus"],
+          rare: ["titan", "europa", "io", "ganymede", "callisto"],
+          deep: ["enceladus", "triton", "phobos", "deimos", "charon", "miranda"],
+          krillion: ["hyperion"],
+        },
+      },
     ],
   },
   {
