@@ -405,7 +405,7 @@ function tallyStat(s) {
 
 // When each line of a tally arrives, in seconds.
 function tallyTimes(s) {
-  const first = 1.2 + String(s.label || "").split(/\s+/).length * 0.16;
+  const first = 0.8 + String(s.label || "").split(/\s+/).length * 0.11;
   return s.tally.map((_, i) => first + i * TALLY_GAP);
 }
 
@@ -558,7 +558,7 @@ const TOP5_GAP = 0.55;
 // How long the feast total stays up before the top 5 takes over, in seconds.
 const FEAST_HOLD = 3.5;
 // Seconds between the lines of a tally.
-const TALLY_GAP = 1.8;
+const TALLY_GAP = 1.3;
 
 // A line shown on its own before the rest of a slide arrives. `wait` is
 // when the rest starts, in seconds.
