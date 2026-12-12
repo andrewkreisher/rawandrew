@@ -736,7 +736,6 @@ html, body {
 .ask-heart::before, .ask-heart::after { content: ""; width: 30px; height: 1px; background: currentColor; opacity: 0.4; }
 .ask-heart span { animation: beat 1.6s ease-in-out 1.4s infinite; }
 .question { font-size: clamp(1.4rem, min(7.4vw, 4.4dvh), 2.1rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.025em; max-width: 19ch; text-wrap: balance; }
-.question .ask-key { color: var(--accent); font-weight: 800; white-space: nowrap; }
 .kind-ask .buttons { display: flex; width: min(100%, 300px); margin-top: 30px; gap: 10px; }
 .kind-ask .btn { flex: 1; padding: 14px; font-size: 1.05rem; border-width: 1.5px; }
 .kind-ask .btn.primary {
@@ -748,8 +747,7 @@ html, body {
   animation: none;
 }
 .kind-ask .btn:not(.primary) { border-color: color-mix(in srgb, currentColor 24%, transparent); font-weight: 700; }
-/* The sticker floats near the bottom, a little smaller than the screen. Its
-   lower edge fades out, so where the picture was cut off never shows. */
+/* The sticker floats near the bottom, a little smaller than the screen */
 .kind-ask:has(.ask-sticker) {
   --peek: min(44vw, 208px, 26dvh);
   --lift: calc(env(safe-area-inset-bottom) + 6dvh);
@@ -772,8 +770,6 @@ html, body {
   max-width: 88%;
   vertical-align: top;
   object-fit: contain;
-  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 97%);
-  mask-image: linear-gradient(to bottom, #000 58%, transparent 97%);
   animation: ask-float 3.4s ease-in-out infinite;
 }
 @keyframes beat { 0%, 60%, 100% { scale: 1; } 15% { scale: 1.25; } 30% { scale: 1.05; } 45% { scale: 1.18; } }

@@ -324,11 +324,6 @@ export const kinds = {
     heart.setAttribute("aria-hidden", "true");
     const gap = 110;
     const question = words("h1", "question", s.title, gap);
-    if (s.mark && question) {
-      for (const word of question.querySelectorAll(".w")) {
-        if (word.textContent.includes(s.mark)) word.classList.add("ask-key");
-      }
-    }
     // The sticker rises in as the last word lands, then the buttons arrive.
     const asked = (String(s.title || "").split(/\s+/).length * gap) / 1000;
     const buttons = el("div", "buttons", yesBtn, noBtn);
