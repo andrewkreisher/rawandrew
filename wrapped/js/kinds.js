@@ -28,7 +28,7 @@ export const kinds = {
   },
 
   compare(s) {
-    const { node: opener, wait } = intro(s.message);
+    const { node: opener, wait } = s.beats ? beats(s.beats) : intro(s.message);
     const side = (part) =>
       el("div", "side", countUp(el("div", "number", ""), part.number, wait * 1000), el("p", "label", part.label));
     const left = side(s.left);
@@ -322,6 +322,38 @@ function introWait(message) {
   return Math.min(6, 1.6 + String(message).split(/\s+/).length * 0.18);
 }
 
+// Lines shown one after another before the rest of a slide, each with its
+// value. Same { node, wait } as intro().
+function beats(list) {
+  const { times, wait } = beatTimes(list);
+  const nodes = list.map((beat, i) => {
+    const { start, reveal, leave } = times[i];
+    const value =
+      typeof beat.value === "number"
+        ? el("div", "beat-value", countUp(el("div", "number", ""), beat.value, reveal * 1000), el("p", "unit", beat.unit))
+        : el("div", "beat-value", el("p", "beat-text", beat.value), el("p", "unit", beat.unit));
+    value.style.animationDelay = `calc(var(--d, 0s) + ${reveal}s)`;
+    const node = el("div", "opener beat", words("p", "quote", beat.text, 110), value);
+    node.style.setProperty("--wait", start + "s");
+    node.style.setProperty("--leave", leave + "s");
+    return node;
+  });
+  return { node: fragment(...nodes), wait };
+}
+
+// When each beat starts, shows its value, and leaves, in seconds.
+function beatTimes(list) {
+  let t = 0;
+  const times = list.map((beat) => {
+    const start = t;
+    const reveal = start + 0.5 + String(beat.text).split(/\s+/).length * 0.11;
+    const leave = reveal + (typeof beat.value === "number" ? 2.8 : 2);
+    t = leave + 0.5;
+    return { start, reveal, leave };
+  });
+  return { times, wait: t };
+}
+
 function asItem(item) {
   return typeof item === "string" ? { name: item } : item;
 }
@@ -406,7 +438,7 @@ export function readyAfter(slide) {
   if (slide.kind === "metric") return introWait(slide.message) + 2.6;
   if (slide.kind === "twin") return introWait(slide.message) + 3;
   if (slide.kind === "weddings") return introWait(slide.message) + 2.8;
-  if (slide.kind === "compare") return introWait(slide.message) + 2.5;
+  if (slide.kind === "compare") return (slide.beats ? beatTimes(slide.beats).wait : introWait(slide.message)) + 2.5;
   return 2.5;
 }
 

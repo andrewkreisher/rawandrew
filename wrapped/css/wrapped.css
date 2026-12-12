@@ -303,6 +303,16 @@ html, body {
   pointer-events: none;
   animation: leave 0.6s var(--ease-out) calc(var(--d, 0s) + var(--leave, 0s)) forwards;
 }
+.beat {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  animation-name: beat-out;
+  animation-timing-function: var(--ease-in-out);
+}
+.beat-value { animation: rise 0.8s var(--ease-out) both; }
+.beat-text { font-size: clamp(2.8rem, 15vw, 4.2rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.045em; }
 .opener ~ .content .split { animation: fade-in 0.2s calc(var(--d, 0s) + var(--wait, 0s)) both; }
 
 /* metric: a big count, then every entry in a list that scrolls */
@@ -1231,6 +1241,7 @@ html, body {
   from { opacity: 0; transform: translateX(140%); }
   to { opacity: 1; transform: translateX(28%); }
 }
+@keyframes beat-out { to { opacity: 0; transform: translateX(-60%) rotate(-4deg); } }
 @keyframes unfold {
   from { opacity: 0; transform: perspective(900px) translateY(60px) rotateX(-75deg) scale(0.85); }
   40% { opacity: 1; }

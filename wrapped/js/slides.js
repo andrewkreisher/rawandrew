@@ -11,6 +11,9 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //              number can be a number (it counts up) or any text like "∞"
 //   compare  message, kicker, title, left: { label, number }, right: { label, number }, note
 //              message shows on its own first (leave it out to skip it).
+//              beats: [{ text, value, unit }] instead of message: each line
+//              shows on its own, then its value (a number counts up, any
+//              other text just appears), then moves off for the next one.
 //   list     kicker, title, items: [{ name, detail }]   (shown ranked 1, 2, 3...)
 //   top5     message, kicker, title, items, unit, countdown
 //              message shows on its own first (leave it out to skip it).
@@ -106,7 +109,10 @@ export const slides = [
     id: "sotd",
     kind: "compare",
     theme: "pink",
-    message: "Our first song of the day was sent on x date, and since then we have sent each other 103 SOTDs!",
+    beats: [
+      { text: "You first shared a song of the day with me on", value: "TODO: the date" },
+      { text: "Since then, we have sent each other", value: 103, unit: "songs" },
+    ],
     kicker: "Song of the Day",
     title: "Songs sent",
     left: { label: "Me → you", number: 49 },
