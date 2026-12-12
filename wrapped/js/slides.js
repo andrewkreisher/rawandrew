@@ -66,7 +66,7 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //              every photo. It shows no text, just each photo's date small on
 //              it. timeline: true uses the older Polaroid line.
 //   ask      title, yes, no, yesTo, noTo
-//              shown as a letter that unfolds; looks best with theme "letter".
+//              the question in big letters with its two buttons below; looks best with theme "dusk".
 //              yesTo and noTo are the ids of the slides each button opens.
 //   answer   title, src, caption, again, back
 //              where a button on the question leads. src is a photo shown
@@ -193,6 +193,7 @@ export const slides = [
     unit: "times",
     label: "we got the same table on October 2nd",
     note: "Once on our first date. Once on our anniversary. The exact same table.",
+    comment: { sticker: "rawanbaby.png", say: "we're never sharing that table" },
   },
   {
     id: "feasts",
@@ -415,7 +416,7 @@ export const slides = [
   {
     id: "ask",
     kind: "ask",
-    theme: "letter",
+    theme: "dusk",
     duration: 0,
     title: "TODO: the question?",
     song: { file: "prboyfriend.mp3", start: 5, end: 50},

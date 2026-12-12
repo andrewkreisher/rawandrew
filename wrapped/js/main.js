@@ -84,7 +84,10 @@ function show(i, origin, forced) {
   page.className = `slide kind-${slide.kind} theme-${slide.theme || "dark"}`;
   page.append(decor(slide), render ? render(slide) : missingKind(slide));
   const quip = comment(slide);
-  if (quip) page.append(quip);
+  if (quip) {
+    page.append(quip);
+    page.classList.add("has-quip");
+  }
 
   const direction = Math.sign(index - from);
   const old = current;

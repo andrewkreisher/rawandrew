@@ -709,34 +709,32 @@ html, body {
 .reply:not(.shown) { display: none; }
 .reply.shown { animation: rise 0.8s var(--ease-out) both; }
 
-/* The question is a handwritten-looking letter that unfolds out of the dark */
-.kind-ask { background: radial-gradient(120% 80% at 50% 18%, #5c1735, var(--bg) 72%); }
-.content > .letter {
-  --fg: #3b1020;
-  --bg: #fbf3e4;
-  position: relative;
-  padding: 46px 26px 28px;
-  border-radius: 4px;
+/* The question, big and bold, with a giant question mark drifting behind it */
+.kind-ask {
   background:
-    repeating-linear-gradient(transparent 0 31px, rgb(59 16 32 / 0.08) 31px 32px),
-    linear-gradient(170deg, #fffaf0, #f4e6cf);
-  color: var(--fg);
-  box-shadow: 0 30px 60px rgb(0 0 0 / 0.45), 0 2px 0 rgb(255 255 255 / 0.6) inset;
-  rotate: -1.5deg;
-  transform-origin: 50% 0;
-  animation: unfold 1.1s var(--ease-out) calc(var(--d, 0s) + 0.1s) both;
+    radial-gradient(80% 45% at 85% 8%, rgb(255 210 63 / 0.5), transparent 70%),
+    linear-gradient(165deg, #ff8f4f, #ff4f9a 50%, #7a3dff);
 }
-.letter .big {
-  --wait: 0.7s;
-  font-family: "Bodoni Moda", Georgia, serif;
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(2.6rem, 13vw, 3.8rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+.ask-mark {
+  position: absolute;
+  top: -4%;
+  right: -12%;
+  font-size: clamp(22rem, 120vw, 34rem);
+  font-weight: 900;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 3px rgb(255 255 255 / 0.3);
+  pointer-events: none;
+  animation:
+    pop-in 1s var(--ease-out) calc(var(--d, 0s) + 0.1s) both,
+    ask-drift 7s ease-in-out infinite alternate;
 }
-.letter .buttons { animation: rise 0.7s var(--ease-out) calc(var(--d, 0s) + 1.5s) both; }
-.letter .reply { font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-weight: 500; }
+.kind-ask .content { height: 100%; display: flex; flex-direction: column; }
+.kind-ask .big { margin-top: auto; font-size: clamp(2.8rem, 14vw, 4.4rem); line-height: 0.95; text-wrap: balance; }
+.kind-ask .buttons { margin-top: auto; animation-delay: calc(var(--d, 0s) + 1.3s); }
+.kind-ask .btn { padding: 19px; font-size: 1.25rem; }
+.kind-ask .btn.primary { color: #2a0616; box-shadow: 0 10px 30px rgb(42 6 22 / 0.3); }
+@keyframes ask-drift { to { rotate: 10deg; translate: -14px 18px; } }
 
 /* answer: where yes or no leads. A photo in the middle, a way back at the bottom */
 .kind-answer .content { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -814,6 +812,7 @@ html, body {
   transform-origin: 0 100%;
   animation: quip-in 0.6s cubic-bezier(0.18, 1.4, 0.4, 1) calc(var(--d, 0s) + var(--at, 0s)) both;
 }
+.slide.has-quip { padding-bottom: calc(env(safe-area-inset-bottom) + 128px); }
 .quip.right { flex-direction: row-reverse; transform-origin: 100% 100%; }
 .quip-face {
   flex: none;
@@ -863,22 +862,6 @@ html, body {
   background: currentColor;
   box-shadow: 0 0 8px currentColor;
   animation: spark 1.3s cubic-bezier(0.1, 0.8, 0.3, 1) both;
-}
-.seal {
-  position: absolute;
-  top: -28px;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  margin-left: -29px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #e0365e, #8e0c2b 70%);
-  color: #ffd6e0;
-  font-size: 1.6rem;
-  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
-  animation: seal 0.7s cubic-bezier(0.18, 1.4, 0.4, 1) calc(var(--d, 0s) + 0.9s) both;
 }
 
 .hearts { position: absolute; z-index: 5; width: 0; height: 0; pointer-events: none; }
@@ -1296,6 +1279,7 @@ html, body {
 .theme-red    { --bg: #e0245e; --fg: #fff;    --accent: #ffb000; }
 .theme-letter { --bg: #240a17; --fg: #fbf1e3; --accent: #ff6f9f; }
 .theme-white  { --bg: #fff;    --fg: #575e75; --accent: #4c97ff; }
+.theme-dusk   { --bg: #ff4f9a; --fg: #fff;    --accent: #ffd23f; }
 
 /* ---------- Keyframes ---------- */
 @keyframes rise {
@@ -1324,15 +1308,6 @@ html, body {
   to { opacity: 1; transform: translateX(28%); }
 }
 @keyframes beat-out { to { opacity: 0; transform: translateX(-60%) rotate(-4deg); } }
-@keyframes unfold {
-  from { opacity: 0; transform: perspective(900px) translateY(60px) rotateX(-75deg) scale(0.85); }
-  40% { opacity: 1; }
-  to { opacity: 1; transform: none; }
-}
-@keyframes seal {
-  from { opacity: 0; transform: scale(2.4) rotate(-30deg); }
-  to { opacity: 1; transform: none; }
-}
 @keyframes float-up {
   0% { opacity: 0; transform: translateY(0) rotate(-12deg); }
   15% { opacity: 0.5; }

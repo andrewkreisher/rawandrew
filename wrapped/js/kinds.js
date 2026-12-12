@@ -318,14 +318,9 @@ export const kinds = {
     const no = el("button", "btn", s.no);
     yes.onclick = choose(s.yesTo, true);
     no.onclick = choose(s.noTo, false);
-    const letter = el(
-      "div",
-      "letter",
-      el("span", "seal", "♥"),
-      words("h1", "big", s.title),
-      el("div", "buttons", yes, no),
-    );
-    return wrap(letter);
+    const mark = el("div", "ask-mark", "?");
+    mark.setAttribute("aria-hidden", "true");
+    return fragment(mark, wrap(words("h1", "big", s.title), el("div", "buttons", yes, no)));
   },
 
   answer(s) {
@@ -433,7 +428,7 @@ const MOTIFS = {
   weddings: "rings",
   text: "marquee",
   photo: "blobs",
-  ask: "hearts",
+  ask: "none",
   answer: "hearts",
   sticker: "none",
   party: "none",
