@@ -2,7 +2,7 @@
 // and returns the element to show. To add a kind, add a function here and
 // style it in css/wrapped.css under .kind-<name>.
 
-import { crossword, krillion } from "./games.js?wall=8";
+import { crossword, krillion } from "./games.js?wall=9";
 import { animateWall } from "./wall.js";
 
 export const kinds = {
@@ -895,109 +895,8 @@ function wallTour(s) {
     `--tw-cam:${name}-cam;--tw-aura:${name}-aura;`;
   animateWall(stage, rig, cells, monthCells.flat(), clk, COL_W, wallTile);
 
-  // Top HUD: frosted kicker + 1 pip per month.
-  const pips = el(
-    "div",
-    "tour-pips",
-    ...clk.months.map((ms, m) => {
-      const pip = el("i");
-      const onAt = m === 0 ? 0.15 : clk.lead + ms.monthStart - 0.12;
-      pip.style.setProperty("--on", onAt.toFixed(2) + "s");
-      return pip;
-    }),
-  );
-  const topBar = el("div", "tour-top", s.kicker ? el("p", "kicker tour-kicker", s.kicker) : null, pips);
-
-  // Bottom HUD:
-  //   1. Steady month title ("January" .. "December") held across all photos of the month.
-  //   2. Ticking sub-caption showing each photo's date + mini dots within the month,
-  //      then a clean "<k> moments" summary during the month cluster breath.
-  const monthLabels = el(
-    "div",
-    "tour-months",
-    ...clk.months.map((ms, m) => {
-      const isLast = m === clk.months.length - 1;
-      const startAt = m === 0 ? 0.12 : clk.lead + ms.monthStart - 0.16;
-      const endAt = isLast ? clk.pullbackStart : clk.lead + clk.months[m + 1].monthStart - 0.16;
-      const span = Math.max(0.4, endAt - startAt);
-      const item = el("div", isLast ? "tour-month-item is-last" : "tour-month-item", ms.group.name);
-      item.style.setProperty("--at", startAt.toFixed(2) + "s");
-      item.style.setProperty("--span", span.toFixed(2) + "s");
-      return item;
-    }),
-  );
-
-  const dateNodes = [];
-  clk.months.forEach((ms, m) => {
-    const { group, photoTimes, breath } = ms;
-    const k = group.photos.length;
-    const isLastMonth = m === clk.months.length - 1;
-
-    group.photos.forEach((photo, j) => {
-      const isLastOverall = isLastMonth && j === k - 1 && !breath;
-      const startAt = m === 0 && j === 0 ? 0.12 : clk.lead + photoTimes[j].arrive - 0.14;
-      let endAt;
-      if (j < k - 1) endAt = clk.lead + photoTimes[j + 1].arrive - 0.14;
-      else if (breath) endAt = clk.lead + breath.arrive - 0.1;
-      else if (!isLastMonth) endAt = clk.lead + clk.months[m + 1].monthStart - 0.16;
-      else endAt = clk.pullbackStart;
-
-      const text = photo.caption
-        ? `${photo.dateLabel || group.short} · ${photo.caption}`
-        : photo.dateLabel || (k > 1 ? `${j + 1} of ${k}` : `${String(m + 1).padStart(2, "0")} / ${String(clk.months.length).padStart(2, "0")}`);
-
-      const dots =
-        k > 1
-          ? el(
-              "span",
-              "tour-dots",
-              ...Array.from({ length: k }, (_, d) => el("i", d <= j ? "on" : "")),
-            )
-          : null;
-
-      const item = el(
-        "div",
-        isLastOverall ? "tour-date-item is-last" : "tour-date-item",
-        el("span", "tour-date-text", text),
-        dots,
-      );
-      item.style.setProperty("--at", startAt.toFixed(2) + "s");
-      item.style.setProperty("--span", Math.max(0.32, endAt - startAt).toFixed(2) + "s");
-      dateNodes.push(item);
-    });
-
-    if (breath) {
-      const startAt = clk.lead + breath.arrive - 0.1;
-      const endAt = isLastMonth ? clk.pullbackStart : clk.lead + clk.months[m + 1].monthStart - 0.16;
-      const dots = el(
-        "span",
-        "tour-dots",
-        ...Array.from({ length: k }, () => el("i", "on")),
-      );
-      const item = el(
-        "div",
-        isLastMonth ? "tour-date-item is-last" : "tour-date-item",
-        el("span", "tour-date-text", `${k} moments`),
-        dots,
-      );
-      item.style.setProperty("--at", startAt.toFixed(2) + "s");
-      item.style.setProperty("--span", Math.max(0.35, endAt - startAt).toFixed(2) + "s");
-      dateNodes.push(item);
-    }
-  });
-
-  const bottomBar = el("div", "tour-bottom", el("div", "tour-dates", ...dateNodes), monthLabels);
-  const hud = el("div", "tour-hud", topBar, bottomBar);
-  hud.setAttribute("aria-hidden", "true");
-  hud.style.setProperty("--hud-out", (clk.pullbackStart + 0.05).toFixed(2) + "s");
-
-  const scrim = el("div", "scrim tour-scrim");
-  scrim.style.setProperty("--wait", clk.pullbackStart.toFixed(2) + "s");
-
-  const content = wrap(el("p", "kicker", s.kicker), words("h2", "big", s.title), el("p", "sub", s.sub));
-  content.style.setProperty("--wait", clk.contentAt.toFixed(2) + "s");
-
-  return fragment(style, stage, hud, scrim, content);
+  // Just the photos: each one's date sits on it while the camera is there.
+  return fragment(style, stage);
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -1141,10 +1040,12 @@ function weddingPhoto(photo, label, k) {
 }
 
 // One photo on the wall, or a coloured stand-in until the photo exists.
-function wallTile({ src, label }, k, shape) {
+function wallTile({ src, label, dateLabel }, k, shape) {
   const tile = el("div", "tile " + shape);
+  const date = dateLabel ? el("span", "tile-date", dateLabel) : null;
   const placeholder = () => {
     tile.replaceChildren(el("span", "", label));
+    if (date) tile.append(date);
     tile.classList.add("empty", "tone-" + (k % 6));
   };
   if (!src) {
@@ -1156,6 +1057,7 @@ function wallTile({ src, label }, k, shape) {
   img.alt = "";
   img.onerror = placeholder;
   tile.append(img);
+  if (date) tile.append(date);
   return tile;
 }
 

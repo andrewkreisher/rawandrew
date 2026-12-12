@@ -63,7 +63,8 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //              you want!), or plain file paths, or a number of stand-ins.
 //              tour: true glides through each photo & monthly cluster in one
 //              continuous 3D shot, then pulls back into the drifting wall of
-//              every photo. timeline: true uses the older Polaroid line.
+//              every photo. It shows no text, just each photo's date small on
+//              it. timeline: true uses the older Polaroid line.
 //   ask      kicker, title, yes, no, yesTo, noTo
 //              shown as a letter that unfolds; looks best with theme "letter".
 //              yesTo and noTo are the ids of the slides each button opens.
@@ -324,9 +325,6 @@ export const slides = [
     id: "us",
     kind: "wall",
     theme: "dark",
-    kicker: "Our year",
-    title: "12 months of us",
-    sub: "TODO: and counting.",
     tour: true,
     // Drop originals in assets/photos/inbox/. Keep the sample tour until the first import.
     photos: wallPhotos.length ? wallPhotos : [

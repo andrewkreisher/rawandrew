@@ -663,133 +663,27 @@ html, body {
   transform-origin: top left;
   transform: scale(0.5);
 }
-.tour-scrim {
+/* The date on a photo while the camera is on it. Set at twice the size and
+   halved, like the close-up, so it stays sharp through the 1.85x zoom. */
+.tile-date { display: none; }
+.tour-rig .tile-date {
+  position: absolute;
   z-index: 1;
-  animation: fade-in 1.3s var(--ease-out) calc(var(--d, 0s) + var(--wait, 0s)) both;
-}
-.tour-scrim ~ .content { z-index: 3; }
-.tour-scrim ~ .tap-hint { z-index: 4; }
-
-.tour-hud {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: calc(env(safe-area-inset-top) + 36px) 24px calc(env(safe-area-inset-bottom) + 42px);
-  background:
-    linear-gradient(to bottom, rgb(0 0 0 / 0.52) 0%, transparent 24%),
-    linear-gradient(to top, rgb(0 0 0 / 0.68) 0%, rgb(0 0 0 / 0.25) 20%, transparent 38%);
-  pointer-events: none;
-  animation: tour-hud-out 0.7s var(--ease-out) calc(var(--d, 0s) + var(--hud-out)) forwards;
-}
-.tour-top {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  animation: rise 0.65s var(--ease-out) calc(var(--d, 0s) + 0.1s) both;
-}
-.tour-kicker {
-  margin-bottom: 0;
-  background: rgb(255 255 255 / 0.14);
+  left: 8px;
+  bottom: 6px;
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: #fff;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-.tour-pips {
-  display: flex;
-  gap: 5px;
-  width: min(230px, 68%);
-}
-.tour-pips i {
-  flex: 1;
-  height: 3px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.22);
-  animation: tour-pip-on 0.45s var(--ease-out) calc(var(--d, 0s) + var(--on)) both;
-}
-.tour-bottom {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-}
-.tour-dates {
-  position: relative;
-  width: 100%;
-  height: 28px;
-}
-.tour-date-item {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: #fff;
-  opacity: 0;
-  animation: tour-date var(--span) var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
-}
-.tour-date-item.is-last {
-  animation: tour-date-last 0.35s var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
-}
-.tour-date-text {
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-  padding: 4px 11px 3px;
-  border-radius: 999px;
-  /* A separate backdrop blur per date is expensive on mobile. */
-  background: rgb(30 30 30 / 0.78);
-  border: 1px solid rgb(255 255 255 / 0.16);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
   white-space: nowrap;
-  max-width: 82%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.tour-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.tour-dots i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.28);
-}
-.tour-dots i.on { background: #fff; }
-.tour-months {
-  position: relative;
-  width: 100%;
-  height: 50px;
-}
-.tour-month-item {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: clamp(2rem, 9.5vw, 2.75rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  text-shadow: 0 6px 24px rgb(0 0 0 / 0.55);
+  transform: scale(0.5);
+  transform-origin: bottom left;
   opacity: 0;
-  animation: tour-month var(--span) var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
+  transition: opacity 0.35s;
 }
-.tour-month-item.is-last {
-  animation: tour-label-last 0.45s var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
-}
+.tour-rig .tile.lit:not(.revealed) .tile-date { opacity: 1; }
 
 .held .slide, .held .slide * { animation-play-state: paused !important; }
 
@@ -1407,31 +1301,6 @@ html, body {
   to { opacity: 0; transform: scale(0.55); visibility: hidden; }
 }
 @keyframes wall-zoom { from { scale: 1.6; } to { scale: 1; } }
-@keyframes tour-pip-on {
-  from { background: rgb(255 255 255 / 0.22); }
-  to { background: #fff; }
-}
-@keyframes tour-month {
-  0% { opacity: 0; transform: translateY(14px); }
-  10%, 90% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: translateY(-10px); }
-}
-@keyframes tour-date {
-  0% { opacity: 0; transform: translateY(8px); }
-  20%, 82% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: translateY(-6px); }
-}
-@keyframes tour-date-last {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes tour-label-last {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes tour-hud-out {
-  to { opacity: 0; transform: translateY(-8px); visibility: hidden; }
-}
 @keyframes strip { to { translate: 0 -50%; } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes spin { to { rotate: 360deg; } }
@@ -1471,5 +1340,5 @@ html, body {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; transition-duration: 0.01s !important; }
-  .tour-stage, .tour-stage *, .tour-hud, .tour-hud *, .tour-scrim, .tour-scrim ~ .content, .tour-scrim ~ .content * { animation-delay: 0s !important; }
+  .tour-stage, .tour-stage * { animation-delay: 0s !important; }
 }
