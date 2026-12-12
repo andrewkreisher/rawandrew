@@ -372,6 +372,7 @@ export const slides = [
       { src: "assets/photos/months/12-b.jpg", date: "2026-12-11" },
       { src: "assets/photos/months/12-c.jpg", date: "2026-12-24" },
     ],
+    song: { file: "paparazzi.mp3", start: 51},
   },
   {
     id: "weddings",
