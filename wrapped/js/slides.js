@@ -283,20 +283,17 @@ export const slides = [
     kind: "crossword",
     theme: "purple",
     title: "Our Mini",
-    // Placeholder words. Rows top to bottom, # is a black square. The words
-    // down have to read correctly too, so change the whole grid at once.
-    grid: ["#FAST", "DONOR", "ARGUE", "SCENE", "HELD#"],
+    // Rows top to bottom, # is a black square. The words down have to read
+    // correctly too, so change the whole grid at once. Numbers come from the
+    // layout: BUTTER is 1-Across, so FLY's clue points at it.
+    // TODO: the Hers song answer still needs a place in the grid.
+    grid: ["BUTTER", "##A###", "DINK#F", "#####L", "SKIN#Y"],
     clues: {
-      FAST: "Speedy",
-      DONOR: "Blood bank visitor",
-      ARGUE: "Bicker",
-      SCENE: "Part of an act",
-      HELD: "Didn't let go of",
-      DASH: "Sprint",
-      FORCE: "May the ___ be with you",
-      ANGEL: "Halo wearer",
-      SOUND: "Noise",
-      TREE: "Christmas ___",
+      BUTTER: "Smooth like _",
+      DINK: "🪙 + (East Asian life force concept) + _",
+      SKIN: "_ to _",
+      TAN: "Mathematical function found in our first SOTD",
+      FLY: "With 1-Across, source of photoshoots",
     },
     solved: "TODO: something after solving.",
   },
@@ -311,42 +308,68 @@ export const slides = [
     // like "olive garden",. Capitals, accents, punctuation and a leading
     // "the" don't matter when she types. A wrong guess clears the box and she
     // keeps trying until one hits or time runs out.
-    // TODO: the places below are samples to try the animations. Swap in real ones.
+    // A plural "s" doesn't matter either, so "movie" and "movies" both count.
     prompts: [
       {
         prompt: "Name a place we've been to on a date.",
         answers: {
           // Plankton, 10 points: the obvious ones.
           plankton: [
-            "restaurant",
-            "movies",
-            "park",
+            "mogador", "cafe mogador",
+            "lately",
+            "beanstalk",
+            "coppelia",
           ],
           // Too Clever, 15 points: technically right, but a bit of a dodge.
           clever: [
-            "outside",
-            "my place",
           ],
           // Schooler, 30 points.
           schooler: [
             "beach",
-            "coffee shop",
-            "bar",
+            "metrograph",
+            "movies", "movie theater", "movie theatre", "cinema",
+            "amc",
+            "regal",
+            "lic", "long island city",
+            "les", "lower east side",
+            "omakase", "sushi",
+            "studio 151", "studio one fifty one",
+            "mister paradise", "mr paradise",
+            "manhattan", "nyc", "new york", "new york city",
+            "soothr",
+            "lisbon", "portugal",
+            "trivia", "trivia night", "bar trivia",
+            "orchard", "apple orchard", "apple picking",
+            "metropol",
           ],
           // Rare, 60 points.
           rare: [
-            "museum",
-            "bowling alley",
-            "farmers market",
+            "bowling alley", "bowling",
+            "rockettes show", "rockettes", "radio city", "radio city music hall", "christmas spectacular",
+            "broadway", "broadway show",
+            "outsiders", "outsiders musical",
+            "tejo bar", "tejo",
+            "one hotel", "1 hotel",
+            "cascais",
+            "park slope",
+            "clinton hill",
+            "la factoria", "factoria",
           ],
           // Deep Cut, 85 points.
           deep: [
-            "aquarium",
-            "mini golf",
+            "world cup", "world cup game", "world cup match",
+            "england vs panama", "england v panama", "england versus panama", "england panama", "england game",
+            "record room",
+            "el yunque", "rainforest", "el yunque rainforest", "rain forest",
+            "rule of thirds",
+            "chelsea piers",
+            "citadel halloween party", "halloween party", "citadel party",
           ],
           // One in a Krillion, 100 points: the one she'd never think of.
           krillion: [
-            "planetarium",
+            "momath", "mo math",
+            "museum of math", "museum of mathematics", "math museum",
+            "national museum of mathematics", "national museum of math",
           ],
         },
       },
