@@ -73,6 +73,12 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //              in the middle (a stand-in shows until the file is there).
 //              again is a button at the bottom that goes back to the slide
 //              with the id in `back`.
+//   sticker  who, src, say, again, back
+//              a sticker of one of us on a plain white stage (theme "white")
+//              saying `say` in a speech bubble, like a Scratch sprite. src is
+//              the sticker (a transparent PNG looks best); a dashed stand-in
+//              naming `who` shows until the file is there. again and back
+//              work like on answer.
 //   crossword  kicker, title, grid, clues, solved
 //              a playable mini crossword. grid is one text per row, with #
 //              for a black square; numbering is worked out from it. clues
@@ -248,10 +254,12 @@ export const slides = [
   },
   {
     id: "intermission",
-    kind: "text",
-    theme: "green",
-    kicker: "Intermission",
-    text: "Actually now that we're thinking of games, a quick intermission for some fun...",
+    kind: "sticker",
+    theme: "white",
+    // TODO: put the sticker at this path (or change it).
+    who: "one of us",
+    src: "assets/photos/stickers/intermission.png",
+    say: "Actually now that we're thinking of games, a quick intermission for some fun...",
   },
   {
     id: "crossword",
@@ -426,13 +434,15 @@ export const slides = [
   },
   {
     id: "no",
-    kind: "answer",
-    theme: "letter",
+    kind: "sticker",
+    theme: "white",
     branch: true,
     back: "ask",
-    // TODO: put the picture at this path (or change it), and the song in assets/songs/.
-    src: "assets/photos/no.jpg",
+    // TODO: put the sticker at this path (or change it), and the song in assets/songs/.
+    who: "one of us",
+    src: "assets/photos/stickers/no.png",
     song: "TODO-no-song.mp3",
-    again: "Are you sure? Answer again...",
+    say: "no, no, no... are you sure?",
+    again: "Answer again...",
   },
 ];

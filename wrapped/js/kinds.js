@@ -353,6 +353,23 @@ export const kinds = {
     }
     return wrap(el("p", "kicker", s.kicker), words("h2", "big", s.title), pic, again);
   },
+
+  sticker(s) {
+    const placeholder = () => el("div", "sprite missing", "Sticker of " + (s.who || "one of us") + " goes here:\n" + s.src);
+    let sprite = placeholder();
+    if (s.src) {
+      sprite = el("img", "sprite");
+      sprite.src = s.src;
+      sprite.alt = s.who || "";
+      sprite.onerror = () => sprite.replaceWith(placeholder());
+    }
+    let again = null;
+    if (s.again) {
+      again = el("button", "btn again", s.again);
+      again.onclick = () => goTo(s.back, again);
+    }
+    return wrap(el("div", "stage-box", el("div", "bubble", words("p", "", s.say, 160)), el("div", "sprite-box", sprite)), again);
+  },
 };
 
 // Jumps to the slide with this id, growing out of the button.
@@ -377,6 +394,7 @@ const MOTIFS = {
   photo: "blobs",
   ask: "hearts",
   answer: "hearts",
+  sticker: "none",
   wall: "none",
   crossword: "stripes",
   krillion: "none",

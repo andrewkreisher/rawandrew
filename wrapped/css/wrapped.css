@@ -767,6 +767,62 @@ html, body {
 .kind-answer .frame { margin: auto 0; }
 .kind-answer .content > .frame { animation-delay: calc(var(--d, 0s) + 0.2s); }
 .kind-answer .again { align-self: stretch; margin-top: 24px; animation-delay: calc(var(--d, 0s) + 1.6s); }
+
+/* sticker: one of us on a plain white stage saying something, like a Scratch sprite */
+.kind-sticker .content { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.kind-sticker .stage-box { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.kind-sticker .bubble {
+  position: relative;
+  max-width: 88%;
+  padding: 14px 18px;
+  border: 2px solid #c4c4c4;
+  border-radius: 18px;
+  background: #fff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #575e75;
+}
+.kind-sticker .bubble::after {
+  content: "";
+  position: absolute;
+  left: 44px;
+  bottom: -14px;
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border: solid #c4c4c4;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 4px;
+  transform: skewX(-30deg) rotate(45deg);
+}
+.kind-sticker .sprite-box { margin-left: 8px; animation: bob 2.6s ease-in-out infinite; }
+.kind-sticker .sprite { display: block; width: min(62vw, 240px); height: auto; }
+.kind-sticker .sprite.missing {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 16px;
+  border: 3px dashed #c4c4c4;
+  border-radius: 24px;
+  color: #8a8a8a;
+  font-size: 0.95rem;
+  text-align: center;
+  white-space: pre-line;
+  rotate: -3deg;
+}
+.kind-sticker .again {
+  margin-top: 40px;
+  border: 0;
+  border-bottom: 4px solid #3373cc;
+  border-radius: 8px;
+  background: #4c97ff;
+  color: #fff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  animation-delay: calc(var(--d, 0s) + 1.8s);
+}
+.kind-sticker .again:active { border-bottom-width: 1px; transform: translateY(3px); }
 .seal {
   position: absolute;
   top: -28px;
@@ -1200,6 +1256,7 @@ html, body {
 .theme-blue   { --bg: #1e3cff; --fg: #fff;    --accent: #2ee6d6; }
 .theme-red    { --bg: #e0245e; --fg: #fff;    --accent: #ffb000; }
 .theme-letter { --bg: #240a17; --fg: #fbf1e3; --accent: #ff6f9f; }
+.theme-white  { --bg: #fff;    --fg: #575e75; --accent: #4c97ff; }
 
 /* ---------- Keyframes ---------- */
 @keyframes rise {
