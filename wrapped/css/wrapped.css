@@ -1012,8 +1012,8 @@ html, body {
 .cell.black { background: #121212; cursor: default; }
 .cell.on { background: #a7d8ff; }
 .cell.here { background: #ffda00; }
-.cell .num { position: absolute; top: 3px; left: 5px; font-size: 0.72rem; font-weight: 700; }
-.cell .letter { font-size: clamp(1.6rem, 9vw, 2.3rem); font-weight: 700; line-height: 1; }
+.cell .num { position: absolute; top: 2px; left: 3px; font-size: min(0.72rem, 20vw / var(--cols)); font-weight: 700; line-height: 1; }
+.cell .letter { font-size: min(2.3rem, 45vw / var(--cols)); font-weight: 700; line-height: 1; }
 .keys { position: absolute; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; border: 0; font-size: 16px; pointer-events: none; }
 .board.shake { animation: shake 0.45s; }
 .board.solved .cell:not(.black) { animation: solve-wave 0.7s var(--ease-out) calc(var(--k) * 0.08s) both; }

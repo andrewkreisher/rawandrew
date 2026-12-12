@@ -290,15 +290,33 @@ export const slides = [
     title: "Our Mini",
     // Rows top to bottom, # is a black square. The words down have to read
     // correctly too, so change the whole grid at once. Numbers come from the
-    // layout: BUTTER is 1-Across, so FLY's clue points at it.
+    // layout: BUTTER is 3-Across, so FLY's clue points at it.
     // TODO: the Hers song answer still needs a place in the grid.
-    grid: ["BUTTER", "##A###", "DINK#F", "#####L", "SKIN#Y"],
+    grid: [
+      "####JOOD#",
+      "#######A#",
+      "##BUTTER#",
+      "##U##A#E#",
+      "##N##N###",
+      "DINK##F##",
+      "I#I#SILLY",
+      "EYE#K#Y##",
+      "G#SOIL###",
+      "O###N####",
+    ],
     clues: {
+      JOOD: "Prolific photographer",
       BUTTER: "Smooth like _",
       DINK: "🪙 + (East Asian life force concept) + _",
-      SKIN: "_ to _",
+      SILLY: "Like Rawan's trio",
+      EYE: "Something you might find in soup",
+      SOIL: "Something Rawan used to sample",
+      DARE: "Somewhere you might stay in Lisbon, or say to a friend",
+      BUNNIES: "Like Rawan and her trio, and Rawan + Andrew together",
       TAN: "Mathematical function found in our first SOTD",
-      FLY: "With 1-Across, source of photoshoots",
+      DIEGO: "Dora character related to Rawan if they were a saint",
+      FLY: "With 3-Across, source of photoshoots",
+      SKIN: "_ to _",
     },
     solved: "Play again tomorrow to add to your streak!",
   },
@@ -469,6 +487,7 @@ export const slides = [
     theme: "letter",
     branch: true,
     back: "ask",
+    song: { file: "prboyfriend.mp3", start: 5, end: 50},
     stickers: allStickers,
     say: ["I", "love", "you", "Rawan"],
   },
