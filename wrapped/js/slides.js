@@ -22,18 +22,33 @@
 //              every item is listed 1 to N in a list she can scroll. Items
 //              are names in quotes, or { name, detail }. number defaults to
 //              how many items there are.
+//   feast    message, kicker, number, unit, label, title, items, countdown
+//              a metric that turns into a top 5. message shows on its own
+//              first, then the number of feasts counts up (number, or the
+//              visits added together) and leaves. Then a top 5 of places
+//              flies in. items are the same as top5. unit is the word after
+//              the big number and after each place's visits.
+//   weddings message, kicker, number, unit, label, items, note
+//              message shows on its own first, then the number counts up
+//              (it defaults to how many items there are) and each wedding
+//              gets its own card. items: [{ name, detail, photos }], where
+//              photos is a list of files in assets/photos/; a coloured
+//              stand-in shows until each file is there.
 //   twin     message, kicker, age, place, facts, note
 //              like Spotify's Audio Twin. message shows on its own first,
 //              then "A <age>-year-old in <place>" and each fact as a card.
 //              facts: [{ label, value }], e.g. a top genre in common.
 //   text     kicker, text, note
 //   photo    src, caption        (put images in assets/photos/)
-//   wall     kicker, title, sub, photos, timeline
-//              a tilted wall of many photos flying in and drifting.
-//              photos is a list of files, like ["assets/photos/01.jpg", ...],
-//              or { src, label } to name a photo, or a number for that many
-//              coloured stand-ins. Twelve photos are labelled by month.
-//              timeline: true first shows them one by one along a line.
+//   wall     kicker, title, sub, photos, tour, timeline
+//              a tilted wall of photos that drift endlessly.
+//              photos can be a list of { src, date, caption? } in any order
+//              (dates like "2026-01-14", "Jan 14", or "1/14" — automatically
+//              sorted and grouped by month, with as many photos per month as
+//              you want!), or plain file paths, or a number of stand-ins.
+//              tour: true glides through each photo & monthly cluster in one
+//              continuous 3D shot, then pulls back into the drifting wall of
+//              every photo. timeline: true uses the older Polaroid line.
 //   ask      kicker, title, yes, no, afterYes, afterNo
 //   crossword  kicker, title, grid, clues, solved
 //              a playable mini crossword. grid is one text per row, with #
@@ -125,6 +140,24 @@ export const slides = [
       { name: "Restaurant 3", number: 0 },
       { name: "Restaurant 4", number: 0 },
       { name: "Restaurant 5", number: 0 },
+    ],
+  },
+  {
+    id: "feasts",
+    kind: "feast",
+    theme: "pink",
+    message: "TODO: We feasted a lot this year.",
+    kicker: "Feasts",
+    number: 0,
+    unit: "feasts",
+    label: "this year",
+    title: "Where we feasted",
+    items: [
+      { name: "Place 1", number: 0, detail: "TODO: what we had" },
+      { name: "Place 2", number: 0 },
+      { name: "Place 3", number: 0 },
+      { name: "Place 4", number: 0 },
+      { name: "Place 5", number: 0 },
     ],
   },
   {
@@ -248,24 +281,73 @@ export const slides = [
     id: "us",
     kind: "wall",
     theme: "dark",
-    kicker: "Camera roll",
+    kicker: "Our year",
     title: "12 months of us",
     sub: "TODO: and counting.",
-    timeline: true,
-    // One photo per month. Until a file is there, a coloured stand-in shows.
+    tour: true,
+    // Add as many photos per month as you want with { src, date } (plus optional caption).
+    // Dates can be "2026-01-14", "Jan 14", "1/14", etc. — any order works; they are
+    // sorted and grouped by month automatically. Until a file exists, a stand-in shows.
     photos: [
-      "assets/photos/months/01.jpg",
-      "assets/photos/months/02.jpg",
-      "assets/photos/months/03.jpg",
-      "assets/photos/months/04.jpg",
-      "assets/photos/months/05.jpg",
-      "assets/photos/months/06.jpg",
-      "assets/photos/months/07.jpg",
-      "assets/photos/months/08.jpg",
-      "assets/photos/months/09.jpg",
-      "assets/photos/months/10.jpg",
-      "assets/photos/months/11.jpg",
-      "assets/photos/months/12.jpg",
+      { src: "assets/photos/months/01-a.jpg", date: "2026-01-09" },
+      { src: "assets/photos/months/01-b.jpg", date: "2026-01-24" },
+      { src: "assets/photos/months/02-a.jpg", date: "2026-02-07" },
+      { src: "assets/photos/months/02-b.jpg", date: "2026-02-14" },
+      { src: "assets/photos/months/02-c.jpg", date: "2026-02-26" },
+      { src: "assets/photos/months/03-a.jpg", date: "2026-03-11" },
+      { src: "assets/photos/months/03-b.jpg", date: "2026-03-28" },
+      { src: "assets/photos/months/04-a.jpg", date: "2026-04-04" },
+      { src: "assets/photos/months/04-b.jpg", date: "2026-04-16" },
+      { src: "assets/photos/months/04-c.jpg", date: "2026-04-22" },
+      { src: "assets/photos/months/04-d.jpg", date: "2026-04-29" },
+      { src: "assets/photos/months/05-a.jpg", date: "2026-05-10" },
+      { src: "assets/photos/months/05-b.jpg", date: "2026-05-25" },
+      { src: "assets/photos/months/06-a.jpg", date: "2026-06-06" },
+      { src: "assets/photos/months/06-b.jpg", date: "2026-06-19" },
+      { src: "assets/photos/months/06-c.jpg", date: "2026-06-30" },
+      { src: "assets/photos/months/07-a.jpg", date: "2026-07-04" },
+      { src: "assets/photos/months/07-b.jpg", date: "2026-07-15" },
+      { src: "assets/photos/months/07-c.jpg", date: "2026-07-23" },
+      { src: "assets/photos/months/08-a.jpg", date: "2026-08-08" },
+      { src: "assets/photos/months/08-b.jpg", date: "2026-08-21" },
+      { src: "assets/photos/months/09-a.jpg", date: "2026-09-05" },
+      { src: "assets/photos/months/09-b.jpg", date: "2026-09-18" },
+      { src: "assets/photos/months/09-c.jpg", date: "2026-09-27" },
+      { src: "assets/photos/months/10-a.jpg", date: "2026-10-12" },
+      { src: "assets/photos/months/10-b.jpg", date: "2026-10-31" },
+      { src: "assets/photos/months/11-a.jpg", date: "2026-11-16" },
+      { src: "assets/photos/months/12-a.jpg", date: "2026-12-03" },
+      { src: "assets/photos/months/12-b.jpg", date: "2026-12-11" },
+      { src: "assets/photos/months/12-c.jpg", date: "2026-12-24" },
+    ],
+  },
+  {
+    id: "weddings",
+    kind: "weddings",
+    theme: "pink",
+    message: "You went to 3 weddings this year. Not a high number — but 3 more than last year.",
+    kicker: "Wedding season",
+    unit: "weddings",
+    label: "you went to this year",
+    // One card per wedding. Replace the names, and drop each wedding's
+    // pictures in assets/photos/weddings/ with these names (or change the
+    // paths). Until a file is there, a coloured stand-in shows.
+    items: [
+      {
+        name: "Wedding 1",
+        detail: "TODO: whose wedding",
+        photos: ["assets/photos/weddings/1-1.jpg", "assets/photos/weddings/1-2.jpg", "assets/photos/weddings/1-3.jpg"],
+      },
+      {
+        name: "Wedding 2",
+        detail: "TODO: whose wedding",
+        photos: ["assets/photos/weddings/2-1.jpg", "assets/photos/weddings/2-2.jpg", "assets/photos/weddings/2-3.jpg"],
+      },
+      {
+        name: "Wedding 3",
+        detail: "TODO: whose wedding",
+        photos: ["assets/photos/weddings/3-1.jpg", "assets/photos/weddings/3-2.jpg", "assets/photos/weddings/3-3.jpg"],
+      },
     ],
   },
   {

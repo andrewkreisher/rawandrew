@@ -23,9 +23,11 @@ The player also takes these switches in its address, which the admin page uses: 
 
 - **Words and numbers**: `js/slides.js`. One object per slide, in order. The top of the file lists every kind and its fields. Copy a slide to add one; reorder or delete freely.
 - **Top 5 lists**: the `top5` slide `top-restaurants` in `js/slides.js`. Replace the placeholder names, best first, and set each one's `number` of visits. `message` is the line shown on its own first. Add `countdown: true` to reveal #5 first and #1 last.
+- **Feasts**: the `feast` slide `feasts`. Set `number` to how many feasts you had. The count shows on its own, then leaves for a top 5 of places — same `items` as a top 5, best first.
 - **Movies**: the `metric` slide `movies`. Add every movie to `items`; the count goes up by itself, and the list scrolls once it is longer than the screen.
 - **Games**: the `top5` slide `games` lists them (two crosswords, then Krillion). After it come two playable slides. In `crossword`, `grid` holds the rows (`#` is a black square) and `clues` gives each answer its clue. The words down have to work too, so change the whole grid at once. In `krillion`, each of the `prompts` lists its accepted answers by rarity tier (`plankton` 10 points up to `krillion` 100). Every point sinks her 10 metres.
 - **Audio Twin**: the `twin` slide `twin`. Change `age` and `place`, and replace the `TODO genre` in `facts` with the genre you share. Add more `{ label, value }` facts (star sign, when you listen) to show more cards.
+- **Weddings**: the `weddings` slide `weddings`. It opens with its `message`, then counts up to the number of weddings (3) and shows one card per wedding. Replace each placeholder `name`/`detail`, and put that wedding's pictures in `assets/photos/weddings/` named `1-1.jpg`, `1-2.jpg`, … (or change the `photos` lists). Until a file is there, a coloured stand-in shows.
 - **Photos**: put them in `assets/photos/` and point a `photo` slide's `src` at them.
 - **Songs**: put them in `assets/songs/` and give a slide `song: "file.mp3"` (or `{ file, start }` to start partway in). See `assets/songs/README.md`.
 - **Colours**: the `.theme-*` lines near the bottom of `css/wrapped.css`. Add a line to make a new theme.

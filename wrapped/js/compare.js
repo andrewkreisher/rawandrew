@@ -13,15 +13,32 @@ const base = slides.find((s) => s.id === "us") || slides.find((s) => s.kind === 
   photos: 12,
 };
 
+// For the legacy 1-per-month Polaroid timeline comparison, pick the first photo
+// of each month if the slide has multiple dated photos per month.
+function firstPerMonth(photos) {
+  if (!Array.isArray(photos) || photos.length <= 12) return photos;
+  const seen = new Set();
+  const out = [];
+  for (const p of photos) {
+    const key = typeof p === "string" ? p : String(p.date || "").slice(0, 7);
+    if (key && seen.has(key)) continue;
+    if (key) seen.add(key);
+    out.push(p);
+  }
+  return out;
+}
+
 const variants = {
   living: {
     ...base,
-    kicker: "Our year",
+    kicker: base.kicker || "Our year",
     timeline: false,
     tour: true,
   },
   current: {
     ...base,
+    kicker: "Camera roll",
+    photos: firstPerMonth(base.photos),
     timeline: true,
     tour: false,
   },

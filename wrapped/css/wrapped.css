@@ -232,8 +232,10 @@ html, body {
 .name { font-size: 1.2rem; font-weight: 800; line-height: 1.15; }
 .detail { font-weight: 500; font-size: 0.95rem; opacity: 0.85; }
 
-/* top5: each pick flies in on its own delay (set in kinds.js) and stays */
-.kind-top5 .content > .picks { animation: none; }
+/* top5: each pick flies in on its own delay (set in kinds.js) and stays.
+   feast uses the same list once its total has left. */
+.kind-top5 .content > .picks,
+.kind-feast .content > .picks { animation: none; }
 .picks { list-style: none; display: grid; gap: 12px; }
 .pick {
   display: flex;
@@ -268,6 +270,20 @@ html, body {
 .count b { display: block; font-size: 1.6rem; font-weight: 900; font-variant-numeric: tabular-nums; }
 .count span { font-weight: 600; font-size: 0.8rem; opacity: 0.85; }
 .pick.first .count b { font-size: 2rem; }
+
+/* feast: the total fills the screen, then leaves so the top 5 can fly in */
+.kind-feast .tally {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 52px) 28px calc(env(safe-area-inset-bottom) + 44px);
+  pointer-events: none;
+  animation: leave 0.6s var(--ease-out) calc(var(--d, 0s) + var(--leave, 0s)) forwards;
+}
+[class*="out-"] .kind-feast .tally { animation: leave 0.4s ease-in both; }
 
 /* A message on its own before the rest of the slide (top5 and metric) */
 .opener {
@@ -332,6 +348,28 @@ html, body {
 .fact { padding: 14px 18px; border-radius: 16px; background: color-mix(in srgb, var(--fg) 12%, transparent); }
 .fact dt { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
 .fact dd { font-weight: 700; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.02em; margin-top: 4px; }
+
+/* weddings: a big count, then one card per wedding with its pictures */
+.kind-weddings .content { height: 100%; display: flex; flex-direction: column; }
+.kind-weddings .content > .kicker { align-self: flex-start; }
+.kind-weddings .number { font-size: clamp(3.8rem, 22vw, 6rem); }
+.kind-weddings .label { margin-top: 0; }
+.weddings { list-style: none; display: grid; gap: 12px; margin-top: 20px; }
+.wedding {
+  padding: 12px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+  animation: slide-in 0.6s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0s) + var(--wait, 0s) + 0.8s + var(--i, 0) * 0.18s);
+}
+.wedding-head { display: flex; align-items: center; gap: 12px; }
+.wedding-head .rank { font-size: 1.8rem; width: 36px; }
+.wedding-head .words { min-width: 0; }
+.wedding-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.wedding-photo { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #2a2a2a; }
+.wedding-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wedding-photo.empty { display: flex; align-items: flex-end; padding: 8px; }
+.wedding-photo.empty span { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; color: rgb(0 0 0 / 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* text */
 .quote { font-weight: 700; font-size: clamp(2.1rem, 10vw, 3rem); line-height: 1.08; letter-spacing: -0.035em; }
@@ -581,19 +619,25 @@ html, body {
   gap: 12px;
 }
 .tour-wall .tour-col { margin-top: 0; }
-.tour-wall .tour-even { margin-top: -76px; }
 .tour-wall .tour-strip {
+  animation-duration: var(--strip-dur, 26s);
   animation-delay: calc(var(--d, 0s) + var(--drift-at));
 }
 .tour-wall .tile {
   aspect-ratio: auto;
   animation: none;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 .tour-wall .tile.tour-hero {
   animation:
-    tour-hero-arrive 0.55s var(--ease-out) calc(var(--d, 0s) + var(--arrive)) both,
-    tour-hero-settle 0.65s var(--ease-out) calc(var(--d, 0s) + var(--leave)) forwards;
+    tour-hero-arrive 0.42s var(--ease-out) calc(var(--d, 0s) + var(--arrive)) both,
+    tour-hero-settle 0.55s var(--ease-out) calc(var(--d, 0s) + var(--leave)) forwards,
+    tour-hero-reignite 0.95s var(--ease-out) calc(var(--d, 0s) + var(--reignite)) forwards;
+}
+.tour-wall .tile.tour-hero.is-final-month {
+  animation:
+    tour-hero-arrive 0.42s var(--ease-out) calc(var(--d, 0s) + var(--arrive)) both,
+    tour-hero-reignite 0.85s var(--ease-out) calc(var(--d, 0s) + var(--leave)) forwards;
 }
 .tour-wall .tile.tour-filler {
   animation: tour-filler-bloom 1.05s var(--ease-out) calc(var(--d, 0s) + var(--bloom)) both;
@@ -648,41 +692,83 @@ html, body {
   background: rgb(255 255 255 / 0.22);
   animation: tour-pip-on 0.45s var(--ease-out) calc(var(--d, 0s) + var(--on)) both;
 }
-.tour-labels {
-  position: relative;
-  width: 100%;
-  height: 76px;
-}
-.tour-label {
-  position: absolute;
-  inset: 0;
+.tour-bottom {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
+  gap: 8px;
+  width: 100%;
+}
+.tour-dates {
+  position: relative;
+  width: 100%;
+  height: 28px;
+}
+.tour-date-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   color: #fff;
-  text-align: center;
   opacity: 0;
-  animation: tour-label var(--span) var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
+  animation: tour-date var(--span) var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
 }
-.tour-label.is-last {
-  animation: tour-label-last 0.45s var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
+.tour-date-item.is-last {
+  animation: tour-date-last 0.35s var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
 }
-.tour-num {
-  font-size: 0.76rem;
+.tour-date-text {
+  font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-  opacity: 0.72;
+  padding: 4px 11px 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.13);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+  max-width: 82%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.tour-month {
+.tour-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.tour-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.28);
+}
+.tour-dots i.on { background: #fff; }
+.tour-months {
+  position: relative;
+  width: 100%;
+  height: 50px;
+}
+.tour-month-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
   font-size: clamp(2rem, 9.5vw, 2.75rem);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.04em;
   text-shadow: 0 6px 24px rgb(0 0 0 / 0.55);
+  opacity: 0;
+  animation: tour-month var(--span) var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
+}
+.tour-month-item.is-last {
+  animation: tour-label-last 0.45s var(--ease-out) calc(var(--d, 0s) + var(--at)) both;
 }
 
 .held .slide, .held .slide * { animation-play-state: paused !important; }
@@ -1164,6 +1250,14 @@ html, body {
       0 0 38px color-mix(in srgb, var(--glow, #fff) 55%, transparent);
   }
   to {
+    opacity: 0.34;
+    filter: saturate(0.6) brightness(0.78);
+    transform: scale(0.96);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.35);
+  }
+}
+@keyframes tour-hero-reignite {
+  to {
     opacity: 1;
     filter: none;
     transform: none;
@@ -1173,12 +1267,10 @@ html, body {
 @keyframes tour-filler-bloom {
   from {
     opacity: 0.14;
-    filter: saturate(0.25) brightness(0.45);
     transform: scale(0.92);
   }
   to {
     opacity: 1;
-    filter: none;
     transform: none;
   }
 }
@@ -1186,10 +1278,19 @@ html, body {
   from { background: rgb(255 255 255 / 0.22); }
   to { background: #fff; }
 }
-@keyframes tour-label {
+@keyframes tour-month {
   0% { opacity: 0; transform: translateY(14px); }
-  22%, 78% { opacity: 1; transform: none; }
+  10%, 90% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes tour-date {
+  0% { opacity: 0; transform: translateY(8px); }
+  20%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes tour-date-last {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes tour-label-last {
   from { opacity: 0; transform: translateY(14px); }
