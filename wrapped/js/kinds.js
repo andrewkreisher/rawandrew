@@ -318,13 +318,27 @@ export const kinds = {
     };
     const yesBtn = el("button", "btn primary", s.yes);
     const noBtn = el("button", "btn", s.no);
+    const noMisses = [
+      "An error has occured, try again... hopefully not the no again",
+      "Error... oh what am i kidding fine you can click it now",
+    ];
+    let noMiss = 0;
+    const miss = el("p", "ask-miss");
+    miss.hidden = true;
     yesBtn.onclick = choose(s.yesTo, true);
-    noBtn.onclick = choose(s.noTo, false);
+    noBtn.onclick = (event) => {
+      if (noMiss < noMisses.length) {
+        miss.textContent = noMisses[noMiss++];
+        miss.hidden = false;
+        return;
+      }
+      choose(s.noTo, false)(event);
+    };
     const gap = 110;
     const question = words("h1", "question", s.title, gap);
     // The sticker rises in as the last word lands, then the buttons arrive.
     const asked = (String(s.title || "").split(/\s+/).length * gap) / 1000;
-    const buttons = el("div", "buttons", yesBtn, noBtn);
+    const buttons = el("div", "buttons", yesBtn, noBtn, miss);
     buttons.style.animationDelay = `calc(var(--d, 0s) + ${asked + 0.6}s)`;
     let sticker = null;
     if (s.sticker) {
