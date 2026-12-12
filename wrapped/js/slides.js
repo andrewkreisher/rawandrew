@@ -341,6 +341,7 @@ export const slides = [
             "lately",
             "beanstalk",
             "coppelia",
+            "sushi",
           ],
           // Too Clever, 15 points: technically right, but a bit of a dodge.
           clever: [
@@ -348,14 +349,14 @@ export const slides = [
           // Schooler, 30 points.
           schooler: [
             "beach",
-            "metrograph",
+            "metrograph", 
             "movies", "movie theater", "movie theatre", "cinema",
             "amc",
             "regal",
             "lic", "long island city",
             "les", "lower east side",
-            "omakase", "sushi",
-            "studio 151", "studio one fifty one",
+            "omakase", "sushi","central park",
+            "studio 151", "studio one fifty one","studio151",
             "mister paradise", "mr paradise",
             "manhattan", "nyc", "new york", "new york city",
             "soothr",
@@ -375,7 +376,7 @@ export const slides = [
             "cascais",
             "park slope",
             "clinton hill",
-            "la factoria", "factoria",
+            "la factoria", "factoria","sugarfish", 
           ],
           // Deep Cut, 85 points.
           deep: [
