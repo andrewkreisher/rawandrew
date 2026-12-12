@@ -37,13 +37,14 @@ import weddingPhotos from "../assets/photos/weddings/photos.js?wall=1";
 //              every item is listed 1 to N in a list she can scroll. Items
 //              are names in quotes, or { name, detail }. number defaults to
 //              how many items there are.
-//   feast    message, number, unit, label, title, items, countdown
+//   feast    message, number, unit, label, title, items, countdown, letters
 //              a metric that turns into a top 5. message shows on its own
 //              first, then the number counts up (number, or the visits added
 //              together; any text like ">50?" just appears) and leaves.
 //              Then a top 5 of places flies in. items
 //              are the same as top5. unit is the word after the big number
-//              and after each place's visits.
+//              and after each place's visits. letters: false leaves out the
+//              coloured first-letter squares.
 //   weddings message, number, unit, label, items, note
 //              message shows on its own first, then the number counts up
 //              (it defaults to how many items there are) and each wedding
@@ -212,6 +213,7 @@ export const slides = [
     unit: "feasts",
     label: "this year",
     title: "Where we feasted",
+    letters: false,
     items: [
       "1152 44th Drive",
       "75 Orchard St",
@@ -219,6 +221,7 @@ export const slides = [
       "R. dos Sapateiros 135, 1100-577 Lisboa",
       "Calle 187, kilometro 4.2, Río Grande",
     ],
+    comment: { sticker: "intermission.png", say: "Does my car count..." },
   },
   {
     id: "movies",

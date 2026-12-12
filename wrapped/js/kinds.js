@@ -632,11 +632,14 @@ function rankedPicks(s) {
   const items = (s.items || []).map(asItem);
   const rows = items.map((item, i) => {
     const blank = () => el("div", "art blank", (item.name || "?").trim().charAt(0).toUpperCase());
-    const art = item.img ? el("img", "art") : blank();
+    let art = null;
     if (item.img) {
+      art = el("img", "art");
       art.src = item.img;
       art.alt = "";
       art.onerror = () => art.replaceWith(blank());
+    } else if (s.letters !== false) {
+      art = blank();
     }
     const count =
       item.number == null ? null : el("p", "count", el("b", "", String(item.number)), el("span", "", s.unit));
