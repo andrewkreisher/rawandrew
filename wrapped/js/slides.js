@@ -212,7 +212,7 @@ export const slides = [
   {
     id: "feasts",
     kind: "feast",
-    song: { file: "Nectar.mp3" },
+    song: { file: "Nectar.mp3", start: 13 },
     theme: "pink",
     message: "We might have had even more feasts than meals... ;)",
     number: ">50?",
