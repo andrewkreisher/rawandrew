@@ -183,7 +183,7 @@ export const slides = [
   {
     id: "restaurant",
     kind: "feast",
-    song: { file: "lately.mp3" },
+    song: { file: "lately.mp3", start: 8 },
     theme: "orange",
     message: "We had many many meals together this year.",
     number: 13,
@@ -202,7 +202,7 @@ export const slides = [
   {
     id: "mogador",
     kind: "stat",
-    song: { file: "habibi.mp3" },
+    song: { file: "habibi.mp3", start: 4 },
     theme: "red",
     motif: "burst",
     label: "Times we sat at the table immediately to the right of the entrance of Mogador, with Andrew feeling nauseaus, and Rawan being the loveliest date ever",
