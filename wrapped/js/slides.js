@@ -377,7 +377,7 @@ export const slides = [
     duration: 0,
     kicker: "One more thing",
     title: "TODO: the question?",
-    song: { file: "prboyfriend.mp3", start: 5 },
+    song: { file: "prboyfriend.mp3", start: 5, end: 50},
     yes: "Yes",
     no: "Ask me in person",
     afterYes: "TODO: after yes",
