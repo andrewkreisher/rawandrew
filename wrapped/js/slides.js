@@ -226,7 +226,9 @@ export const slides = [
       "Primetime",
       "Coraline",
       "Club Kid",
+      "Fallen Angels",
     ],
+    song: { file: "piledriver.mp3", start: 150},
   },
   {
     id: "games",
