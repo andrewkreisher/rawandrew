@@ -206,6 +206,7 @@ export const kinds = {
       invite = el("div", "invite", el("span", "envelope", "✉"), el("p", "", s.letter), open);
     }
     const content = wrap(
+      words("h2", "title", s.title),
       pair,
       s.age && s.place ? words("h2", "who", `A ${s.age}-year-old in ${s.place}`) : null,
       facts.length ? el("dl", "facts", ...facts) : null,

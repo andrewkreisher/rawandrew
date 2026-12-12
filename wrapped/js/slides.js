@@ -47,10 +47,10 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //              gets its own card. items: [{ name, detail, photos }], where
 //              photos is a list of files in assets/photos/; a coloured
 //              stand-in shows until each file is there.
-//   twin     message, age, place, facts, note, letter, open
+//   twin     message, title, age, place, facts, note, letter, open
 //              like Spotify's Audio Twin. message shows on its own first,
-//              then "A <age>-year-old in <place>" (if age and place are set)
-//              and each fact as a card. facts: [{ label, value }].
+//              then title at the top, "A <age>-year-old in <place>" (if age
+//              and place are set) and each fact as a card. facts: [{ label, value }].
 //              letter shows last with an `open` button that goes on to the
 //              next slide.
 //   text     text, note
@@ -406,6 +406,7 @@ export const slides = [
     kind: "twin",
     theme: "purple",
     message: "Somewhere out there, someone listens just like you.",
+    title: "Your Wrapped Twin",
     facts: [
       { label: "Age", value: "27" },
       { label: "Location", value: "Puerto Rico" },
