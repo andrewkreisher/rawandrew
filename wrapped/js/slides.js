@@ -207,9 +207,11 @@ export const slides = [
     title: "Our top games",
     unit: "days",
     items: [
-      { name: "TODO crossword", number: 0, detail: "TODO" },
-      { name: "TODO crossword", number: 0, detail: "TODO" },
-      { name: "Krillion", number: 0, detail: "TODO" },
+      "Crosswords",
+      "Krillion",
+      "Connections",
+      "Sudoku",
+      "Skyjo",
     ],
   },
   {
