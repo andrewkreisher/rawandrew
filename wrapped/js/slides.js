@@ -7,6 +7,10 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 // field is specific to the kind:
 //
 //   title    kicker, title, sub
+//   opening  lines, name, word, kicker, sub
+//              each line shows on its own, then the name appears and the word
+//              drops down from its matching letter like a crossword, then it
+//              all turns Spotify green with kicker and sub. Taps skip ahead.
 //   stat     kicker, number, unit, label, note
 //              number can be a number (it counts up) or any text like "∞"
 //   compare  message, kicker, title, left: { label, number }, right: { label, number }, note
@@ -107,10 +111,15 @@ export const settings = {
 export const slides = [
   {
     id: "intro",
-    kind: "title",
-    theme: "green",
+    kind: "opening",
+    theme: "letter",
+    lines: [
+      "Rawan, since I've met you I am so glad I've gotten the chance to spend so much time with you and do so many things that have brought me such joy.",
+      "What better way to appreciate it than to look back...",
+    ],
+    name: "Rawan",
+    word: "Wrapped",
     kicker: "2026",
-    title: "Our Wrapped",
     sub: "A year of us, by the numbers.",
   },
   {

@@ -17,6 +17,90 @@ export const kinds = {
     );
   },
 
+  opening(s) {
+    const lines = (s.lines || []).map((text, i) => {
+      const line = el("div", "line", words("p", "", text, 90));
+      if (i) line.style.setProperty("--wait", "0.6s");
+      return line;
+    });
+
+    // The name across, the word down through its first letter, like a crossword.
+    const name = String(s.name || "").toUpperCase();
+    const word = String(s.word || "").toUpperCase();
+    const shared = name.indexOf(word.charAt(0));
+    const col = shared >= 0 ? shared : Math.floor(name.length / 2);
+    const down = shared >= 0 ? word.slice(1) : word;
+    const rows = 1 + down.length;
+    const letter = (ch, x, y, cls, n) => {
+      const b = el("b", cls, ch);
+      b.style.cssText = `--x:${x};--y:${y};--n:${n}`;
+      return b;
+    };
+    const cross = el(
+      "div",
+      "cross",
+      ...[...name].map((ch, i) => letter(ch, i, 0, i === col && shared >= 0 ? "n w" : "n", i)),
+      ...[...down].map((ch, k) => letter(ch, col, k + 1, "v", k + 1)),
+    );
+    cross.style.cssText = `--cols:${name.length};--rows:${rows}`;
+    cross.setAttribute("aria-label", `${s.name} ${s.word}`);
+
+    const flood = el("div", "flood theme-green", el("div", "decor decor-burst", el("i"), el("i")));
+    const box = el(
+      "div",
+      "content opening",
+      flood,
+      ...lines,
+      cross,
+      el("p", "kicker", s.kicker),
+      el("p", "sub", s.sub),
+    );
+
+    // Each step and how long it stays before the next, in seconds. A tap
+    // moves on to the next step early (see main.js).
+    const steps = [
+      ...lines.map((line, i) => ({
+        start() {
+          lines[i - 1]?.classList.replace("on", "off");
+          line.classList.add("on");
+        },
+        hold: 2.5 + String(s.lines[i]).split(/\s+/).length * 0.25,
+      })),
+      {
+        start() {
+          lines.at(-1)?.classList.replace("on", "off");
+          cross.classList.add("show");
+        },
+        hold: 2.2,
+      },
+      { start: () => cross.classList.add("drop"), hold: 2.2 },
+      {
+        start() {
+          const at = (cross.querySelector(".w") || cross).getBoundingClientRect();
+          const self = box.getBoundingClientRect();
+          flood.style.setProperty("--x", at.left - self.left + at.width / 2 + "px");
+          flood.style.setProperty("--y", at.top - self.top + at.height / 2 + "px");
+          box.classList.add("spotify");
+        },
+        hold: 1.6,
+      },
+      { start: () => box.classList.add("done") },
+    ];
+    let at = -1;
+    let timer = 0;
+    const next = () => {
+      if (at >= steps.length - 1) return false;
+      clearTimeout(timer);
+      const step = steps[++at];
+      step.start();
+      if (step.hold) timer = setTimeout(next, step.hold * 1000);
+      return true;
+    };
+    box.skip = next;
+    requestAnimationFrame(next);
+    return box;
+  },
+
   stat(s) {
     return wrap(
       el("p", "kicker", s.kicker),
@@ -280,6 +364,7 @@ function goTo(id, from) {
 // another with `motif` (see the list at the top of slides.js).
 const MOTIFS = {
   title: "burst",
+  opening: "none",
   stat: "rings",
   compare: "stripes",
   list: "blobs",
@@ -449,6 +534,7 @@ function words(tag, className, text, gap = 70) {
 // Seconds until a slide has finished arriving, so the player knows when to
 // show the hint to tap on.
 export function readyAfter(slide) {
+  if (slide.kind === "opening") return 0.8;
   if (slide.kind === "wall" && slide.tour) return tourSchedule(groupWallPhotos(slide.photos)).ready;
   if (slide.kind === "wall" && slide.timeline) return timing(wallPhotos(slide.photos).length).wait + 2;
   if (slide.kind === "top5") return introWait(slide.message) + TOP5_START + (slide.items.length - 1) * TOP5_GAP + 1;

@@ -1,8 +1,8 @@
 // The player: shows one slide at a time like stories. Tap the right side to go
 // forward, the left side to go back, press and hold to pause.
 
-import { settings, slides } from "./slides.js?wall=2";
-import { decor, kinds, readyAfter } from "./kinds.js?wall=2";
+import { settings, slides } from "./slides.js?wall=3";
+import { decor, kinds, readyAfter } from "./kinds.js?wall=3";
 import * as music from "./music.js";
 
 const player = document.getElementById("player");
@@ -61,6 +61,8 @@ function songAt(i) {
 // names in `back`.
 function step(by, origin) {
   const slide = slides[index];
+  // A slide that plays in steps (the opening) takes forward taps until it's done.
+  if (by > 0 && current?.querySelector(".content")?.skip?.()) return;
   if (!slide.branch) {
     if (index + by <= lastMain) show(index + by, origin);
     return;
