@@ -102,8 +102,8 @@ export const slides = [
     theme: "pink",
     kicker: "Song of the Day",
     title: "Songs sent",
-    left: { label: "Me → you", number: 0 },
-    right: { label: "You → me", number: 0 },
+    left: { label: "Me → you", number: 49 },
+    right: { label: "You → me", number: 54 },
     note: "TODO: who's winning?",
   },
   {
