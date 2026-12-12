@@ -190,6 +190,7 @@ export const slides = [
     items: [
       "Lately Cafe",
       "Beanstalk Cafe",
+      "Coppelia",
       "Cafe Mogador",
       "Metropol",
     ],
