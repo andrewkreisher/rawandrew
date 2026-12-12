@@ -446,6 +446,7 @@ export const slides = [
     message: "Love must be in the air, around the world...",
     unit: "weddings",
     label: "...you went to this year. Not a high number, but still a %300 increase to before",
+    comment: { sticker: "intermission.png", say: "Should have screenshotted your story to have pics for the last one..." },
     // Pictures: drop jpg, png, or webp files into the matching folder.
     // The first three, by filename, show on that card.
     items: [
