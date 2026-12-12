@@ -146,10 +146,21 @@ export const slides = [
     items: [
       "Lately Cafe",
       "Beanstalk Cafe",
-      "Restaurant 3",
+      "Cafe Mogador",
       "Restaurant 4",
       "Restaurant 5",
     ],
+  },
+  {
+    id: "mogador",
+    kind: "stat",
+    theme: "red",
+    motif: "burst",
+    kicker: "Cafe Mogador",
+    number: 2,
+    unit: "times",
+    label: "we got the same table on October 2nd",
+    note: "Once on our first date. Once on our anniversary. The exact same table.",
   },
   {
     id: "feasts",
