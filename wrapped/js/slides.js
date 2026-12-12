@@ -1,4 +1,5 @@
 import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
+import allStickers from "../assets/photos/stickers/stickers.js";
 
 // Everything she sees, in order. Edit this file to change the Wrapped.
 //
@@ -79,6 +80,11 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //              the sticker (a transparent PNG looks best); a dashed stand-in
 //              naming `who` shows until the file is there. again and back
 //              work like on answer.
+//   party    stickers
+//              every sticker scattered around the screen, each dancing,
+//              with fireworks when the slide opens. stickers is a list of
+//              files; allStickers is everything in assets/photos/stickers/
+//              (the list is rebuilt by publish.mjs and serve.mjs).
 //   crossword  kicker, title, grid, clues, solved
 //              a playable mini crossword. grid is one text per row, with #
 //              for a black square; numbering is worked out from it. clues
@@ -427,10 +433,11 @@ export const slides = [
   // Only reached from the buttons on the question above.
   {
     id: "yes",
-    kind: "answer",
+    kind: "party",
     theme: "letter",
     branch: true,
     back: "ask",
+    stickers: allStickers,
   },
   {
     id: "no",
@@ -442,7 +449,7 @@ export const slides = [
     who: "one of us",
     src: "assets/photos/stickers/no.png",
     song: "TODO-no-song.mp3",
-    say: "no, no, no... are you sure?",
+    say: ":(  are you sure?",
     again: "Answer again...",
   },
 ];

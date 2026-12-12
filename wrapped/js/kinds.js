@@ -370,7 +370,57 @@ export const kinds = {
     }
     return wrap(el("div", "stage-box", el("div", "bubble", words("p", "", s.say, 160)), el("div", "sprite-box", sprite)), again);
   },
+
+  party(s) {
+    const files = s.stickers || [];
+    // Fewer stickers dance bigger; a crowd shrinks to fit.
+    const scale = Math.max(0.38, Math.min(1, 1.7 / Math.sqrt(files.length || 1)));
+    const dancers = files.map((src, i) => {
+      // Spread out evenly, with no two in the same spot, however many there are.
+      const x = 10 + ((0.31 + i * 0.7548776662) % 1) * 80;
+      const y = 12 + ((0.47 + i * 0.5698402910) % 1) * 74;
+      const img = el("img", "dance dance-" + (i % 4));
+      img.src = src;
+      img.alt = "";
+      img.style.cssText = `animation-duration:${0.9 + ((i * 7) % 5) * 0.15}s;animation-delay:${-((i * 0.37) % 1.2)}s`;
+      img.onerror = () => dancer.remove();
+      const dancer = el("div", "dancer", img);
+      dancer.style.cssText =
+        `left:${x}%;top:${y}%;--size:${scale};--tilt:${((i * 11) % 17) - 8}deg;` +
+        `animation-delay:calc(var(--d, 0s) + ${0.1 + i * 0.08}s);z-index:${Math.round(y)}`;
+      return dancer;
+    });
+    const floor = el("div", "dancefloor", ...dancers);
+    floor.setAttribute("aria-hidden", "true");
+    return fragment(floor, fireworks());
+  },
 };
+
+// A few fireworks going off around the top of the slide as it arrives.
+function fireworks() {
+  const sky = el("div", "fireworks");
+  sky.setAttribute("aria-hidden", "true");
+  const colors = ["#ff6f9f", "#ffd166", "#7ae7ff", "#b892ff", "#fff"];
+  for (let f = 0; f < 5; f++) {
+    const shell = el("div", "shell");
+    shell.style.left = 15 + Math.random() * 70 + "%";
+    shell.style.top = 10 + Math.random() * 40 + "%";
+    const color = colors[f % colors.length];
+    const sparks = 18;
+    for (let i = 0; i < sparks; i++) {
+      const angle = (i / sparks) * Math.PI * 2 + Math.random() * 0.2;
+      const reach = 60 + Math.random() * 50;
+      const spark = el("span");
+      spark.style.cssText =
+        `--dx:${Math.cos(angle) * reach}px;--dy:${Math.sin(angle) * reach}px;color:${color};` +
+        `animation-delay:calc(var(--d, 0s) + ${0.3 + f * 0.45}s)`;
+      shell.append(spark);
+    }
+    sky.append(shell);
+  }
+  setTimeout(() => sky.remove(), 5000);
+  return sky;
+}
 
 // Jumps to the slide with this id, growing out of the button.
 function goTo(id, from) {
@@ -395,6 +445,7 @@ const MOTIFS = {
   ask: "hearts",
   answer: "hearts",
   sticker: "none",
+  party: "none",
   wall: "none",
   crossword: "stripes",
   krillion: "none",
