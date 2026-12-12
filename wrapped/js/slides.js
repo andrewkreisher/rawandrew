@@ -150,7 +150,7 @@ export const slides = [
     kind: "compare",
     theme: "pink",
     beats: [
-      { text: "You first shared a song of the day with me on", value: "TODO: the date" },
+      { text: "You first shared a song of the day with me on", value: "January 7th" },
       { text: "Since then, we have sent each other", value: 103, unit: "songs" },
     ],
     title: "Songs sent",
