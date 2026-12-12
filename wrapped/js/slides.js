@@ -10,7 +10,8 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //   opening  lines, name, word, kicker, sub
 //              each line shows on its own, then the name appears and the word
 //              drops down from its matching letter like a crossword, then it
-//              all turns Spotify green with kicker and sub. Taps skip ahead.
+//              all turns Spotify green with kicker and sub (both optional).
+//              Taps skip ahead.
 //   stat     kicker, number, unit, label, note
 //              number can be a number (it counts up) or any text like "∞"
 //   compare  message, kicker, title, left: { label, number }, right: { label, number }, note
@@ -120,8 +121,6 @@ export const slides = [
     ],
     name: "Rawan",
     word: "Wrapped",
-    kicker: "2026",
-    sub: "A year of us, by the numbers.",
   },
   {
     id: "sotd",

@@ -52,8 +52,8 @@ export const kinds = {
       flood,
       ...lines,
       cross,
-      el("p", "kicker", s.kicker),
-      el("p", "sub", s.sub),
+      s.kicker ? el("p", "kicker", s.kicker) : null,
+      s.sub ? el("p", "sub", s.sub) : null,
     );
 
     // Each step and how long it stays before the next, in seconds. A tap
