@@ -67,10 +67,11 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //              continuous 3D shot, then pulls back into the drifting wall of
 //              every photo. It shows no text, just each photo's date small on
 //              it. timeline: true uses the older Polaroid line.
-//   ask      title, sticker, yes, no, yesTo, noTo
+//   ask      title, sticker, note, yes, no, yesTo, noTo
 //              the question, quiet and centred, with its two buttons below; looks best with theme "blush".
 //              sticker is a file in assets/photos/stickers/ that floats near
 //              the bottom of the screen once the question finishes.
+//              note is a small line under that sticker.
 //              yesTo and noTo are the ids of the slides each button opens.
 //              Yes sets off fireworks and the Lebanese and Puerto Rican flags
 //              joining into a heart before its slide opens.
@@ -427,6 +428,7 @@ export const slides = [
     duration: 0,
     title: "Would you like to continue adding to these tallies, and allow me the privelage of being your b-boyfriend?",
     sticker: "btr.png",
+    note: "(Puerto Rican Boyfriend remix)",
     song: { file: "prboyfriend.mp3", start: 5, end: 50},
     yes: "Yes",
     no: "No",

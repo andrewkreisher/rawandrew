@@ -334,7 +334,9 @@ export const kinds = {
       img.src = stickerFile(s.sticker);
       img.alt = "";
       img.onerror = () => sticker.remove();
-      sticker = el("div", "ask-sticker", img);
+      const kids = [img];
+      if (s.note) kids.push(el("p", "ask-note", s.note));
+      sticker = el("div", "ask-sticker", ...kids);
       sticker.setAttribute("aria-hidden", "true");
       sticker.style.animationDelay = `calc(var(--d, 0s) + ${asked - 0.1}s)`;
     }
