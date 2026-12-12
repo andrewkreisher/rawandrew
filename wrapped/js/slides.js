@@ -311,7 +311,7 @@ export const slides = [
       SILLY: "Like Rawan's trio",
       EYE: "Something you might find in soup",
       SOIL: "Something Rawan used to sample",
-      DARE: "Somewhere you might stay in Lisbon, or say to a friend",
+      DARE: "Somewhere you might stay in Lisbon, or a friendly challenge",
       BUNNIES: "Like Rawan and her trio, and Rawan + Andrew together",
       TAN: "Mathematical function found in our first SOTD",
       DIEGO: "Dora character related to Rawan if they were a saint",
