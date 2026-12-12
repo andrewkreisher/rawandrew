@@ -373,9 +373,9 @@ export const slides = [
     id: "weddings",
     kind: "weddings",
     theme: "pink",
-    message: "You went to 3 weddings this year. Not a high number — but 3 more than last year.",
+    message: "Love must be in the air...",
     unit: "weddings",
-    label: "you went to this year",
+    label: "...you went to this year. Not a high number, but still a %300 increase to before",
     // One card per wedding. Replace the names, and drop each wedding's
     // pictures in assets/photos/weddings/ with these names (or change the
     // paths). Until a file is there, a coloured stand-in shows.

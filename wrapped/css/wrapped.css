@@ -732,35 +732,58 @@ html, body {
     radial-gradient(120% 70% at 50% 36%, #fffaf2, var(--bg));
 }
 .kind-ask .content { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-/* A small heart between two hairlines, like the ornament on a letter */
-.ask-heart { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; line-height: 1; color: var(--accent); margin-bottom: 20px; }
-.ask-heart::before, .ask-heart::after { content: ""; width: 30px; height: 1px; background: currentColor; opacity: 0.4; }
-.ask-heart span { animation: beat 1.6s ease-in-out 1.4s infinite; }
 .question { font-size: clamp(1.65rem, min(8.6vw, 5.2dvh), 2.45rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.028em; max-width: 18ch; text-wrap: balance; }
-.kind-ask .buttons { display: flex; width: min(100%, 340px); margin-top: 30px; gap: 12px; }
-.kind-ask .btn { flex: 1; padding: 17px 14px; font-size: 1.22rem; border-width: 1.5px; }
-.kind-ask .btn.primary {
-  flex: 1.65;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fffaf2;
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.35) inset,
-    0 0 0 5px color-mix(in srgb, var(--accent) 16%, transparent);
-  animation: none;
+.kind-ask .buttons {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 32px;
+  gap: 16px;
 }
-.kind-ask .btn.primary::before {
-  content: "♥";
-  display: inline-block;
-  margin-right: 0.38em;
-  font-weight: 500;
-  animation: beat 1.8s ease-in-out 2s infinite;
+.kind-ask .btn {
+  position: relative;
+  padding: 18px 24px;
+  border-width: 2.5px;
+  border-radius: 22px;
+  font-size: 1.45rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(var(--tilt));
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.7) inset,
+    0.16em 0.18em 0 var(--ink);
+}
+.kind-ask .btn:active { transform: rotate(var(--tilt)) scale(0.97); }
+.kind-ask .btn.primary {
+  --tilt: -1.6deg;
+  --ink: #3d1424;
+  padding: 24px 28px;
+  border-radius: 999px;
+  font-size: 1.85rem;
+  background: var(--accent);
+  border-color: var(--ink);
+  color: #fffaf2;
+  overflow: hidden;
+  animation: ask-press 2.6s ease-in-out 1.8s infinite;
+}
+.kind-ask .btn.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 32%, rgb(255 255 255 / 0.38) 50%, transparent 68%);
+  transform: translateX(-130%);
+  animation: ask-sheen 3.8s ease-in-out 2.4s infinite;
+  pointer-events: none;
 }
 .kind-ask .btn:not(.primary) {
-  background: color-mix(in srgb, #fffaf2 78%, transparent);
-  border-color: color-mix(in srgb, currentColor 28%, transparent);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.85) inset;
-  font-weight: 700;
+  --tilt: 1.1deg;
+  --ink: color-mix(in srgb, var(--accent) 55%, #3d1424);
+  background: #fffaf2;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--fg) 42%, var(--accent));
+  font-weight: 800;
+  font-size: 1.28rem;
+  padding: 16px 24px;
 }
 /* The sticker floats near the bottom, a little smaller than the screen */
 .kind-ask:has(.ask-sticker) {
@@ -803,7 +826,8 @@ html, body {
   line-height: 1.25;
   opacity: 0.62;
 }
-@keyframes beat { 0%, 60%, 100% { scale: 1; } 15% { scale: 1.25; } 30% { scale: 1.05; } 45% { scale: 1.18; } }
+@keyframes ask-press { 0%, 68%, 100% { scale: 1; } 78% { scale: 1.035; } 88% { scale: 0.985; } }
+@keyframes ask-sheen { 0%, 58% { transform: translateX(-130%); } 82%, 100% { transform: translateX(130%); } }
 @keyframes ask-float { 50% { transform: translateY(-5px); } }
 
 /* Saying yes: half of each flag flies in and they meet as one heart */

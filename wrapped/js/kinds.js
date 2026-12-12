@@ -320,8 +320,6 @@ export const kinds = {
     const noBtn = el("button", "btn", s.no);
     yesBtn.onclick = choose(s.yesTo, true);
     noBtn.onclick = choose(s.noTo, false);
-    const heart = el("div", "ask-heart", el("span", "", "♥"));
-    heart.setAttribute("aria-hidden", "true");
     const gap = 110;
     const question = words("h1", "question", s.title, gap);
     // The sticker rises in as the last word lands, then the buttons arrive.
@@ -340,7 +338,7 @@ export const kinds = {
       sticker.setAttribute("aria-hidden", "true");
       sticker.style.animationDelay = `calc(var(--d, 0s) + ${asked - 0.1}s)`;
     }
-    return fragment(wrap(heart, question, buttons), sticker);
+    return fragment(wrap(question, buttons), sticker);
   },
 
   answer(s) {
