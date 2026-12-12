@@ -531,8 +531,8 @@ function words(tag, className, text, gap = 70) {
   return node;
 }
 
-// Seconds until a slide has finished arriving, so the player knows when to
-// show the hint to tap on.
+// Seconds until a slide has finished arriving. The compare page uses this
+// to decide when a tap should replay.
 export function readyAfter(slide) {
   if (slide.kind === "opening") return 0.8;
   if (slide.kind === "wall" && slide.tour) return tourSchedule(groupWallPhotos(slide.photos)).ready;
