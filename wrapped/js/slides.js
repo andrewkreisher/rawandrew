@@ -181,17 +181,6 @@ export const slides = [
     ],
   },
   {
-    id: "coffee",
-    kind: "stat",
-    theme: "yellow",
-    motif: "burst",
-    kicker: "Caffeinated",
-    number: 0,
-    unit: "coffees",
-    label: "had together",
-    note: "",
-  },
-  {
     id: "movies",
     kind: "metric",
     theme: "blue",
