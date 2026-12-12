@@ -67,6 +67,8 @@
 //   song      a file in assets/songs/ to play from this slide on:
 //               song: "our-song.mp3"
 //               song: { file: "our-song.mp3", start: 42 }   (start 42 seconds in)
+//               song: { file: "our-song.mp3", start: 42, end: 70 }
+//                                                             (loop that span)
 //               song: "none"                                (silence)
 //             Slides without a song keep the one from the slide before. The
 //             same song on consecutive slides plays on without restarting.
@@ -375,6 +377,7 @@ export const slides = [
     duration: 0,
     kicker: "One more thing",
     title: "TODO: the question?",
+    song: { file: "prboyfriend.mp3", start: 5 },
     yes: "Yes",
     no: "Ask me in person",
     afterYes: "TODO: after yes",
