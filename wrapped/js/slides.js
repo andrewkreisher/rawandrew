@@ -205,7 +205,7 @@ export const slides = [
     theme: "blue",
     message: "You put me on to Letterboxd and some great movies this year...",
     kicker: "Movie nights",
-    unit: "movies watched",
+    unit: "movies watched together",
     // Every movie, in order. The count above the list goes up by itself.
     items: [
       "Marty Supreme",
