@@ -305,28 +305,44 @@ export const slides = [
     done: "TODO: something after the dive.",
     // Fill in the places, each under how rare an answer it is, one per line
     // like "olive garden",. Capitals, accents, punctuation and a leading
-    // "the" don't matter when she types. Anything not listed floats.
+    // "the" don't matter when she types. A wrong guess clears the box and she
+    // keeps trying until one hits or time runs out.
+    // TODO: the places below are samples to try the animations. Swap in real ones.
     prompts: [
       {
         prompt: "Name a place we've been to on a date.",
         answers: {
           // Plankton, 10 points: the obvious ones.
           plankton: [
+            "restaurant",
+            "movies",
+            "park",
           ],
           // Too Clever, 15 points: technically right, but a bit of a dodge.
           clever: [
+            "outside",
+            "my place",
           ],
           // Schooler, 30 points.
           schooler: [
+            "beach",
+            "coffee shop",
+            "bar",
           ],
           // Rare, 60 points.
           rare: [
+            "museum",
+            "bowling alley",
+            "farmers market",
           ],
           // Deep Cut, 85 points.
           deep: [
+            "aquarium",
+            "mini golf",
           ],
           // One in a Krillion, 100 points: the one she'd never think of.
           krillion: [
+            "planetarium",
           ],
         },
       },

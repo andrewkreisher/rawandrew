@@ -251,6 +251,8 @@ export function krillion(s) {
   const hud = el("div", "hud", el("p", "depth", depthNum, el("span", "", " m")), pips);
 
   const label = el("p", "round", "");
+  const clock = el("p", "clock", "");
+  const top = el("div", "roundrow", label, clock);
   const promptText = el("p", "prompt", s.title || "How deep can you go?");
   const bar = el("div", "timer", el("i"));
   const input = el("input", "answer");
@@ -261,13 +263,14 @@ export function krillion(s) {
   const form = el("form", "say", input, go);
   const result = el("p", "result", "");
   const begin = el("button", "begin", "▼ Begin descent ▼");
-  const card = el("div", "divecard", label, promptText, bar, form, result, begin);
+  const card = el("div", "divecard", top, promptText, bar, form, result, begin);
   card.classList.add("idle");
 
   const content = el("div", "content", hud, card);
   let depth = 0;
   let round = -1;
   let timer = 0;
+  let tick = 0;
   let open = false;
   const marks = [];
 
@@ -313,6 +316,17 @@ export function krillion(s) {
   }
 
   function countdown(secs, mode) {
+    clearInterval(tick);
+    const end = performance.now() + secs * 1000;
+    const show = () => {
+      if (!sea.isConnected) return clearInterval(tick);
+      const left = Math.max(0, Math.ceil((end - performance.now()) / 1000));
+      clock.textContent = mode === "fill" ? `Starts in ${left}` : `${left}s`;
+      clock.classList.toggle("low", mode === "drain" && left <= 5);
+    };
+    show();
+    if (secs) tick = setInterval(show, 200);
+    else clock.textContent = "";
     const fillBar = bar.firstChild;
     fillBar.style.transition = "none";
     fillBar.style.width = mode === "fill" ? "0%" : "100%";
@@ -324,11 +338,20 @@ export function krillion(s) {
 
   function answer(text) {
     if (!sea.isConnected) return;
+    const tier = judge(prompts[round], text);
+    if (!tier && text.trim()) {
+      result.textContent = `“${text.trim()}” isn’t on the list. Try another.`;
+      result.className = "result";
+      void result.offsetWidth;
+      result.className = "result miss";
+      input.value = "";
+      input.focus({ preventScroll: true });
+      return;
+    }
     open = false;
     clearTimeout(timer);
     input.readOnly = true;
     countdown(0, "drain");
-    const tier = judge(prompts[round], text);
     marks.push(tier ? tier.key : "miss");
     pips.children[round].className = tier ? tier.key : "miss";
     if (tier) {
@@ -337,7 +360,7 @@ export function krillion(s) {
       result.className = "result hit " + tier.key;
       descend(depth + tier.points * METRES_PER_POINT);
     } else {
-      result.textContent = text.trim() ? `“${text.trim()}” isn’t on the list. You float.` : "Time’s up. You float.";
+      result.textContent = "Time’s up.";
       result.className = "result miss";
     }
     timer = setTimeout(() => {

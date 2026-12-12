@@ -1079,6 +1079,10 @@ html, body {
   -webkit-backdrop-filter: blur(10px);
 }
 .divecard.idle > :not(.prompt, .begin), .divecard:not(.idle, .done) > .begin, .divecard.done > :is(.timer, .say) { display: none; }
+.roundrow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.clock { font-size: 1.15rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.clock.low { color: #ff6fae; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.15); } }
 .round { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
 .prompt { font-size: clamp(1.6rem, 8vw, 2.1rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; }
 .divecard:not(.idle) .prompt { animation: rise 0.5s var(--ease-out); }
