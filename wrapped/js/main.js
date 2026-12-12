@@ -2,7 +2,7 @@
 // forward, the left side to go back, press and hold to pause.
 
 import { settings, slides } from "./slides.js?wall=9";
-import { comment, decor, kinds } from "./kinds.js?wall=9";
+import { comment, decor, kinds, readyAfter } from "./kinds.js?wall=9";
 import * as music from "./music.js";
 
 const player = document.getElementById("player");
@@ -88,6 +88,8 @@ function show(i, origin, forced) {
     page.append(quip);
     page.classList.add("has-quip");
   }
+  const next = nextHint(slide, index);
+  if (next) page.append(next);
 
   const direction = Math.sign(index - from);
   const old = current;
@@ -127,6 +129,19 @@ function finishTransition() {
     if (child === current) child.className = child.className.replace(/\bin-\S+/g, "").trim();
     else child.remove();
   }
+}
+
+// A small arrow at the bottom right once a slide is ready for the next tap.
+// Slides that move on with a button of their own don't get one.
+function nextHint(slide, i) {
+  if (slide.branch || i >= lastMain || slide.kind === "ask" || slide.letter) return null;
+  const hint = document.createElement("div");
+  hint.className = "next-hint";
+  hint.setAttribute("aria-hidden", "true");
+  hint.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+  const ready = Math.max(readyAfter(slide), slide.comment?.say ? (slide.comment.at ?? readyAfter(slide)) + 0.6 : 0);
+  hint.style.setProperty("--ready", ready + "s");
+  return hint;
 }
 
 function missingKind(slide) {

@@ -687,6 +687,23 @@ html, body {
 .tap-hint span { display: inline-block; font-size: 1.3rem; line-height: 0.8; animation: nudge-right 1.4s ease-in-out infinite; }
 .kind-wall .tap-hint { bottom: auto; top: calc(env(safe-area-inset-top) + 28px); }
 
+/* The player's version: just a small arrow at the bottom right */
+.next-hint {
+  position: absolute;
+  z-index: 7;
+  right: 14px;
+  bottom: calc(env(safe-area-inset-bottom) + 14px);
+  width: 26px;
+  height: 26px;
+  color: var(--fg);
+  pointer-events: none;
+  animation: next-in 0.8s ease-out calc(var(--d, 0s) + var(--ready, 2.5s)) both;
+}
+.next-hint svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: nudge-right 1.8s ease-in-out infinite; }
+.kind-opening:not(:has(.opening.done)) .next-hint { display: none; }
+.kind-opening .next-hint { color: #0b2b16; }
+@keyframes next-in { from { opacity: 0; } to { opacity: 0.55; } }
+
 /* ask */
 .buttons { display: grid; gap: 12px; margin-top: 34px; }
 .btn {
