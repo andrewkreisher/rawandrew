@@ -1,15 +1,5 @@
 export default [
   {
-    "src": "assets/photos/wall/043885d5dd150f5b09cea3c1.webp",
-    "detail": "assets/photos/wall/cf11d7b4eec2fb894459367c.webp",
-    "date": "2026-02-16"
-  },
-  {
-    "src": "assets/photos/wall/5a3b8b50f282b2e02dbd0149.webp",
-    "detail": "assets/photos/wall/f09f2264bcfc5765d5beac82.webp",
-    "date": "2026-02-16"
-  },
-  {
     "src": "assets/photos/wall/db13f625ccd35d7f6f8d8d86.webp",
     "detail": "assets/photos/wall/2ec01fd3fc6f458d96725977.webp",
     "date": "2026-02-16"
@@ -117,11 +107,6 @@ export default [
   {
     "src": "assets/photos/wall/72cf0f7557bc3dc4a1452d87.webp",
     "detail": "assets/photos/wall/6a7a27fcd29915e29a1b68dc.webp",
-    "date": "2026-05-16"
-  },
-  {
-    "src": "assets/photos/wall/057ca81de3a915027778d72e.webp",
-    "detail": "assets/photos/wall/30e1051c7745d811962cf381.webp",
     "date": "2026-05-16"
   },
   {
