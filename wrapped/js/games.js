@@ -286,6 +286,15 @@ export function krillion(s) {
     play(0);
   };
 
+  // Never readOnly: iOS won't raise the keyboard for a readOnly input that was
+  // tapped, and won't raise it later either once that input already has focus.
+  input.addEventListener("beforeinput", (event) => {
+    if (!open) event.preventDefault();
+  });
+  input.addEventListener("input", () => {
+    if (!open) input.value = "";
+  });
+
   form.onsubmit = (event) => {
     event.preventDefault();
     if (open && input.value.trim()) answer(input.value);
@@ -300,14 +309,12 @@ export function krillion(s) {
     result.textContent = "";
     result.className = "result";
     input.value = "";
-    input.readOnly = true;
     input.placeholder = "Get ready…";
     card.classList.add("preview");
     countdown(PREVIEW_S, "fill");
     timer = setTimeout(() => {
       if (!sea.isConnected) return;
       card.classList.remove("preview");
-      input.readOnly = false;
       input.placeholder = "Name one thing";
       input.focus({ preventScroll: true });
       open = true;
@@ -351,7 +358,6 @@ export function krillion(s) {
     }
     open = false;
     clearTimeout(timer);
-    input.readOnly = true;
     countdown(0, "drain");
     marks.push(tier ? tier.key : "miss");
     pips.children[round].className = tier ? tier.key : "miss";
