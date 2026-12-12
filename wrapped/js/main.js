@@ -1,8 +1,8 @@
 // The player: shows one slide at a time like stories. Tap the right side to go
 // forward, the left side to go back, press and hold to pause.
 
-import { settings, slides } from "./slides.js";
-import { decor, kinds, readyAfter } from "./kinds.js";
+import { settings, slides } from "./slides.js?wall=2";
+import { decor, kinds, readyAfter } from "./kinds.js?wall=2";
 import * as music from "./music.js";
 
 const player = document.getElementById("player");
@@ -191,7 +191,11 @@ document.addEventListener("visibilitychange", () => {
 // Open on a given slide: ?slide=coffee, or #coffee, or #3.
 const wanted = new URLSearchParams(location.search).get("slide") || location.hash.slice(1);
 const found = slides.findIndex((s) => s.id === wanted);
-show(found >= 0 ? found : /^\d+$/.test(wanted) ? Number(wanted) : 0);
+const initial = found >= 0 ? found : /^\d+$/.test(wanted) ? Number(wanted) : 0;
+// A direct link to the wall shouldn't download and run a whole tour behind
+// the start screen, then immediately build a second one on the first tap.
+if (!dev.autostart && slides[initial]?.tour) index = initial;
+else show(initial);
 requestAnimationFrame(tick);
 
 // Commands from admin.html when it shows this page in its preview.

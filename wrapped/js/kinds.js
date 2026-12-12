@@ -3,6 +3,7 @@
 // style it in css/wrapped.css under .kind-<name>.
 
 import { crossword, krillion } from "./games.js";
+import { animateWall } from "./wall.js";
 
 export const kinds = {
   crossword,
@@ -610,14 +611,14 @@ function wallTour(s) {
   const rowShape = (r) => (r >= startRow && r <= maxHeroRow ? "tall" : OUTER_SHAPES[r % OUTER_SHAPES.length]);
 
   // Precompute deterministic layout for all 6 columns.
-  const colPlan = [];
+  const cells = [];
   const allHeroPts = [];
   let fillerCursor = 0;
 
   for (let c = 0; c < COLS; c++) {
     const colCx = c * (COL_W + GAP) + COL_W / 2 - WALL_W / 2;
     let y = c % 2 === 1 ? EVEN_SHIFT : 0;
-    const rows = [];
+    const column = [];
     for (let r = 0; r < rowsPerCopy; r++) {
       const hero = heroAt.get(`${c},${r}`) || null;
       const shape = hero ? "tall" : rowShape(r);
@@ -629,16 +630,21 @@ function wallTour(s) {
         hero.y = cy;
         allHeroPts.push(hero);
       }
-      rows.push({ r, hero, shape, h, cy, photo });
+      column.push({ hero, shape, h, x: colCx, y: cy, photo });
       y += h + GAP;
     }
     const copyHeight = y - (c % 2 === 1 ? EVEN_SHIFT : 0);
-    colPlan.push({ c, colCx, rows, copyHeight });
+    for (const cell of column) {
+      cell.period = copyHeight;
+      cell.speed = c % 2 === 1 ? 58 : -72;
+      cells.push(cell);
+    }
   }
 
   // Center the wall vertically around all hero tiles.
   const midY = allHeroPts.reduce((sum, pt) => sum + pt.y, 0) / Math.max(1, allHeroPts.length);
   for (const pt of allHeroPts) pt.y -= midY;
+  for (const cell of cells) cell.y -= midY;
 
   // Compute each month cluster's bounding box & ideal mini-pullback transform.
   const monthBounds = monthCells.map((cells) => {
@@ -672,11 +678,15 @@ function wallTour(s) {
   clk.months.forEach((ms) => {
     const { group, m, photoTimes, breath } = ms;
     const color = SEASONS[group.monthIndex % SEASONS.length];
-    const cells = monthCells[m];
+    const stops = monthCells[m];
     const isLastMonth = m === clk.months.length - 1;
 
     photoTimes.forEach((ptTime, j) => {
-      const cell = cells[j];
+      const cell = stops[j];
+      cell.arrive = ptTime.arrive - 0.16;
+      cell.release = ptTime.depart + 0.18;
+      cell.leave = ms.monthLeave;
+      cell.glow = color;
       const tf = photoTransform(cell);
       const isFinalStop = isLastMonth && j === photoTimes.length - 1 && !breath;
       const departAt = isFinalStop ? ptTime.depart + clk.holdLast : ptTime.depart;
@@ -709,57 +719,14 @@ function wallTour(s) {
      @keyframes ${name}-aura { ${auraFrames.join(" ")} }`,
   );
 
-  // Build the 6 columns (two identical copies each for seamless infinite scroll).
-  const columns = colPlan.map(({ c, rows, copyHeight }) => {
-    const strip = el("div", "strip tour-strip");
-    // Constant calm visual drift speed regardless of total photo count.
-    const speed = c % 2 === 1 ? 58 : 72;
-    strip.style.setProperty("--strip-dur", Math.max(22, copyHeight / speed).toFixed(1) + "s");
-
-    for (let copy = 0; copy < 2; copy++) {
-      for (const cell of rows) {
-        const tile = wallTile(cell.photo, cell.photo.tone, cell.shape);
-        tile.style.height = cell.h + "px";
-        const isHero = copy === 0 && cell.hero;
-        if (isHero) {
-          const { m, j, group } = cell.hero;
-          const ms = clk.months[m];
-          const arrive = m === 0 && j === 0 ? 0.12 : clk.lead + ms.photoTimes[j].arrive - 0.16;
-          // Stay lit with the whole month cluster until the camera moves on!
-          const isLastMonth = m === clk.months.length - 1;
-          const leave = isLastMonth ? clk.pullbackStart + 0.15 : clk.lead + ms.monthLeave;
-          const reignite = clk.pullbackStart + 0.08 + Math.min(0.45, m * 0.03);
-          tile.classList.add("tour-hero");
-          if (isLastMonth) tile.classList.add("is-final-month");
-          tile.style.setProperty("--arrive", arrive.toFixed(2) + "s");
-          tile.style.setProperty("--leave", leave.toFixed(2) + "s");
-          tile.style.setProperty("--reignite", reignite.toFixed(2) + "s");
-          tile.style.setProperty("--glow", SEASONS[group.monthIndex % SEASONS.length]);
-        } else {
-          const dist = Math.hypot(c - 2.5, (copy === 0 ? cell.cy - midY : cell.cy) / 260);
-          const bloom = clk.pullbackStart + 0.08 + Math.min(0.75, dist * 0.11);
-          tile.classList.add("tour-filler");
-          tile.style.setProperty("--bloom", bloom.toFixed(2) + "s");
-        }
-        strip.append(tile);
-      }
-    }
-    const colEl = el("div", "col tour-col", strip);
-    colEl.style.marginTop = c % 2 === 1 ? EVEN_SHIFT + "px" : "0px";
-    return colEl;
-  });
-
-  const wall = el("div", "tour-wall", ...columns);
-  wall.style.left = -WALL_W / 2 + "px";
-  wall.style.top = -midY.toFixed(1) + "px";
-
-  const rig = el("div", "tour-rig", wall);
+  const rig = el("div", "tour-rig");
   const aura = el("div", "tour-aura");
   const stage = el("div", "tour-stage", aura, rig);
   stage.setAttribute("aria-hidden", "true");
   stage.style.cssText =
-    `--lead:${clk.lead}s;--cam-dur:${clk.totalCam.toFixed(2)}s;--drift-at:${clk.pullbackEnd.toFixed(2)}s;` +
+    `--lead:${clk.lead}s;--cam-dur:${clk.totalCam.toFixed(2)}s;` +
     `--tw-cam:${name}-cam;--tw-aura:${name}-aura;`;
+  animateWall(stage, rig, cells, monthCells.flat(), clk, COL_W, wallTile);
 
   // Top HUD: frosted kicker + 1 pip per month.
   const pips = el(
@@ -947,6 +914,7 @@ function groupWallPhotos(photos) {
       const dateLabel = parsed?.dateLabel || item.label || "";
       const photo = {
         src: item.src,
+        detail: item.detail,
         date: item.date,
         caption: item.caption || "",
         dateLabel,

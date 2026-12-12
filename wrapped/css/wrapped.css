@@ -613,34 +613,32 @@ html, body {
   will-change: transform;
   animation: var(--tw-cam, none) var(--cam-dur) linear calc(var(--d, 0s) + var(--lead)) both;
 }
-.tour-wall {
+.tour-rig .tile {
   position: absolute;
-  display: flex;
-  gap: 12px;
-}
-.tour-wall .tour-col { margin-top: 0; }
-.tour-wall .tour-strip {
-  animation-duration: var(--strip-dur, 26s);
-  animation-delay: calc(var(--d, 0s) + var(--drift-at));
-}
-.tour-wall .tile {
   aspect-ratio: auto;
   animation: none;
-  will-change: transform, opacity;
+  opacity: 0.18;
+  transform: scale(0.94);
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
 }
-.tour-wall .tile.tour-hero {
-  animation:
-    tour-hero-arrive 0.42s var(--ease-out) calc(var(--d, 0s) + var(--arrive)) both,
-    tour-hero-settle 0.55s var(--ease-out) calc(var(--d, 0s) + var(--leave)) forwards,
-    tour-hero-reignite 0.95s var(--ease-out) calc(var(--d, 0s) + var(--reignite)) forwards;
+.tour-rig .tile.lit {
+  opacity: 1;
+  transform: scale(1.03);
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.5), 0 0 30px var(--glow);
 }
-.tour-wall .tile.tour-hero.is-final-month {
-  animation:
-    tour-hero-arrive 0.42s var(--ease-out) calc(var(--d, 0s) + var(--arrive)) both,
-    tour-hero-reignite 0.85s var(--ease-out) calc(var(--d, 0s) + var(--leave)) forwards;
+.tour-rig .tile.revealed {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.85s;
 }
-.tour-wall .tile.tour-filler {
-  animation: tour-filler-bloom 1.05s var(--ease-out) calc(var(--d, 0s) + var(--bloom)) both;
+/* Rasterize just the close-up at double the tile size before the 1.85x zoom. */
+.tour-rig .tile .tour-detail {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  height: 200%;
+  transform-origin: top left;
+  transform: scale(0.5);
 }
 .tour-scrim {
   z-index: 1;
@@ -726,10 +724,9 @@ html, body {
   font-variant-numeric: tabular-nums;
   padding: 4px 11px 3px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.13);
+  /* A separate backdrop blur per date is expensive on mobile. */
+  background: rgb(30 30 30 / 0.78);
   border: 1px solid rgb(255 255 255 / 0.16);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   white-space: nowrap;
   max-width: 82%;
   overflow: hidden;
@@ -1222,58 +1219,6 @@ html, body {
   to { opacity: 0; transform: scale(0.55); visibility: hidden; }
 }
 @keyframes wall-zoom { from { scale: 1.6; } to { scale: 1; } }
-@keyframes tour-hero-arrive {
-  from {
-    opacity: 0.14;
-    filter: saturate(0.25) brightness(0.45);
-    transform: scale(0.92);
-    box-shadow: 0 10px 24px rgb(0 0 0 / 0.35);
-  }
-  to {
-    opacity: 1;
-    filter: saturate(1.06) brightness(1.04);
-    transform: scale(1.03);
-    box-shadow:
-      0 26px 56px rgb(0 0 0 / 0.65),
-      0 0 0 1.5px rgb(255 255 255 / 0.5),
-      0 0 38px color-mix(in srgb, var(--glow, #fff) 55%, transparent);
-  }
-}
-@keyframes tour-hero-settle {
-  from {
-    opacity: 1;
-    filter: saturate(1.06) brightness(1.04);
-    transform: scale(1.03);
-    box-shadow:
-      0 26px 56px rgb(0 0 0 / 0.65),
-      0 0 0 1.5px rgb(255 255 255 / 0.5),
-      0 0 38px color-mix(in srgb, var(--glow, #fff) 55%, transparent);
-  }
-  to {
-    opacity: 0.34;
-    filter: saturate(0.6) brightness(0.78);
-    transform: scale(0.96);
-    box-shadow: 0 10px 24px rgb(0 0 0 / 0.35);
-  }
-}
-@keyframes tour-hero-reignite {
-  to {
-    opacity: 1;
-    filter: none;
-    transform: none;
-    box-shadow: 0 14px 30px rgb(0 0 0 / 0.45);
-  }
-}
-@keyframes tour-filler-bloom {
-  from {
-    opacity: 0.14;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @keyframes tour-pip-on {
   from { background: rgb(255 255 255 / 0.22); }
   to { background: #fff; }

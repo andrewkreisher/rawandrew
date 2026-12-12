@@ -9,6 +9,10 @@ to publish. Both rebuild the wall automatically. Removing files from the inbox
 removes their web copies on the next run. An empty inbox restores the sample
 tour; a checkout with no inbox folder keeps the previously built wall.
 
+Each original produces a small 480px WebP for the moving background and a
+2400px WebP (quality 95) for close-ups. The player keeps only the current and
+next two close-ups active. If a download is slow, its thumbnail stays visible.
+
 Dates come from the original camera timestamp, digitization timestamp, PNG
 creation text, then a date in the filename. Download times are never used.
 Undated photos are listed in the terminal and appear together under “Memories”

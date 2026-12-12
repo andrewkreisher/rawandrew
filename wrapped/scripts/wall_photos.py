@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import time
 from datetime import date
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -12,6 +13,7 @@ from pillow_heif import register_heif_opener
 
 register_heif_opener()
 FORMATS = {".heic", ".heif", ".png", ".jpg", ".jpeg"}
+VERSIONS = {"src": (480, 84), "detail": (2400, 95)}
 DATE = re.compile(r"(?<!\d)((?:19|20)\d\d)[-:_.]?(\d\d)[-:_.]?(\d\d)(?!\d)")
 
 
@@ -48,6 +50,26 @@ def capture_day(image, path):
     return local_day(path.stem)
 
 
+def save_webp(original, target, edge, quality):
+    web = original.copy()
+    web.thumbnail((edge, edge), Image.Resampling.LANCZOS)
+    web.info.clear()
+    temp = target.with_suffix(".tmp")
+    try:
+        web.save(temp, "WEBP", quality=quality)
+        # Windows can briefly lock a newly written image while indexing it.
+        for attempt in range(5):
+            try:
+                temp.replace(target)
+                break
+            except PermissionError as error:
+                if getattr(error, "winerror", None) != 32 or attempt == 4:
+                    raise
+                time.sleep(0.1 * (attempt + 1))
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 def build(photos):
     inbox = photos / "inbox"
     output = photos / "wall"
@@ -61,21 +83,24 @@ def build(photos):
         if not path.is_file() or path.suffix.lower() not in FORMATS:
             continue
         with path.open("rb") as source:
-            digest = hashlib.file_digest(source, "sha256").hexdigest()[:24]
-        target = output / f"{digest}.webp"
+            digest = hashlib.file_digest(source, "sha256").hexdigest()
+        entry = {}
         with Image.open(path) as image:
             day = capture_day(image, path)
-            if not target.exists():
-                image.thumbnail((1280, 1280), Image.Resampling.LANCZOS)
-                web = ImageOps.exif_transpose(image)
-                web.info.clear()
-                temp = target.with_suffix(".tmp")
-                web.save(temp, "WEBP", quality=85)
-                temp.replace(target)
+            oriented = None
+            for key, (edge, quality) in VERSIONS.items():
+                # Include encoding settings in the cache key, not just the original.
+                version = hashlib.sha256(f"{digest}:{edge}:{quality}".encode()).hexdigest()[:24]
+                target = output / f"{version}.webp"
+                if not target.exists():
+                    if oriented is None:
+                        oriented = ImageOps.exif_transpose(image)
+                    save_webp(oriented, target, edge, quality)
+                keep.add(target)
+                entry[key] = f"assets/photos/wall/{target.name}"
         if day is None:
             print(f"No capture date: {path.name} (shown under Memories)")
-        keep.add(target)
-        entries.append({"src": f"assets/photos/wall/{target.name}", "date": day})
+        entries.append({**entry, "date": day})
 
     entries.sort(key=lambda item: item["date"] or "9999-12-31")
     manifest = output / "photos.js"

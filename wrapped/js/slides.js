@@ -1,4 +1,4 @@
-import wallPhotos from "../assets/photos/wall/photos.js";
+import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 
 // Everything she sees, in order. Edit this file to change the Wrapped.
 //
