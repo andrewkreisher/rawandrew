@@ -1199,7 +1199,7 @@ html, body {
 .spotify .flood { clip-path: circle(150% at var(--x, 50%) var(--y, 30%)); }
 
 .opening > .sub { position: absolute; left: 28px; opacity: 0; transition: opacity 0.6s, translate 0.8s var(--ease-out); translate: 0 20px; transition-delay: 0.7s; }
-.opening > .sub { right: 28px; bottom: calc(env(safe-area-inset-bottom) + 64px); color: #0b2b16; font-weight: 700; }
+.opening > .sub { right: 28px; bottom: calc(env(safe-area-inset-bottom) + 64px); color: #0b2b16; font-weight: 600; font-size: 0.8rem; text-align: center; margin-top: 0; }
 .spotify > .sub { opacity: 1; translate: none; }
 
 @keyframes line-out { to { opacity: 0; transform: translateY(-24px); filter: blur(6px); } }

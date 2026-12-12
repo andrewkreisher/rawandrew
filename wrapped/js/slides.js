@@ -152,6 +152,7 @@ export const slides = [
     ],
     name: "Rawan",
     word: "Wrapped",
+    sub: "(pls dont sue me spotify)",
   },
   {
     id: "sotd",
