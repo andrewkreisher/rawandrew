@@ -277,6 +277,7 @@ export function krillion(s) {
   begin.onclick = () => {
     input.focus({ preventScroll: true });
     content.dataset.play = sea.dataset.play = "";
+    delete content.dataset.over;
     depth = 0;
     marks.length = 0;
     pips.querySelectorAll("i").forEach((pip) => (pip.className = ""));
@@ -374,16 +375,13 @@ export function krillion(s) {
     delete content.dataset.play;
     delete sea.dataset.play;
     input.blur();
+    content.dataset.over = "";
     card.className = "divecard done";
-    label.textContent = "Dive complete";
-    const score = depth / METRES_PER_POINT;
-    promptText.textContent = `You reached ${depth.toLocaleString()} m`;
-    result.innerHTML = "";
-    result.className = "result final";
-    result.append(
-      el("span", "squares", ...marks.map((key) => el("i", key))),
-      ` ${score} / ${prompts.length * 100} points. ${s.done || ""}`.trimEnd(),
-    );
+    const best = TIERS.filter((t) => marks.includes(t.key)).pop();
+    promptText.textContent =
+      best?.key === "krillion" ? "You got the One in a Krillion!"
+      : best ? `You got ${/^[AEIOU]/.test(best.name) ? "an" : "a"} ${best.name}, try again for the One in a Krillion…`
+      : "Nothing this time, try again for the One in a Krillion…";
     begin.textContent = "Dive again";
   }
 

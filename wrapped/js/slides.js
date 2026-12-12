@@ -98,7 +98,7 @@ import weddingPhotos from "../assets/photos/weddings/photos.js?wall=1";
 //              a playable mini crossword. grid is one text per row, with #
 //              for a black square; numbering is worked out from it. clues
 //              maps each answer to its clue. solved shows once it's done.
-//   krillion   title, prompts, done, seconds, diver
+//   krillion   title, prompts, seconds, diver
 //              diver: the picture (in assets/photos/) that dives.
 //              a playable Krillion dive: each prompt shows for 3 seconds,
 //              then she has `seconds` (25) to type one answer. prompts:
@@ -303,7 +303,6 @@ export const slides = [
     theme: "blue",
     title: "One prompt. Rare answers sink you deeper.",
     diver: "assets/photos/stickers/rawanbaby.png",
-    done: "TODO: something after the dive.",
     // Fill in the places, each under how rare an answer it is, one per line
     // like "olive garden",. Capitals, accents, punctuation and a leading
     // "the" don't matter when she types. A wrong guess clears the box and she

@@ -1,8 +1,8 @@
 // The player: shows one slide at a time like stories. Tap the right side to go
 // forward, the left side to go back, press and hold to pause.
 
-import { settings, slides } from "./slides.js?wall=17";
-import { comment, decor, kinds, readyAfter } from "./kinds.js?wall=14";
+import { settings, slides } from "./slides.js?wall=18";
+import { comment, decor, kinds, readyAfter } from "./kinds.js?wall=15";
 import * as music from "./music.js";
 
 const player = document.getElementById("player");

@@ -1068,7 +1068,8 @@ html, body {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-.divecard.idle > :not(.prompt, .begin), .divecard:not(.idle, .done) > .begin, .divecard.done > :is(.timer, .say) { display: none; }
+.divecard.idle > :not(.prompt, .begin), .divecard:not(.idle, .done) > .begin, .divecard.done > :is(.roundrow, .timer, .say, .result) { display: none; }
+.content[data-over] .hud { visibility: hidden; }
 .roundrow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .clock { font-size: 1.15rem; font-weight: 900; font-variant-numeric: tabular-nums; }
 .clock.low { color: #ff6fae; animation: pulse 1s ease-in-out infinite; }
@@ -1111,10 +1112,6 @@ html, body {
 .result.hit, .result.miss { animation: rise 0.5s var(--ease-out) both; }
 .result b { display: inline-block; padding: 3px 10px; margin-right: 4px; border-radius: 999px; background: var(--t); color: #0b1530; font-weight: 900; }
 .result.miss { opacity: 0.85; }
-.result.final { font-size: 1.05rem; }
-.squares { display: inline-flex; gap: 4px; vertical-align: -3px; }
-.squares i { width: 18px; height: 18px; border-radius: 4px; background: var(--t); }
-
 /* ---------- opening: two quiet lines, then the name, then it turns into Wrapped ---------- */
 .kind-opening { background: radial-gradient(120% 70% at 50% 30%, #3a1226, var(--bg) 70%); }
 .content.opening { position: absolute; inset: 0; }
