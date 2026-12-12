@@ -11,7 +11,6 @@ export const kinds = {
 
   title(s) {
     return wrap(
-      el("p", "kicker", s.kicker),
       words("h1", "big", s.title),
       el("p", "sub", s.sub),
     );
@@ -52,7 +51,6 @@ export const kinds = {
       flood,
       ...lines,
       cross,
-      s.kicker ? el("p", "kicker", s.kicker) : null,
       s.sub ? el("p", "sub", s.sub) : null,
     );
 
@@ -103,7 +101,6 @@ export const kinds = {
 
   stat(s) {
     return wrap(
-      el("p", "kicker", s.kicker),
       countUp(el("div", "number", ""), s.number),
       el("p", "unit", s.unit),
       el("p", "label", s.label),
@@ -126,7 +123,6 @@ export const kinds = {
       if (a !== b) (a > b ? left : right).classList.add("win");
     }, COUNT_DELAY + wait * 1000);
     const content = wrap(
-      el("p", "kicker", s.kicker),
       words("h2", "title", s.title),
       el("div", "sides", left, el("div", "vs", "vs"), right),
       el("div", "meter", ...fills),
@@ -147,12 +143,12 @@ export const kinds = {
       row.style.setProperty("--i", i);
       return row;
     });
-    return wrap(el("p", "kicker", s.kicker), words("h2", "title", s.title), el("ol", "rows", ...items));
+    return wrap(words("h2", "title", s.title), el("ol", "rows", ...items));
   },
 
   top5(s) {
     const { node: opener, wait } = intro(s.message);
-    const content = wrap(el("p", "kicker", s.kicker), words("h2", "title", s.title), rankedPicks(s));
+    const content = wrap(words("h2", "title", s.title), rankedPicks(s));
     content.style.setProperty("--wait", wait + "s");
     return fragment(opener, content);
   },
@@ -164,7 +160,6 @@ export const kinds = {
     const items = s.items || [];
     const total = s.number ?? items.reduce((sum, item) => sum + (Number(asItem(item).number) || 0), 0);
     const tally = wrap(
-      el("p", "kicker", s.kicker),
       countUp(el("div", "number", ""), total, wait * 1000),
       el("p", "unit", s.unit),
       s.label ? el("p", "label", s.label) : null,
@@ -172,7 +167,7 @@ export const kinds = {
     tally.classList.add("tally");
     tally.style.setProperty("--wait", wait + "s");
     tally.style.setProperty("--leave", wait + FEAST_HOLD - 0.5 + "s");
-    const board = wrap(el("p", "kicker", s.listKicker || s.kicker), words("h2", "title", s.title), rankedPicks(s));
+    const board = wrap(words("h2", "title", s.title), rankedPicks(s));
     board.style.setProperty("--wait", wait + FEAST_HOLD + "s");
     return fragment(opener, tally, board);
   },
@@ -192,7 +187,6 @@ export const kinds = {
     });
     const total = s.number ?? items.length;
     const content = wrap(
-      el("p", "kicker", s.kicker),
       el("div", "headline", countUp(el("div", "number", ""), total, wait * 1000), el("p", "unit", s.unit)),
       el("ol", "scroller", ...rows),
     );
@@ -212,7 +206,6 @@ export const kinds = {
       invite = el("div", "invite", el("span", "envelope", "✉"), el("p", "", s.letter), open);
     }
     const content = wrap(
-      el("p", "kicker", s.kicker),
       pair,
       s.age && s.place ? words("h2", "who", `A ${s.age}-year-old in ${s.place}`) : null,
       facts.length ? el("dl", "facts", ...facts) : null,
@@ -246,7 +239,6 @@ export const kinds = {
     });
     const total = s.number ?? items.length;
     const content = wrap(
-      el("p", "kicker", s.kicker),
       el("div", "headline", countUp(el("div", "number", ""), total, wait * 1000), el("p", "unit", s.unit)),
       el("p", "label", s.label),
       el("ol", "weddings", ...cards),
@@ -257,7 +249,7 @@ export const kinds = {
   },
 
   text(s) {
-    return wrap(el("p", "kicker", s.kicker), words("p", "quote", s.text, 110), el("p", "note", s.note));
+    return wrap(words("p", "quote", s.text, 110), el("p", "note", s.note));
   },
 
   photo(s) {
@@ -279,7 +271,7 @@ export const kinds = {
     // then fly into the wall. `wait` is when the wall starts, in seconds.
     let wait = 0;
     if (s.timeline) {
-      const built = timeline(photos, s.kicker);
+      const built = timeline(photos);
       wait = built.wait;
       parts.append(built.node);
     }
@@ -306,7 +298,7 @@ export const kinds = {
     const wall = el("div", "wall", ...columns);
     wall.setAttribute("aria-hidden", "true");
     const scrim = el("div", "scrim");
-    const content = wrap(el("p", "kicker", s.kicker), words("h2", "big", s.title), el("p", "sub", s.sub));
+    const content = wrap(words("h2", "big", s.title), el("p", "sub", s.sub));
     wall.style.setProperty("--wait", wait + "s");
     scrim.style.setProperty("--wait", wait + "s");
     content.style.setProperty("--wait", (wait && wait + 0.8) + "s");
@@ -330,7 +322,6 @@ export const kinds = {
       "div",
       "letter",
       el("span", "seal", "♥"),
-      el("p", "kicker", s.kicker),
       words("h1", "big", s.title),
       el("div", "buttons", yes, no),
     );
@@ -351,7 +342,7 @@ export const kinds = {
       again = el("button", "btn again", s.again);
       again.onclick = () => goTo(s.back, again);
     }
-    return wrap(el("p", "kicker", s.kicker), words("h2", "big", s.title), pic, again);
+    return wrap(words("h2", "big", s.title), pic, again);
   },
 
   sticker(s) {
@@ -473,6 +464,28 @@ export function decor(slide) {
     for (let i = 0; i < count; i++) box.append(el("i"));
   }
   return box;
+}
+
+// A little sticker of one of us popping up at the bottom of any slide to say
+// something about it (see `comment` at the top of slides.js).
+export function comment(slide) {
+  const c = slide.comment;
+  if (!c?.say) return null;
+  let face = null;
+  if (c.sticker) {
+    face = el("img", "quip-face");
+    face.src = stickerFile(c.sticker);
+    face.alt = "";
+    face.onerror = () => face.remove();
+  }
+  const box = el("div", "quip" + (c.side === "right" ? " right" : ""), face, el("p", "quip-say", c.say));
+  box.style.setProperty("--at", (c.at ?? readyAfter(slide)) + "s");
+  return box;
+}
+
+// A sticker by its name in assets/photos/stickers/, or any path to an image.
+export function stickerFile(name) {
+  return name.includes("/") ? name : "assets/photos/stickers/" + name;
 }
 
 const COUNT_DELAY = 700;
@@ -695,7 +708,7 @@ let timelines = 0;
 // A wavy line the camera travels along, January to December. Each stop gets
 // its photo as a Polaroid with a camera flash, a giant month name sweeps by
 // behind, and with twelve photos the background turns through the seasons.
-function timeline(photos, kicker) {
+function timeline(photos) {
   const n = photos.length;
   const { lead, step, rest, pan, wait } = timing(n);
   const gap = 210;
@@ -755,7 +768,7 @@ function timeline(photos, kicker) {
       return word;
     }),
   );
-  const node = el("div", "timeline", style, words, track, el("div", "flash"), el("p", "kicker", kicker));
+  const node = el("div", "timeline", style, words, track, el("div", "flash"));
   node.setAttribute("aria-hidden", "true");
   node.style.cssText =
     `--n:${n};--gap:${gap}px;--step:${step}s;--lead:${lead}s;--pan:${pan}s;--wait:${wait}s;` +

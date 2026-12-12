@@ -3,7 +3,7 @@
 // matches what she will see.
 
 import { settings, slides } from "./slides.js";
-import { kinds } from "./kinds.js";
+import { kinds, stickerFile } from "./kinds.js";
 
 const TRANSITIONS = ["circle", "rise", "wipe", "zoom", "split", "back"];
 const MOTIFS = ["burst", "rings", "stripes", "blobs", "marquee", "none"];
@@ -47,6 +47,7 @@ function filesOf(s) {
   if (s.kind === "top5" || s.kind === "feast") files.push(...s.items.map((item) => item.img).filter(Boolean));
   if (s.kind === "weddings" && Array.isArray(s.items))
     files.push(...s.items.flatMap((item) => (item.photos || []).map((p) => p.src || p)));
+  if (s.comment?.sticker) files.push(stickerFile(s.comment.sticker));
   const song = songFile(s.song);
   if (song) files.push("assets/songs/" + song);
   return files;

@@ -32,6 +32,7 @@ The player also takes these switches in its address, which the admin page uses: 
 - **Animated photo wall**: drop HEIC, PNG, or JPEG originals in `assets/photos/inbox/`. Preview and publish automatically build the dated wall. See [photo setup and privacy](assets/photos/README.md).
 - **Single photos**: put them in `assets/photos/` and point a `photo` slide's `src` at them.
 - **Songs**: put them in `assets/songs/` and give a slide `song: "file.mp3"` (or `{ file, start }` to start partway in). See `assets/songs/README.md`.
+- **Commentary**: give any slide `comment: { sticker: "rawanbaby.png", say: "..." }` and a small version of that sticker (from `assets/photos/stickers/`) pops up at the bottom saying it once the slide has arrived. Add `side: "right"` to move it to the right, or `at: 4` to pop up 4 seconds in.
 - **Colours**: the `.theme-*` lines near the bottom of `css/wrapped.css`. Add a line to make a new theme.
 - **Transitions and backgrounds**: give a slide `transition: "circle"` (or `rise`, `wipe`, `zoom`, `split`) and `motif: "burst"` (or `rings`, `stripes`, `blobs`, `marquee`). Without them, transitions take turns and each kind has a default background. The animations themselves are in `css/wrapped.css`.
 - **A new kind of slide**: add a function to `js/kinds.js` (it gets the slide's object and returns an element), then style it in `css/wrapped.css`.

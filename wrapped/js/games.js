@@ -203,7 +203,7 @@ export function crossword(s) {
   at = { r: first[0], c: first[1] };
   paint();
 
-  return el("div", "content", s.kicker ? el("p", "kicker", s.kicker) : null, game);
+  return el("div", "content", game);
 }
 
 // Krillion's six rarity tiers. Every point sinks you 10 metres.
@@ -252,7 +252,7 @@ export function krillion(s) {
 
   const depthNum = el("b", "", "0");
   const pips = el("div", "pips", ...prompts.map(() => el("i")));
-  const hud = el("div", "hud", s.kicker ? el("p", "kicker", s.kicker) : null, el("p", "depth", depthNum, el("span", "", " m")), pips);
+  const hud = el("div", "hud", el("p", "depth", depthNum, el("span", "", " m")), pips);
 
   const label = el("p", "round", "");
   const promptText = el("p", "prompt", s.title || "How deep can you go?");

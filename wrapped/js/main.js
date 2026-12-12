@@ -2,7 +2,7 @@
 // forward, the left side to go back, press and hold to pause.
 
 import { settings, slides } from "./slides.js?wall=9";
-import { decor, kinds } from "./kinds.js?wall=9";
+import { comment, decor, kinds } from "./kinds.js?wall=9";
 import * as music from "./music.js";
 
 const player = document.getElementById("player");
@@ -83,6 +83,8 @@ function show(i, origin, forced) {
   const page = document.createElement("section");
   page.className = `slide kind-${slide.kind} theme-${slide.theme || "dark"}`;
   page.append(decor(slide), render ? render(slide) : missingKind(slide));
+  const quip = comment(slide);
+  if (quip) page.append(quip);
 
   const direction = Math.sign(index - from);
   const old = current;

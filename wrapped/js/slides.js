@@ -7,21 +7,21 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 // picks the colours (see the .theme-* rules in css/wrapped.css). Every other
 // field is specific to the kind:
 //
-//   title    kicker, title, sub
-//   opening  lines, name, word, kicker, sub
+//   title    title, sub
+//   opening  lines, name, word, sub
 //              each line shows on its own, then the name appears and the word
 //              drops down from its matching letter like a crossword, then it
-//              all turns Spotify green with kicker and sub (both optional).
+//              all turns Spotify green with sub (optional).
 //              Taps skip ahead.
-//   stat     kicker, number, unit, label, note
+//   stat     number, unit, label, note
 //              number can be a number (it counts up) or any text like "∞"
-//   compare  message, kicker, title, left: { label, number }, right: { label, number }, note
+//   compare  message, title, left: { label, number }, right: { label, number }, note
 //              message shows on its own first (leave it out to skip it).
 //              beats: [{ text, value, unit }] instead of message: each line
 //              shows on its own, then its value (a number counts up, any
 //              other text just appears), then moves off for the next one.
-//   list     kicker, title, items: [{ name, detail }]   (shown ranked 1, 2, 3...)
-//   top5     message, kicker, title, items, unit, countdown
+//   list     title, items: [{ name, detail }]   (shown ranked 1, 2, 3...)
+//   top5     message, title, items, unit, countdown
 //              message shows on its own first (leave it out to skip it).
 //              items: usually 5 (all are shown), best first. Each is just a name in quotes, or
 //              { name, detail, number, img }: a second line, a number shown
@@ -29,34 +29,33 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //              picture (img is a file in assets/photos/; without one, a
 //              coloured square with the first letter stands in). They fly in
 //              one by one and stay. countdown: true reveals 5 first, #1 last.
-//   metric   message, kicker, number, unit, items
+//   metric   message, number, unit, items
 //              message shows on its own first, then the number counts up and
 //              every item is listed 1 to N in a list she can scroll. Items
 //              are names in quotes, or { name, detail }. number defaults to
 //              how many items there are.
-//   feast    message, kicker, number, unit, label, title, listKicker, items, countdown
+//   feast    message, number, unit, label, title, items, countdown
 //              a metric that turns into a top 5. message shows on its own
 //              first, then the number counts up (number, or the visits added
 //              together; any text like ">50?" just appears) and leaves.
 //              Then a top 5 of places flies in. items
 //              are the same as top5. unit is the word after the big number
-//              and after each place's visits. listKicker replaces kicker on
-//              the top 5 when the count and the list should be labeled apart.
-//   weddings message, kicker, number, unit, label, items, note
+//              and after each place's visits.
+//   weddings message, number, unit, label, items, note
 //              message shows on its own first, then the number counts up
 //              (it defaults to how many items there are) and each wedding
 //              gets its own card. items: [{ name, detail, photos }], where
 //              photos is a list of files in assets/photos/; a coloured
 //              stand-in shows until each file is there.
-//   twin     message, kicker, age, place, facts, note, letter, open
+//   twin     message, age, place, facts, note, letter, open
 //              like Spotify's Audio Twin. message shows on its own first,
 //              then "A <age>-year-old in <place>" (if age and place are set)
 //              and each fact as a card. facts: [{ label, value }].
 //              letter shows last with an `open` button that goes on to the
 //              next slide.
-//   text     kicker, text, note
+//   text     text, note
 //   photo    src, caption        (put images in assets/photos/)
-//   wall     kicker, title, sub, photos, tour, timeline
+//   wall     title, sub, photos, tour, timeline
 //              a tilted wall of photos that drift endlessly.
 //              photos can be a list of { src, date, caption? } in any order
 //              (dates like "2026-01-14", "Jan 14", or "1/14" — automatically
@@ -66,10 +65,10 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //              continuous 3D shot, then pulls back into the drifting wall of
 //              every photo. It shows no text, just each photo's date small on
 //              it. timeline: true uses the older Polaroid line.
-//   ask      kicker, title, yes, no, yesTo, noTo
+//   ask      title, yes, no, yesTo, noTo
 //              shown as a letter that unfolds; looks best with theme "letter".
 //              yesTo and noTo are the ids of the slides each button opens.
-//   answer   kicker, title, src, caption, again, back
+//   answer   title, src, caption, again, back
 //              where a button on the question leads. src is a photo shown
 //              in the middle (a stand-in shows until the file is there).
 //              again is a button at the bottom that goes back to the slide
@@ -85,11 +84,11 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //              with fireworks when the slide opens. stickers is a list of
 //              files; allStickers is everything in assets/photos/stickers/
 //              (the list is rebuilt by publish.mjs and serve.mjs).
-//   crossword  kicker, title, grid, clues, solved
+//   crossword  title, grid, clues, solved
 //              a playable mini crossword. grid is one text per row, with #
 //              for a black square; numbering is worked out from it. clues
 //              maps each answer to its clue. solved shows once it's done.
-//   krillion   kicker, title, prompts, done, seconds, diver
+//   krillion   title, prompts, done, seconds, diver
 //              diver: a photo (in assets/photos/) that dives instead of the krill.
 //              a playable Krillion dive: each prompt shows for 3 seconds,
 //              then she has `seconds` (25) to type one answer. prompts:
@@ -114,9 +113,15 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //                 "circle" (grows from where she tapped), "rise", "wipe",
 //                 "zoom" or "split". Without one, slides take turns.
 //   motif     the moving shapes behind it: "burst", "rings", "stripes",
-//               "blobs", "hearts" or "marquee" (the kicker scrolling in
+//               "blobs", "hearts" or "marquee" (the slide's `kicker` text scrolling in
 //               giant letters).
 //               Each kind has its own default.
+//   comment   a little sticker of one of us that pops up at the bottom once
+//             the slide has arrived, saying something about it:
+//               comment: { sticker: "rawanbaby.png", say: "we're never sharing that table" }
+//             sticker is a file in assets/photos/stickers/ (leave it out for
+//             just the bubble). Add side: "right" to put it on the right, and
+//             at: 4 to pop up 4 seconds in instead.
 
 export const settings = {
   // Seconds per slide when a slide does not set its own duration.
@@ -144,7 +149,6 @@ export const slides = [
       { text: "You first shared a song of the day with me on", value: "TODO: the date" },
       { text: "Since then, we have sent each other", value: 103, unit: "songs" },
     ],
-    kicker: "Song of the Day",
     title: "Songs sent",
     left: { label: "Me → you", number: 49 },
     right: { label: "You → me", number: 54 },
@@ -154,7 +158,6 @@ export const slides = [
     id: "top-songs",
     kind: "list",
     theme: "purple",
-    kicker: "Song of the Day",
     title: "SoTDs you have sent me that I've listened to the most",
     items: [
       { name: "Come Closer" },
@@ -170,11 +173,9 @@ export const slides = [
     kind: "feast",
     theme: "orange",
     message: "We had many many meals together this year.",
-    kicker: "Our spot",
     number: 13,
     unit: "times",
     label: "at Lately Cafe",
-    listKicker: "Where we ate",
     title: "Our top restaurants",
     items: [
       "Lately Cafe",
@@ -188,7 +189,6 @@ export const slides = [
     kind: "stat",
     theme: "red",
     motif: "burst",
-    kicker: "Cafe Mogador",
     number: 2,
     unit: "times",
     label: "we got the same table on October 2nd",
@@ -199,7 +199,6 @@ export const slides = [
     kind: "feast",
     theme: "pink",
     message: "We might have had even more feasts than meals... ;)",
-    kicker: "Feasts",
     number: ">50?",
     unit: "feasts",
     label: "this year",
@@ -217,7 +216,6 @@ export const slides = [
     kind: "metric",
     theme: "blue",
     message: "You put me on to Letterboxd and some great movies this year...",
-    kicker: "Movie nights",
     unit: "movies watched together",
     // Every movie, in order. The count above the list goes up by itself.
     items: [
@@ -246,7 +244,6 @@ export const slides = [
     kind: "top5",
     theme: "yellow",
     message: "TODO: And every day, our games.",
-    kicker: "Daily games",
     title: "Our top games",
     unit: "days",
     items: [
@@ -380,7 +377,6 @@ export const slides = [
     kind: "weddings",
     theme: "pink",
     message: "You went to 3 weddings this year. Not a high number — but 3 more than last year.",
-    kicker: "Wedding season",
     unit: "weddings",
     label: "you went to this year",
     // One card per wedding. Replace the names, and drop each wedding's
@@ -409,7 +405,6 @@ export const slides = [
     kind: "twin",
     theme: "purple",
     message: "Somewhere out there, someone listens just like you.",
-    kicker: "Your Audio Twin",
     facts: [
       { label: "Age", value: "27" },
       { label: "Location", value: "Puerto Rico" },
@@ -422,7 +417,6 @@ export const slides = [
     kind: "ask",
     theme: "letter",
     duration: 0,
-    kicker: "From your twin",
     title: "TODO: the question?",
     song: { file: "prboyfriend.mp3", start: 5, end: 50},
     yes: "Yes",
