@@ -76,7 +76,8 @@ import wallPhotos from "../assets/photos/wall/photos.js?wall=2";
 //              a playable mini crossword. grid is one text per row, with #
 //              for a black square; numbering is worked out from it. clues
 //              maps each answer to its clue. solved shows once it's done.
-//   krillion   kicker, title, prompts, done, seconds
+//   krillion   kicker, title, prompts, done, seconds, diver
+//              diver: a photo (in assets/photos/) that dives instead of the krill.
 //              a playable Krillion dive: each prompt shows for 3 seconds,
 //              then she has `seconds` (25) to type one answer. prompts:
 //              [{ prompt, answers: { plankton, clever, schooler, rare,
@@ -254,7 +255,6 @@ export const slides = [
     id: "crossword",
     kind: "crossword",
     theme: "purple",
-    kicker: "Your turn",
     title: "Our Mini",
     // Placeholder words. Rows top to bottom, # is a black square. The words
     // down have to read correctly too, so change the whole grid at once.
@@ -277,8 +277,9 @@ export const slides = [
     id: "krillion",
     kind: "krillion",
     theme: "blue",
-    kicker: "Krillion",
     title: "Three prompts. Rare answers sink you deeper.",
+    // Her picture diving instead of the krill. The krill shows until the file is there.
+    diver: "assets/photos/krillion-diver.jpg",
     done: "TODO: something after the dive.",
     // Placeholder prompts. Each answer goes in its tier, most obvious first:
     // plankton 10, clever 15 ("too clever"), schooler 30, rare 60, deep 85,

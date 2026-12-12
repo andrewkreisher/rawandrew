@@ -2,7 +2,7 @@
 // and returns the element to show. To add a kind, add a function here and
 // style it in css/wrapped.css under .kind-<name>.
 
-import { crossword, krillion } from "./games.js";
+import { crossword, krillion } from "./games.js?wall=8";
 import { animateWall } from "./wall.js";
 
 export const kinds = {

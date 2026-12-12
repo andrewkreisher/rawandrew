@@ -973,7 +973,8 @@ html, body {
 }
 .diver { position: absolute; left: 50%; top: 64%; translate: -50% -50%; animation: bob 3s ease-in-out infinite; }
 .diver svg { display: block; width: 104px; height: auto; overflow: visible; filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.3)); }
-.diver.sinking svg { animation: nose-down 1.8s var(--ease-in-out); }
+.diver.sinking svg, .diver.sinking .face { animation: nose-down 1.8s var(--ease-in-out); }
+.diver .face { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 8px 18px rgb(0 0 0 / 0.35); }
 .trail i {
   position: absolute;
   top: 62%;
