@@ -70,8 +70,8 @@ import allStickers from "../assets/photos/stickers/stickers.js";
 //   ask      title, mark, sticker, yes, no, yesTo, noTo
 //              the question, quiet and centred, with its two buttons below; looks best with theme "blush".
 //              mark is a word of the title to show in the accent colour.
-//              sticker is a file in assets/photos/stickers/ that peeks up
-//              from the bottom of the screen as the question finishes.
+//              sticker is a file in assets/photos/stickers/ that floats near
+//              the bottom of the screen once the question finishes.
 //              yesTo and noTo are the ids of the slides each button opens.
 //              Yes sets off fireworks and the Lebanese and Puerto Rican flags
 //              joining into a heart before its slide opens.
