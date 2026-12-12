@@ -117,6 +117,7 @@ export const slides = [
     title: "Songs sent",
     left: { label: "Me → you", number: 49 },
     right: { label: "You → me", number: 54 },
+    song: { file: "bladebird.mp3", start: 12},
   },
   {
     id: "top-songs",
@@ -131,6 +132,7 @@ export const slides = [
       { name: "I Could Fall in Love" },
       { name: "Paprika" },
     ],
+    song: { file: "comecloser.mp3"},
   },
   {
     id: "restaurant",
