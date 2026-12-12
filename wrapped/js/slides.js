@@ -192,6 +192,7 @@ export const slides = [
       "Cafe Mogador",
       "Metropol",
     ],
+    comment: { sticker: "intermission.png", say: "I'll be forever grateful for the day you decided to try out the coconut latte at a new place..." },
   },
   {
     id: "mogador",

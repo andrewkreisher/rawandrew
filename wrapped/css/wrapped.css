@@ -942,9 +942,12 @@ html, body {
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
 }
 .quip.right .quip-say { border-radius: 18px 18px 4px 18px; }
-#mogador .quip-face { width: 150px; }
-#mogador .quip-say { margin-bottom: 78px; margin-left: 4px; }
-#mogador.has-quip { padding-bottom: calc(env(safe-area-inset-bottom) + 214px); }
+#mogador .quip-face,
+#restaurant .quip-face { width: 150px; }
+#mogador .quip-say,
+#restaurant .quip-say { margin-bottom: 78px; margin-left: 4px; }
+#mogador.has-quip,
+#restaurant.has-quip { padding-bottom: calc(env(safe-area-inset-bottom) + 214px); }
 @keyframes quip-in { from { opacity: 0; translate: 0 30px; scale: 0.6; } }
 
 /* party: every sticker dancing, with fireworks as it opens */
