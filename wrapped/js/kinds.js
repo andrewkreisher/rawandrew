@@ -923,7 +923,9 @@ function groupWallPhotos(photos) {
     return { item, parsed, idx };
   });
 
-  const hasDates = normalized.some((e) => e.parsed);
+  // An explicit null means the importer couldn't date the photo. Even a
+  // batch of exactly 12 undated screenshots must not become January–December.
+  const hasDates = normalized.some((e) => e.parsed || e.item.date === null);
   if (hasDates) {
     normalized.sort((a, b) => {
       if (a.parsed && b.parsed) return a.parsed.sortKey - b.parsed.sortKey || a.idx - b.idx;
@@ -936,9 +938,11 @@ function groupWallPhotos(photos) {
     normalized.forEach(({ item, parsed }, i) => {
       const monthIndex = parsed ? parsed.month : 0;
       const year = parsed ? parsed.year : 0;
-      const key = `${year}-${monthIndex}`;
+      const key = parsed ? `${year}-${monthIndex}` : "undated";
       if (!buckets.has(key)) {
-        buckets.set(key, { key, monthIndex, year, name: MONTHS[monthIndex], short: SHORT_MONTHS[monthIndex], photos: [] });
+        const name = parsed ? MONTHS[monthIndex] : "Memories";
+        const short = parsed ? SHORT_MONTHS[monthIndex] : name;
+        buckets.set(key, { key, monthIndex, year, name, short, photos: [] });
       }
       const dateLabel = parsed?.dateLabel || item.label || "";
       const photo = {
@@ -946,7 +950,7 @@ function groupWallPhotos(photos) {
         date: item.date,
         caption: item.caption || "",
         dateLabel,
-        label: item.label || dateLabel || MONTHS[monthIndex],
+        label: item.label || dateLabel || buckets.get(key).name,
         tone: (monthIndex * 2 + buckets.get(key).photos.length + i) % 6,
       };
       buckets.get(key).photos.push(photo);

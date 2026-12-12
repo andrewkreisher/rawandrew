@@ -1,3 +1,5 @@
+import wallPhotos from "../assets/photos/wall/photos.js";
+
 // Everything she sees, in order. Edit this file to change the Wrapped.
 //
 // Each slide is one object. `kind` picks the layout (see js/kinds.js), `theme`
@@ -287,10 +289,8 @@ export const slides = [
     title: "12 months of us",
     sub: "TODO: and counting.",
     tour: true,
-    // Add as many photos per month as you want with { src, date } (plus optional caption).
-    // Dates can be "2026-01-14", "Jan 14", "1/14", etc. — any order works; they are
-    // sorted and grouped by month automatically. Until a file exists, a stand-in shows.
-    photos: [
+    // Drop originals in assets/photos/inbox/. Keep the sample tour until the first import.
+    photos: wallPhotos.length ? wallPhotos : [
       { src: "assets/photos/months/01-a.jpg", date: "2026-01-09" },
       { src: "assets/photos/months/01-b.jpg", date: "2026-01-24" },
       { src: "assets/photos/months/02-a.jpg", date: "2026-02-07" },

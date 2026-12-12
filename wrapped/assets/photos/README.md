@@ -1,6 +1,37 @@
-Photos go here.
+# Animated photo wall (`us`)
 
-- The photo wall (the `us` slide in `js/slides.js`) supports any number of photos per month with `{ src, date }` (plus optional `caption`). Dates can be `"2026-01-14"`, `"Jan 14"`, or `"1/14"`, in any order — they are automatically sorted, grouped by month during the tour, and all included in the drifting wall at the end. Rename the paths in `js/slides.js` if your files are called something else.
+Download the original files from Drive, unzip them, and put the whole batch in
+`assets/photos/inbox/` (create the folder if needed). HEIC, HEIF, PNG, JPG, and
+JPEG work. Keep all the photos you want there, directly inside that folder.
+
+Restart `node serve.mjs` to preview, or run `node publish.mjs "Update photos"`
+to publish. Both rebuild the wall automatically. Removing files from the inbox
+removes their web copies on the next run. An empty inbox restores the sample
+tour; a checkout with no inbox folder keeps the previously built wall.
+
+Dates come from the original camera timestamp, digitization timestamp, PNG
+creation text, then a date in the filename. Download times are never used.
+Undated photos are listed in the terminal and appear together under “Memories”
+at the end. To place one in a month, prefix its filename with `2026-03-14 `.
+
+**Privacy:** The inbox is ignored by Git. Publishing makes the resized WebP
+copies and their calendar dates public in `assets/photos/wall/`. Original
+filenames, GPS coordinates, and other camera metadata are not included.
+
+### One-time setup on a new computer
+
+From the project root with Python 3.11+ on Windows:
+
+```
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+On macOS/Linux use `python3` and `.venv/bin/python` instead. No Python is
+needed to view the published site.
+
+## Other photos
+
 - A `photo` slide points its `src` at a file, for example `assets/photos/01.jpg`.
 - The weddings slide uses `weddings/1-1.jpg`, `weddings/1-2.jpg`, `weddings/1-3.jpg` for the first wedding, `weddings/2-1.jpg` and so on for the second, and `weddings/3-1.jpg` and so on for the third. Rename the paths in `js/slides.js` if your files are called something else.
 

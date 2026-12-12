@@ -9,11 +9,13 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { networkInterfaces } from "node:os";
-import { extname, join, normalize, sep } from "node:path";
+import { extname, join, normalize, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { prepareWall } from "./scripts/wall-photos.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const port = Number(process.env.PORT) || 4173;
+prepareWall(root);
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -34,8 +36,9 @@ const types = {
 createServer(async (request, response) => {
   const path = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
   const file = normalize(join(root, path.endsWith("/") ? path + "index.html" : path));
-  // Never serve anything outside this folder.
-  if (file !== root.slice(0, -1) && !file.startsWith(root.endsWith(sep) ? root : root + sep)) {
+  // The Wi-Fi preview must not expose private originals or local tooling.
+  const parts = relative(root, file).toLowerCase().split(sep);
+  if (parts.some((part) => part.startsWith(".") || part === "inbox")) {
     response.writeHead(403).end("Forbidden");
     return;
   }
