@@ -82,6 +82,7 @@ function show(i, origin, forced) {
   const render = kinds[slide.kind];
   const page = document.createElement("section");
   page.className = `slide kind-${slide.kind} theme-${slide.theme || "dark"}`;
+  if (slide.id) page.id = slide.id;
   page.append(decor(slide), render ? render(slide) : missingKind(slide));
   const quip = comment(slide);
   if (quip) {
